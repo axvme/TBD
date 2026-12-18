@@ -535,7 +535,7 @@ Mobile harus menyediakan pengalaman editing adaptif:
 
 7.14 Roadmap
 
-Real-time collaboration dan kemampuan IDE lanjutan dapat dikembangkan bertahap. Arsitektur harus memungkinkan penambahan tanpa merusak fungsi inti.
+Basic Collaboration merupakan persyaratan wajib MVP, mencakup berbagi dokumen/workspace, undangan, role Owner/Editor/Viewer, permission enforcement, sinkronisasi konten bersama, pengelolaan anggota, dan revocation. Fitur advanced seperti simultaneous editing, shared cursors/selections, presence, dan collaborative editing real-time tingkat lanjut merupakan roadmap. Kemampuan IDE lanjutan juga dapat dikembangkan bertahap. Arsitektur harus memungkinkan penambahan fitur lanjutan tanpa menunda atau merusak fungsi inti MVP.
 
 8. Kemampuan AI
 

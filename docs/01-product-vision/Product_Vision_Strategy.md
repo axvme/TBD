@@ -1115,7 +1115,7 @@ C. External Cloud Storage
 
 Penyimpanan cloud milik pengguna sendiri.
 
-Provider yang dapat dipertimbangkan:
+Provider wajib MVP:
 
 * Google Drive.
 * OneDrive.
