@@ -1,33 +1,24 @@
 # Next Task
 
 ## Immediate action
-Stage 00 review bundle has been retrieved from GitHub and reviewed. The review found no reason to change the approved stage order. The next implementation task is Stage 01:
-`docs/05-development/stages/STAGE_01_PLATFORM_FOUNDATION.md`.
+Assistant reviews Stage 01 execution evidence in `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md` and the Stage 01 commit on `docs/cross-document-audit-2026-12`, then issues corrective instructions or approves progress.
 
-Stage 01 prompt was clarified to remove redundant approval gates and to let local-first foundation work proceed without waiting for OAuth registration, production email delivery, or hosting.
+Stage 02 (`docs/05-development/stages/STAGE_02_EDITORS.md`) must not start automatically. It requires its own prompt after assistant review.
 
-## Stage 00 review status
-- Review source: `STAGE_00_REVIEW_BUNDLE.md` at the working branch.
-- Stage 00 was validation/planning only; it correctly did not create application source code.
-- The bundle is present in GitHub. The individual `docs/11-stage-00/*` source artifacts were not found as separate GitHub files at review time; the bundle is the available archival copy.
-- Provider capability findings are documentation research only; no live OAuth/provider tests were performed.
-- No E2EE design is approved or security-verified. Crypto ADRs remain drafts and require independent specialist review before Stage 03 acceptance.
+## Stage 01 result summary
+- Executed in Freebuff on 2026-12-19 from base `aa2037aefd25d9fb76723a441a291dd7870a0793`.
+- App shell, typed contracts, local-first Dexie persistence/migration, guest mode, guest→account migration, local auth/session lifecycle, redacted logger, env validation, YAML CI workflow, and tests are present.
+- Local verification passed: lint, typecheck, 46 Vitest tests, build, 3 Playwright E2E tests.
+- Deferred honestly: live Google Sign-In (Owner OAuth registration), production email delivery, PostgreSQL persistence adapter (schema only), E2EE, cloud sync, collaboration, external storage, AI Workspace, Admin Dashboard, PWA manifest/service worker, GitHub Actions execution, independent security review.
 
-## Stage 01 execution boundaries
-- Build the responsive app shell, modular monolith foundation, local-first persistence, typed contracts, guest/local mode, test/build tooling, and CI.
-- Establish vendor-neutral auth contracts and locally testable foundations. Google Sign-In may be prepared but must remain inactive until the Owner completes OAuth app registration and supplies configuration.
-- Do not block local-first work on OAuth, production email delivery, hosting, or other external services.
-- Do not send workspace content to cloud persistence/sync/AI/provider before E2EE and the applicable security gate.
-- Do not implement E2EE cryptography before Stage 03.
-- No paid services, billing, OAuth/app registration, deployment, PR/merge, or changes to `main`.
+## Required evidence for Stage 02
+- Actual commands/results, build/lint/typecheck/test evidence, changed-file list, branch/HEAD, Not Run items, risks, and how Notepad/Code Editor persistence, import/export, recovery, responsive, and accessibility behavior were tested. Distinguish local/test adapters from live integrations.
+- Keep AI optional; no E2EE/sync/provider claims before their stages and gates.
 
-## Deferred actions (not Stage 01 blockers)
-- Independent security reviewer: identify a credible no-cost route; must be engaged before Stage 03 security acceptance. Any paid review requires separate Owner authorization.
-- OAuth app registration: Owner action when Google Sign-In or Stage 06 provider integration is ready to be activated. Do not register apps as part of Stage 01.
-- Product hosting/operational budget: evaluate before a stage actually requires remote deployment or live cloud tests; no automatic billing.
-- Minimal Fastify token broker: technical architecture choice for Google/Nextcloud provider integrations, to be implemented only when needed for Stage 06; no Owner decision is needed to choose the architecture baseline.
-- Built-in AI activation: defer to AI Workspace/launch configuration; OFF is the safe default until configured.
-- Branch protection: configure after Stage 01 CI exists and required checks have been verified; do not block local implementation on this administrative step.
-
-## Required evidence for Stage 01
-Return actual commands/results, build/lint/typecheck/test/CI evidence, changed-file list, branch/HEAD, Not Run items, risks, and how auth/local-persistence/redaction were tested. Distinguish local/test adapters from live integrations. Do not ask Owner to repeat context already recorded in project documents.
+## Deferred Owner actions (not Stage 02 blockers unless required)
+- O-1 independent security reviewer (and funding if paid): must be engaged before Stage 03 acceptance; AI self-review does not qualify.
+- O-2 OAuth app registration: Owner action before Google Sign-In/Stage 06 activation. Do not register apps in Stage 02.
+- O-3 product infrastructure/hosting budget: evaluate before a stage needs remote deployment/live cloud tests; no automatic billing.
+- O-4 backend OAuth token broker: architecture baseline for Google/Nextcloud in Stage 06.
+- O-5 Built-in AI at launch: OFF is the safe default until configured.
+- O-6 branch protection: configure after CI checks are verified; do not block local implementation.

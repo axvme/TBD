@@ -120,3 +120,32 @@ docs/PROJECT_INDEX.md
 For AI coding agent instructions, see:
 
 docs/AI_ONBOARDING.md
+
+Development (Stage 01 foundation)
+
+Requirements: Node.js 22+, pnpm 9.15.4 (Corepack or `npm install -g pnpm@9.15.4`).
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+Local development:
+
+- Copy `.env.example` to `.env` if you need to change local settings. Never put secrets in `VITE_*` variables.
+- `pnpm dev` starts the web app (http://localhost:5173) and the local API (http://localhost:3001).
+- Guest/local mode works without the API. The API is an in-memory local auth reference for Stage 01; accounts and sessions do not survive an API restart.
+- Email delivery, Google Sign-In, E2EE, cloud sync, collaboration, external storage, and AI Workspace are not active in Stage 01. See `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+
+End-to-end tests (Playwright Chromium):
+
+```bash
+pnpm build
+pnpm --filter @tbd/web exec playwright install chromium
+pnpm test:e2e
+```
+
+Stage 01 structure: `apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`. CI workflow: `.github/workflows/ci.yml` (lint, typecheck, test, build).

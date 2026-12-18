@@ -1,49 +1,51 @@
 # Handoff
 
 ## Task and status
-- Stage 00 validation/planning was executed in Freebuff and reviewed using the GitHub archival bundle `STAGE_00_REVIEW_BUNDLE.md`.
-- Stage 00 did not create application source code; this was correct for its planning-only scope.
-- Stage 01 is prepared and ready for execution using `docs/05-development/stages/STAGE_01_PLATFORM_FOUNDATION.md`.
-- The Stage 01 prompt has been clarified to avoid blocking local-first implementation on OAuth registration, production email delivery, or hosting.
+- Stage 01 — Fondasi Aplikasi dan Platform Local-First: **Executed — awaiting assistant review** (2026-12-19).
+- Stage 00 was previously executed/reviewed; its `STAGE_00_REVIEW_BUNDLE.md` remains the archival snapshot.
+- Stage 02 has not started and requires a separate prompt after Stage 01 review.
 
 ## Repository state
 - Repository: axvme/TBD.
-- Working branch: docs/cross-document-audit-2026-12.
-- Stage 00 review bundle is committed on this branch.
-- Individual `docs/11-stage-00/*` artifacts were not found as separate GitHub files during review; the bundle is the archival copy available for review.
-- No application source implementation has been verified. No Stage 01 implementation has started.
-- Verify current branch HEAD before any further repository write. Do not touch `main`.
+- Authorized working branch: `docs/cross-document-audit-2026-12`.
+- Stage 01 base commit: `aa2037aefd25d9fb76723a441a291dd7870a0793`. Freebuff workspace branch `freebuff/fb99e7f3639d9bba1c387a5f` was fast-forwarded to this tip before Stage 01 writes.
+- Stage 01 files were committed and pushed to `docs/cross-document-audit-2026-12` after verification; `main` was not touched. No PR, merge, or deployment was created.
+- Working tree note: individual `docs/11-stage-00/*` files may remain untracked in the Freebuff workspace as Stage 00 artifacts and were intentionally not part of the Stage 01 commit.
+- No unrelated user changes were overwritten.
 
-## Roles and workflow
-- Owner defines product vision, goals, and business requirements; operates Freebuff by pasting stage prompts and returns execution results.
-- Assistant owns product/technical design, architecture, documentation, sequencing, prompt preparation, cross-document consistency, review, QA/audit, and corrective instructions.
-- Freebuff AI coding agent executes the technical work described by the active stage prompt and reports evidence.
-- Routine documentation revisions and in-scope technical decisions do not require repeated Owner approval.
-- Escalate only genuine Owner-level decisions or actions with separate consequences (paid services/billing, OAuth/app registration, destructive data actions, merge to main, deployment, or material scope/policy/fundamental architecture changes).
+## Stage 01 deliverables
+- App foundation: `apps/web` (React 18 + Vite 5 + Tailwind + Radix Dialog/Tabs + TanStack Router/Query + Zustand + Dexie), `apps/api` (Fastify 5 + Zod + Drizzle schema), `packages/contracts`, `packages/local-db`, `packages/observability`.
+- Tooling/config: root `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `turbo.json`, `tsconfig.base.json`, `eslint.config.js`, `.env.example`, `.gitignore`, `.github/workflows/ci.yml`.
+- Tests: Vitest unit/component/integration/migration/persistence/auth/redaction tests + Playwright E2E in `apps/web/e2e/app.spec.ts`.
+- Docs/checkpoints: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`, README Development section, PROJECT_INDEX, PROJECT_STATE, ARCHITECTURE, IMPLEMENTATION_STATUS, TASK_LOG, CHANGELOG, NEXT_TASK, HANDOFF.
 
-## Product constraints
-- Development AI and development infrastructure target Rp0; Product AI may use free or paid providers with transparent disclosure and explicit consent. Product operational infrastructure costs are evaluated separately.
-- Product is web-first, responsive across desktop/tablet/mobile, and installable as PWA; native desktop app is outside MVP.
-- Professional Notepad and Code Editor core remain useful without AI.
-- Terminal/runtime sandbox, debugger, Git integration, extensions, and advanced LSP are staged capabilities, not baseline Stage 02 acceptance.
-- Mandatory MVP: E2EE/key lifecycle, encrypted cross-device sync, Basic Collaboration, Google Drive/OneDrive/Dropbox/Nextcloud with both storage modes, explicit AI plaintext consent, Basic Admin Dashboard, integrated QA/security/release gates.
+## Implemented behavior (verified locally)
+- Responsive shell with skip link, desktop collapsible sidebar, mobile Radix navigation dialog, theme light/dark/system persisted in IndexedDB.
+- Guest/local mode: create local drafts and local projects in IndexedDB; data persists across close/reopen and browser reload; no upload to server.
+- Local storage safety: Dexie v1→v2 migration preserves rows; optimistic `baseVersion` rejects stale updates instead of overwriting; cross-scope reads return not found.
+- Guest→account migration: read-only plan; conflicts detected by same ID/duplicate name/title; requires explicit confirmation and per-conflict resolution (keep-both/skip/overwrite-target + extra acknowledgement for overwrite); copies get new target IDs; original guest rows retained; single transaction with verification and rollback on failure.
+- Auth foundation: vendor-neutral `AuthService` contract in `@tbd/contracts`; `HttpAuthService` uses cookies; Fastify local auth endpoints with scrypt hashing, hashed opaque tokens, HttpOnly/SameSite/Secure cookie options, TTL expiry, 5-attempt lockout, session list/revoke own sessions, single-use reset token that revokes sessions, Origin check, security headers, safe error handler.
+- Google Sign-In: reported `not-configured`; adapter refuses; API returns 501; UI button disabled with explanation. No OAuth registration occurred.
+- Email delivery: default disabled; registration/forgot-password responses report delivery honestly; local dev mailbox exists only behind `AUTH_DEV_MAILBOX=true` on non-production and returns 404 otherwise; tests use test-only mailbox, not real email.
+- Observability: structured redacted logger; tests confirm content/title/password/token/email not in logs.
+- PostgreSQL/Drizzle: schema compiled only; **not connected or tested**. Stage 01 auth uses in-memory reference repository; accounts/sessions vanish on API restart (not production persistence).
 
-## Stage 00 review findings
-- Repository was documentation-first/greenfield; no application source, package manifests, lockfiles, build/test scripts, database schema, or application CI build/test workflow were present in the report.
-- Provider capability matrix is documentation research only; no OAuth registration or live integration tests were performed.
-- Crypto/key lifecycle ADRs remain drafts. Independent specialist security review is required before Stage 03 acceptance; AI self-review does not qualify.
-- Google/Nextcloud OAuth findings support a minimal Fastify token broker design for Stage 06. This is an in-scope technical architecture choice, not a current Owner blocker.
-- Local-first Stage 01 can proceed without OAuth registration, production email delivery, hosting selection, or provider live tests.
+## Verification evidence (commands and results)
+- `pnpm install --frozen-lockfile`: Pass.
+- `pnpm lint`: Pass.
+- `pnpm typecheck`: Pass (5 packages).
+- `pnpm test`: Pass — 46 Vitest tests (contracts 8, observability 5, local-db 10, api 15, web 8).
+- `pnpm build`: Pass (5 packages; Vite bundle ~559 kB warning).
+- Playwright E2E: Pass — 3/3 Chromium headless tests against local preview + local Fastify API.
+- GitHub Actions CI workflow: Not Run (file added; local equivalent commands pass).
+- In the Freebuff VM, Chromium needed local system libraries/font config extracted under ignored `.tools/` for the E2E run only; nothing from that workaround is committed.
 
-## Verification boundaries
-- Stage 00 repository/runtime/network checks are reported in the bundle; application build/tests were Not Run because no application source/manifests existed.
-- Freebuff free-tier quotas, model/context limits, secret injection, and session limits remain Unknown / Not Verified.
-- Independent security review: Not Performed.
-- Provider live integration tests: Not Run.
-- No feature is considered implemented or security-verified solely because it appears in planning documents.
+## Deferred / not active (do not claim otherwise)
+- Live Google OAuth, production email delivery, PostgreSQL persistence, E2EE/key lifecycle, cloud sync/offline queue engine, Basic Collaboration, external storage providers, AI Workspace/BYOK, Admin Dashboard, PWA manifest/service worker, independent security review.
+- Local content in IndexedDB is plaintext on-device (no E2EE yet); UI informs users not to store production secrets until Stage 03.
 
 ## Next action
-Owner: paste `docs/05-development/stages/STAGE_01_PLATFORM_FOUNDATION.md` into Freebuff on the authorized working branch. Freebuff should implement only Stage 01, run its tests, and commit/push verified Stage 01 changes to `docs/cross-document-audit-2026-12`. The assistant will review the execution evidence and issue corrective instructions if needed.
+Assistant reviews `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md` and the Stage 01 commit on `docs/cross-document-audit-2026-12`, then responds with approval/corrective instructions. Stage 02 uses `docs/05-development/stages/STAGE_02_EDITORS.md` only after a separate prompt.
 
 ## Separate action boundaries
-No permission is inferred for paid services, billing/upgrade, OAuth/app registration, destructive external actions, merge to `main`, or deployment. Stage 01 must not register OAuth apps, activate paid services, create a PR, merge, deploy, or modify `main`.
+No permission was inferred or used for paid services, billing/upgrade, OAuth/app registration, destructive actions, merge to `main`, or deployment. Stage 02 likewise needs its own prompt; Owner decisions O-1..O-6 remain as recorded in `docs/11-stage-00/06-STAGE_IMPLEMENTATION_PLAN.md` (not committed separately) and project checkpoints.

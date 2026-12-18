@@ -26,3 +26,10 @@ Record meaningful project and workflow changes. Do not mark an unmerged branch a
 - Updated Project State, Next Task, and Project Index to reflect Stage 00 review, bundle archival status, and Stage 01 readiness.
 - Stage 00 remains planning/validation only; no application source code was created. Provider live tests and independent security review remain not performed.
 - No OAuth registration, paid services, deployment, PR/merge, or changes to `main`.
+
+## 2026-12-19 — Stage 01 local-first foundation
+- Added pnpm Workspaces + Turborepo monorepo: `apps/web` (React + Vite + Tailwind + Radix + TanStack Router/Query + Zustand + Dexie), `apps/api` (Fastify + Zod + Drizzle schema), `packages/contracts`, `packages/local-db`, `packages/observability`.
+- Implemented responsive app shell, accessible navigation dialog/skip link, theme tokens/persistence, guest local drafts/projects, typed contracts, Dexie schema v2 with v1→v2 migration, optimistic local conflict rejection, and guest→account migration with conflict detection/explicit confirmation/rollback.
+- Added vendor-neutral `AuthService` contract and HTTP client; local Fastify auth/session lifecycle (register/verify/login/logout/me/sessions/revoke/reset, scrypt password hashing, hashed opaque tokens, HttpOnly/SameSite cookie, lockout, Origin check, security headers). Auth uses an in-memory reference repository; PostgreSQL persistence is not connected. Google Sign-In is disabled and reported as not-configured; email delivery is disabled with a gated local dev mailbox.
+- Added redacted structured logging, env validation without echoing secret values, `.env.example`, strict TypeScript/ESLint/Vitest/RTL/Playwright setup, and `.github/workflows/ci.yml` (lint/typecheck/test/build; not yet run on GitHub Actions).
+- Verification: `pnpm lint`, `pnpm typecheck`, `pnpm test` (46 tests), `pnpm build` pass; Playwright E2E 3/3 pass locally. No E2EE, cloud sync, collaboration, external storage, AI, paid services, OAuth registration, deployment, PR/merge, or `main` changes. Report: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.

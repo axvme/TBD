@@ -4,16 +4,27 @@ Status vocabulary: Planned, In Progress, Implemented, Tested, Verified, Blocked,
 
 | Workstream | Target | Status | Evidence / blocker |
 |---|---|---|---|
-| Notepad | MVP | Not Verified | Inspect source and tests |
-| Code Editor | MVP | Not Verified | Inspect source and tests |
-| E2EE/key lifecycle | MVP | Not Verified | Security review/evidence required |
-| Cross-device sync | MVP | Not Verified | Multi-device/conflict tests |
-| Basic Collaboration | MVP | Not Verified | Role/revocation/key tests |
-| Google Drive | MVP | Not Verified | Live provider test |
-| OneDrive | MVP | Not Verified | Live provider test |
-| Dropbox | MVP | Not Verified | Live provider test |
-| Nextcloud | MVP | Not Verified | Live provider test |
-| AI consent boundary | MVP | Not Verified | Plaintext transfer tests |
+| App shell, theme, responsive navigation | Stage 01 | Tested | RTL shell/navigation/theme tests + Playwright desktop/tablet/mobile overflow and mobile dialog tests pass; not yet reviewed by assistant |
+| Typed contracts (documents/projects/preferences/sync/auth/providers/errors) | Stage 01 | Tested | `packages/contracts` 8 Vitest tests pass |
+| Local-first persistence + schema migration | Stage 01 | Tested | `packages/local-db` 10 Vitest tests pass (close/reopen, v1→v2, optimistic conflict, scope isolation, migration/rollback) |
+| Guest mode + guest→account transition | Stage 01 | Tested | local-db migration tests + web RTL migration dialog test + Playwright E2E migration/logout pass; content stays local |
+| Auth foundation (local API) | Stage 01 | Tested (local only) | `apps/api` 15 Vitest tests + Playwright real API login/session/reload/logout; in-memory reference store, not production persistence |
+| Google Sign-In | Later stage | Blocked | Needs Owner OAuth app registration (O-2); adapter reports not-configured, UI disabled, API 501; no live test |
+| Email delivery (verification/reset) | Later stage | Blocked | Needs email provider/credentials; disabled delivery default, local dev mailbox gated, contract + local tests only |
+| PostgreSQL auth persistence | Stage 01/later | Not Verified | Drizzle schema compiled; no database connection, migration run, or integration test |
+| Redacted observability | Stage 01 | Tested | `packages/observability` 5 tests + web/API test assertions that content/tokens/passwords/emails are absent from logs |
+| CI workflow (lint/typecheck/test/build) | Stage 01 | Not Run (GitHub) | Workflow file added; equivalent commands run locally and pass; GitHub Actions execution not observed |
+| PWA manifest/service worker | Later stage | Not Verified | Not implemented in Stage 01 |
+| Notepad | MVP | Not Verified | Placeholder only; Stage 02 |
+| Code Editor | MVP | Not Verified | Placeholder only; Stage 02 |
+| E2EE/key lifecycle | MVP | Not Verified | Not implemented; security review/evidence required before Stage 03 |
+| Cross-device sync | MVP | Not Verified | Not implemented; Stage 04 |
+| Basic Collaboration | MVP | Not Verified | Not implemented; Stage 05 |
+| Google Drive | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
+| OneDrive | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
+| Dropbox | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
+| Nextcloud | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
+| AI consent boundary | MVP | Not Verified | AI provider not implemented; no content sent; Stage 07 |
 | QA/release gates | MVP | Not Verified | Evidence required |
 
 Change status only with verifiable commit, test, artifact, or review evidence.

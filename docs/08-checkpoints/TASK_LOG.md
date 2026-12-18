@@ -28,3 +28,12 @@ Append one entry per meaningful task. Never record an operation as successful be
 - Corrections: clarified Stage 01 auth/local-first boundary and removed redundant approval dependency; updated Project State, Next Task, and Project Index. OAuth registration, hosting, independent security review, and provider live tests remain deferred to their dependency stages.
 - Stage 01 may proceed with local-first foundation; Google Sign-In remains unconfigured until Owner OAuth registration. No paid services, OAuth registration, deployment, PR/merge, or main changes authorized.
 - Application implementation/build/tests: Not Run; Stage 01 has not started.
+
+## 2026-12-19 — Stage 01 local-first platform foundation
+- Objective: Implement Stage 01 foundation per `STAGE_01_PLATFORM_FOUNDATION.md` without OAuth registration, paid services, deployment, or `main` changes.
+- Branch/base: workspace branch `freebuff/fb99e7f3639d9bba1c387a5f` fast-forwarded to remote `docs/cross-document-audit-2026-12` tip `aa2037aefd25d9fb76723a441a291dd7870a0793`; `main` untouched.
+- Created: pnpm/Turborepo monorepo (`apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`), `.env.example`, `.github/workflows/ci.yml`, `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`; updated README and checkpoints/index.
+- Implemented: strict TS, ESLint, Vite/Tailwind/Radix/TanStack/Zustand/Dexie web shell and local draft/project flows, theme persistence, typed contracts, Dexie v1→v2 migration, optimistic conflict handling, guest→account migration with conflict detection/confirmation/rollback, vendor-neutral `AuthService` HTTP client, Fastify auth lifecycle with HttpOnly cookies/scrypt/hashed tokens/lockout/reset/revoke, disabled Google adapter, disabled email delivery + gated local dev mailbox, redacted structured logger, env validation, Drizzle PostgreSQL schema (not connected).
+- Tests run: `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass (46 Vitest tests across 5 packages); `pnpm build` Pass; Playwright E2E Pass (3/3 Chromium headless against local preview + API).
+- Not Run/Deferred: GitHub Actions CI execution, live Google OAuth, production email delivery, PostgreSQL integration, E2EE, cloud sync, collaboration, external providers, AI Workspace, Admin Dashboard, PWA manifest/SW, independent security review.
+- Next action: assistant review of Stage 01 evidence; Owner decisions O-1..O-6 as needed; do not start Stage 02 automatically.

@@ -3,9 +3,9 @@
 ## Repository
 - Repository: axvme/TBD.
 - Authorized working branch: `docs/cross-document-audit-2026-12`.
-- Stage 00 review bundle: `STAGE_00_REVIEW_BUNDLE.md` is available on the working branch; its current content was retrieved and reviewed.
-- The individual Stage 00 source artifacts under `docs/11-stage-00/` were not found as separate GitHub files during review. The bundle is the available archival copy; do not claim the separate files are present until verified.
-- Repository remains documentation-first/greenfield: no application source implementation, package manifest, lockfile, database schema, application build/test scripts, or application CI build/test workflow was verified in the Stage 00 report.
+- Stage 01 base commit: `aa2037aefd25d9fb76723a441a291dd7870a0793` (workspace Freebuff was fast-forwarded to this tip before Stage 01 writes). Stage 01 changes are committed/pushed to the working branch after verification; `main` is untouched.
+- Repository now contains application foundation source: pnpm Workspaces + Turborepo monorepo (`apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`), `.env.example`, `.github/workflows/ci.yml`, and root README development commands.
+- `STAGE_00_REVIEW_BUNDLE.md` remains the reviewed Stage 00 archival snapshot. Individual `docs/11-stage-00/*` files are not committed as separate repository files; do not claim they are present on the branch until verified.
 
 ## Product baseline
 - Web application, responsive desktop/tablet/mobile, installable PWA; native desktop app is outside MVP.
@@ -22,14 +22,16 @@
 - Owner-level scope/policy/fundamental architecture decisions and separate external actions remain gated.
 
 ## Stage status
-- Stage 00: executed as validation/planning only and reviewed from the GitHub review bundle. No application code was created, as intended.
-- Stage 01: prepared for implementation. The prompt has been clarified for local-first progress, auth boundaries, external-action boundaries, and commit/push to the authorized working branch.
-- Stages 02–08: prepared and dependency-gated; retain the approved sequence.
+- Stage 00: executed as validation/planning only and reviewed from the GitHub review bundle. No application code was created in Stage 00.
+- Stage 01: **Executed — awaiting assistant review** (2026-12-19). Implemented responsive shell, theme foundation, typed contracts, Dexie local-first persistence with v1→v2 migration, guest/local mode, guest→account migration with conflict detection/confirmation/rollback, vendor-neutral `AuthService` contract, locally tested Fastify auth/session lifecycle with in-memory reference repository, disabled Google Sign-In reflected truthfully, redacted structured logging, env validation, lint/typecheck/test/build scripts, CI workflow file, and Playwright E2E. Evidence: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+- Stages 02–08: prepared and dependency-gated; retain the approved sequence. Stage 02 must not start automatically.
 - Stage 00 provider research is documentation-only. Live provider tests remain for Stage 06.
 - E2EE ADRs remain drafts. Independent specialist review is mandatory before Stage 03 acceptance; no security assurance is claimed.
 
 ## Verification status
-- Stage 00 report states repository/tree/runtime/network checks were performed in Freebuff; application build/tests were Not Run because no app source/manifests existed.
+- Stage 01 local verification (at base `aa2037a` + Stage 01 changes): `pnpm lint` Pass, `pnpm typecheck` Pass, `pnpm test` Pass (46 Vitest tests), `pnpm build` Pass (5 packages), Playwright E2E Pass (3/3 Chromium headless against local web preview + Fastify API). Details and scope in `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+- Stage 01 deferred/not active: live Google OAuth (needs Owner OAuth registration), production email delivery, PostgreSQL persistence (Drizzle schema compiled but not connected/tested), E2EE, cloud sync, collaboration, external storage adapters, AI Workspace, Admin Dashboard, PWA manifest/service worker, GitHub Actions run of the CI workflow.
+- Auth in Stage 01 uses an in-memory reference repository; accounts and sessions do not survive an API restart and no production persistence is claimed.
 - Provider live integration tests: Not Run.
 - Independent security review: Not Performed.
 - OAuth app registrations: Not Performed.
