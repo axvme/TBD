@@ -1394,3 +1394,48 @@ Sync & Conflict Center menampilkan connectivity terpisah dari storage/sync state
 Collaboration Management mendukung invite/share, Viewer/Editor, daftar anggota/status invitation, perubahan role, revoke access, dan penjelasan key rotation serta keterbatasan salinan yang sudah diunduh. Advanced cursors/presence/simultaneous co-editing bukan acceptance MVP.
 
 External Storage UI wajib menampilkan Google Drive, OneDrive, Dropbox, Nextcloud; membedakan Encrypted Workspace Storage dari General External File Access; menjelaskan OAuth scopes, akun/provider, lokasi, metadata, batas API/format, status, expiry, konflik, disconnect, dan fakta bahwa file umum mungkin plaintext di provider. UI tidak boleh menyatakan operasi berhasil sebelum provider mengonfirmasi. Uji semua alur pada desktop/tablet/mobile.
+
+## 20. Detailed Mandatory MVP Interaction Flows
+
+### 20.1 Security & Encryption Center
+- Display encryption state separately for local content, built-in cloud sync, shared resources, and external storage modes. Use "Not verified" or "Unavailable" where applicable; never infer protection from a global toggle.
+- Device list shows device label, enrollment date, last activity if available, key status, and current-device marker. Do not expose private key material.
+- Enrollment flow explains that the new device must prove possession of an authorized identity/recovery capability before receiving wrapped keys. Show pending, verified, failed, and revoked states.
+- Recovery flow explains prerequisites, consequences of missing recovery material, and whether recovery is possible before the user proceeds. No Owner/Admin backdoor.
+- Device revocation requires confirmation, identifies affected sessions/devices, explains that already downloaded/decrypted copies cannot be remotely erased, and reports whether key rotation completed or remains pending.
+- Metadata disclosure view lists metadata categories, purpose, recipient/system boundary, retention, and access policy in plain language.
+
+### 20.2 AI Data Access & Consent
+- Before every plaintext transfer, show selected resource(s), included context, provider, model, purpose, and whether the request uses Built-in AI or BYOK.
+- Default scope is the minimum selected content; do not silently include adjacent documents, files, history, or workspace context.
+- Provide review, narrow-scope, cancel, and explicit authorize actions. No preselected authorization for a broader scope.
+- Show request states: awaiting consent, authorized, transmitting, processing, completed, failed, cancelled. Failed/cancelled requests must not leave plaintext in logs, analytics, or retry queues.
+- Any retry, provider fallback, or expanded context requires a new consent decision when recipient, purpose, or scope changes. No paid fallback without explicit cost authorization.
+
+### 20.3 Sync & Conflict Center
+- Display network connectivity separately from local-save state, pending queue, remote acknowledgement, and provider availability.
+- Each pending operation shows resource, queued time, attempt/status, and a safe retry action without exposing plaintext.
+- Conflict review identifies local/remote versions, timestamps and device/source when available, and offers compare, keep both, or an explicitly reviewed merge where supported.
+- Preserve both versions until the user confirms resolution. No implicit last-write-wins, no silent overwrite, and no "Synced" before actual acknowledgement.
+- If storage is full, credentials expire, or a provider is unavailable, explain the effect and preserve local changes.
+
+### 20.4 Collaboration Management
+- Invite flow binds the invitation to a recipient identity and displays resource, role, expiry/status, and the content that will be shared.
+- MVP role choices are Owner, Editor, and Viewer only. Viewer controls must be read-only; Editor changes are scoped to the shared resource.
+- Member list exposes pending/accepted/revoked status and allows role change, remove, leave, and revoke with confirmation.
+- Revocation explains future-access prevention, key rotation status, and the limitation that previously downloaded/decrypted copies cannot be remotely erased.
+- Show key-envelope/rekey progress as pending, completed, or failed; never claim revocation complete while required rotation is incomplete.
+
+### 20.5 External Cloud Storage
+- Connection setup identifies provider, account, exact OAuth scopes requested, why each scope is needed, and whether access is read-only or read/write.
+- Clearly separate Encrypted Workspace Storage from General External File Access at connection, file selection, upload, download, and status surfaces.
+- For Encrypted Workspace Storage, explain client-side encryption and provider-visible metadata. For General External File Access, warn that ordinary files may be plaintext at the provider unless the user explicitly selects an encryption workflow.
+- Display provider capability/limitations before offering unsupported move, preview, offline, or save-back operations.
+- Show connection expiry, rate-limit, permission-denied, conflict, upload/download, and disconnect states. Disconnect revokes product access where supported and does not delete files at the provider.
+- A completed state requires provider acknowledgement; local save alone is not provider save-back.
+
+### 20.6 Responsive and Accessibility Acceptance
+- Every security, consent, conflict, invite, and provider flow must be operable on desktop, tablet, and smartphone.
+- Dialogs become usable full-screen sheets on narrow screens; keyboard and screen reader focus remain controlled and visible.
+- Destructive actions and key revocation require clear consequence text and an explicit non-default confirmation.
+- Status must use text and accessible semantics, not color alone.

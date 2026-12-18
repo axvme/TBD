@@ -842,29 +842,27 @@ Menyediakan penyimpanan dan sinkronisasi akun sesuai kapasitas dan kebijakan lay
 
 10.4 External Cloud Storage
 
-Provider yang dapat dievaluasi:
+External Cloud Storage merupakan persyaratan wajib MVP, bukan daftar kandidat atau evaluasi opsional. Empat provider berikut wajib didukung melalui adapter terpisah: Google Drive, Microsoft OneDrive, Dropbox, dan Nextcloud.
 
-* Google Drive.
-* OneDrive.
-* Dropbox.
-* Nextcloud.
-* Provider lain yang memenuhi persyaratan.
+Setiap provider wajib diuji secara independen terhadap API nyata. Dukungan satu provider tidak membuktikan dukungan provider lain. Jika batas API, OAuth verification, kuota, format, atau kemampuan provider membatasi fitur, dokumentasikan safe subset dan batas aktual tanpa menghapus komitmen MVP secara diam-diam.
 
-External Cloud Storage harus tersedia bagi pengguna Free maupun pengguna lain tanpa tier restriction.
+Dua mode wajib tersedia pada keempat provider, sejauh API provider memungkinkan:
 
-Kemampuan yang ditargetkan:
+A. Encrypted Workspace Storage
+* Konten workspace yang dikelola produk dienkripsi pada client sebelum upload.
+* Provider hanya menerima ciphertext untuk konten workspace dan metadata minimum yang diperlukan.
+* Kunci konten tidak dikirim sebagai plaintext atau diserahkan kepada provider.
+* Download/restore hanya didekripsi pada perangkat yang memiliki otorisasi dan material kunci yang sah.
 
-* Menghubungkan beberapa provider.
-* Browse dan memilih file.
-* Open/edit/save back sesuai dukungan API.
-* Memindahkan file antar lokasi/provider jika didukung.
-* Local cache.
-* Offline access.
-* Conflict detection/resolution.
-* Sync status.
-* Disconnect kapan saja.
+B. General External File Access
+* Pengguna dapat menghubungkan, browse, membuka, mengedit, dan menyimpan kembali file umum sesuai OAuth scopes dan kemampuan API provider.
+* File umum pada mode ini dapat berupa plaintext di provider kecuali pengguna secara eksplisit memilih workflow enkripsi.
+* E2EE produk tidak otomatis melindungi seluruh isi external drive atau file umum.
+* UI harus membedakan mode ini dari Encrypted Workspace Storage dan menjelaskan konsekuensi privasinya.
 
-Kredensial dan akun eksternal tetap milik pengguna. Hormati OAuth, least privilege, provider limits, app verification, dan terms. External storage tidak menggantikan kebutuhan backend/hosting produk dan tidak boleh diklaim unlimited/free tanpa bukti.
+Kebutuhan UX/fungsional: koneksi beberapa provider, browse/pilih file, open/edit/save-back sesuai dukungan API, operasi move hanya jika didukung, cache lokal, offline availability yang benar-benar tersedia, status operasi, deteksi/resolusi konflik, disconnect/revoke, dan pemulihan perubahan lokal ketika operasi provider gagal.
+
+Kredensial dan akun eksternal tetap milik pengguna. Terapkan OAuth least privilege, secure token storage, expiry/revocation handling, provider rate limits, app verification, dan terms. Jelaskan scopes, metadata exposure, API limits, format, sync semantics, unsupported operations, serta file yang mungkin plaintext. Jangan menyatakan unlimited/free atau mengklaim integrasi teruji tanpa bukti.
 
 10.5 Sinkronisasi dan Konflik
 
@@ -1092,28 +1090,35 @@ Target aksesibilitas: WCAG 2.2 AA. Perhatikan keyboard navigation, screen reader
 
 14.2 Berbagi
 
-Pengguna dapat berbagi resource terpilih seperti dokumen, file, folder, atau proyek melalui undangan akun/email atau controlled links.
+Basic Collaboration merupakan persyaratan wajib MVP. Pengguna dapat mengundang akun lain untuk mengakses dokumen atau workspace tertentu. Default sharing adalah private/restricted; public link bukan default dan hanya boleh tersedia jika kelak dirancang dengan kontrol keamanan yang setara.
 
-Default harus private/restricted, bukan public.
+Alur MVP harus mencakup invite, penerimaan/penolakan undangan, status pending/accepted/expired/revoked, identitas penerima yang terikat, perubahan role, remove member, leave workspace, dan revoke access. Akses dibatasi pada resource yang dibagikan dan ditegakkan di backend serta client.
 
 14.3 Peran Kolaborasi
 
-* Owner.
-* Editor.
-* Commenter.
-* Viewer.
+Role wajib MVP:
+* Owner: mengelola resource dan membership sesuai ownership.
+* Editor: membaca dan mengubah konten sesuai scope yang diberikan.
+* Viewer: membaca konten tanpa hak mengubah.
 
-Permission berlaku pada resource yang sesuai dan ditegakkan di backend.
+Commenter bukan role wajib MVP; dapat dipertimbangkan pada tahap lanjutan setelah permission model dan E2EE comment flow dirancang. Tidak boleh ada asumsi bahwa role yang belum tersedia sudah didukung.
+
+Permission harus ditegakkan pada setiap operasi, termasuk read, write, export, version history, key-envelope retrieval, dan sync. Perubahan role atau revocation harus tercermin pada sesi/perangkat yang relevan dan tidak boleh mengandalkan penyembunyian UI saja.
 
 14.4 Fitur Kolaborasi
 
-* Comments/discussions.
-* Activity history.
-* Sync dan conflict handling.
-* Ownership transfer.
-* Leave/remove from workspace.
+Basic Collaboration MVP mencakup:
+* Invite/share untuk dokumen atau workspace tertentu.
+* Viewer dan Editor roles dengan permission enforcement.
+* Sync konten bersama yang tetap E2EE.
+* Daftar anggota, status undangan, perubahan role, remove/leave, dan revoke.
+* Per-resource content key yang dibungkus secara terpisah untuk setiap collaborator berwenang.
+* Key rotation untuk konten berikutnya setelah revocation.
+* Penjelasan bahwa salinan yang telah diunduh atau didekripsi collaborator tidak dapat dihapus jarak jauh.
 
-Real-time editing, presence, dan shared cursors merupakan roadmap, tetapi arsitektur harus dapat mendukung pengembangan tersebut.
+Server hanya menyimpan encrypted content dan encrypted key envelopes; server tidak menerima plaintext content key. Revocation mencegah akses berikutnya sesuai kemampuan protokol, tetapi tidak dapat menarik kembali plaintext/ciphertext yang sudah disalin atau kunci yang sudah diperoleh sebelumnya.
+
+Advanced simultaneous editing, shared cursors/selections, presence, dan co-editing penuh merupakan roadmap. Basic Collaboration tidak boleh ditunda hanya karena fitur advanced tersebut belum tersedia.
 
 14.5 AI dan BYOK dalam Kolaborasi
 

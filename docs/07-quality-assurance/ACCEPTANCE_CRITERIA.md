@@ -1,32 +1,62 @@
 # Acceptance Criteria
 
-Status for each item: Pass / Fail / Blocked / Not Verified. Pass requires evidence, build/commit, environment, test method, and reviewer.
+## Status and evidence
+Every criterion uses Pass / Fail / Blocked / Not Verified. Pass requires a verifiable implementation commit, build, environment, test method, actual result, evidence reference, and reviewer. Documentation or a planned test is not implementation evidence.
+
+## Traceability
+
+| Requirement ID | PRD scope | Mandatory acceptance |
+|---|---|---|
+| PRD-SEC-01 | Authentication, authorization, isolation | Ownership/session/permission enforced server-side; unauthorized access denied |
+| PRD-E2EE-01 | E2EE content coverage | All Notepad modes, code, workspace files/attachments, saved AI data, collaboration content encrypted client-side before cloud storage/sync |
+| PRD-E2EE-02 | Key lifecycle | Identity/device keys, enrollment, wrapping, recovery, rotation, revocation, history, search, backup/restore, multi-device tested |
+| PRD-E2EE-03 | Metadata boundary | Metadata inventory/minimization documented; no plaintext content or key leakage in server/provider/log/telemetry |
+| PRD-E2EE-04 | AI boundary | Scoped disclosure and explicit consent before plaintext transfer; denied consent prevents transfer |
+| PRD-SYNC-01 | Local-first/offline | Offline edit, local persistence, restart/crash recovery, pending queue |
+| PRD-SYNC-02 | Cross-device sync | Same-account multi-device sync with real acknowledgement and E2EE payload |
+| PRD-SYNC-03 | Conflict safety | Stable operation identity, idempotent retry, version control, explicit conflict resolution, no silent overwrite/data loss |
+| PRD-COLLAB-01 | Basic collaboration | Invite/share, Owner/Editor/Viewer, membership management, permission enforcement, sync and revocation |
+| PRD-COLLAB-02 | Collaboration E2EE | Per-resource content key and per-collaborator encrypted envelopes; rotation for future content; copy limitation disclosed |
+| PRD-EXT-01 | External providers | Google Drive, OneDrive, Dropbox, Nextcloud each pass independent live integration tests |
+| PRD-EXT-02 | Storage modes | Both Encrypted Workspace Storage and General External File Access tested independently for each provider |
+| PRD-AI-01 | AI separation | Built-in AI, BYOK, Development AI remain separate in credentials, routing, usage, and permissions |
+| PRD-BYOK-01 | BYOK privacy | Owner/Admin/collaborators cannot read user API keys; no paid fallback without explicit consent |
+| PRD-REC-01 | Backup/recovery | Client-encrypted backup and authorized restore preserve content/version/key integrity |
+| PRD-UX-01 | UX/accessibility | Security, consent, sync/conflict, collaboration, and provider flows work responsively and accessibly |
+| PRD-REL-01 | Release | Mandatory security, data integrity, provider, backup/restore, rollback, and approval gates pass |
 
 ## E2EE
-- All Notepad content, code contents, workspace documents/files/attachments, saved AI Workspace data, and collaboration content are client-encrypted before cloud storage/sync.
-- Server/provider inspection finds no plaintext content or plaintext content keys.
+- All in-scope content is client-encrypted before cloud storage/sync.
+- Server does not hold plaintext content keys or receive plaintext content on normal storage/sync paths.
 - Device enrollment, key wrapping, recovery, rotation, revocation, history, backup/restore, and multi-device are tested.
-- Metadata inventory is documented/minimized.
+- Search/indexing does not upload plaintext without explicit consent and a reviewed threat model.
 - AI plaintext transfer requires scoped disclosure and explicit user authorization.
+- Ciphertext inspection covers database, object storage, logs, telemetry, backups, and provider payloads.
 
 ## Sync
-- Same-account cross-device online sync works.
-- Offline edits persist locally and queue.
-- Retry is idempotent; status follows real acknowledgements.
-- Conflicts are explicit; no silent overwrite/data loss.
+- Offline edits persist across reload/restart and enter a durable queue.
+- Same-account devices sync with acknowledgement-driven states.
+- Retry is idempotent; conflicts preserve versions and require explicit resolution.
+- Saved Locally, Pending Sync, Syncing, Synced, and Sync Error are not conflated.
+- No silent overwrite or data loss.
 
 ## Basic Collaboration
-- Share/invite, Viewer/Editor, permission enforcement, member management, sync, and revoke work.
-- Content and key material remain E2EE.
-- Revocation rotates keys for future content.
-- UI explains prior downloaded/decrypted copies cannot be remotely erased.
+- Invite/share, Owner/Editor/Viewer, member management, sync, and revocation work.
+- Viewer is read-only; Editor is scoped.
+- Per-resource content keys are wrapped for each authorized collaborator; server stores encrypted envelopes only.
+- Revocation rotates keys for future content and accurately explains previously downloaded/decrypted copies cannot be erased remotely.
+- Advanced simultaneous editing, cursors, selections, and presence are not MVP acceptance.
 
 ## External Cloud Storage
-- Google Drive, OneDrive, Dropbox, Nextcloud pass independent live tests.
-- Encrypted Workspace Storage encrypts client-side before upload.
-- General External File Access discloses ordinary files may be plaintext at provider.
-- OAuth scopes, API limits, unsupported operations, sync/conflict behavior, and provider responsibility documented.
-- Failed operations preserve local changes and never falsely report success.
+- All four named providers pass independent live tests.
+- Both storage modes are tested separately for every provider; mocks do not count as live integration.
+- Workspace content is encrypted client-side before provider upload.
+- General file access explains that ordinary files may be plaintext at provider unless user explicitly selects an encryption workflow.
+- OAuth scopes, metadata exposure, API limits, supported operations, conflict behavior, token expiry/revocation, and provider acknowledgement are verified and documented.
 
-## Other
-Notepad and Code Editor work without AI; Built-in AI/BYOK separated; BYOK keys private from Owner/Admin and collaborators; no unapproved paid fallback/subscription/ads/credits/paywall; responsive accessibility and release gates pass.
+## Other mandatory requirements
+- Notepad and Code Editor work without AI.
+- Built-in AI/BYOK/Development AI remain separate.
+- BYOK keys are private from Owner/Admin and collaborators.
+- No unapproved paid fallback, subscription, ads, credits, paywall, or automatic billing.
+- Release gates pass with evidence; implementation, testing, and verification are reported as separate states.

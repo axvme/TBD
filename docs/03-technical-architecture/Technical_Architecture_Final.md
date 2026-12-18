@@ -449,13 +449,15 @@ Kegagalan sinkronisasi, retry, dan conflict resolution tidak boleh menghilangkan
 
 7.6 External Storage
 
-Gunakan adapter per provider dan OAuth dengan scope minimum.
+External Cloud Storage wajib MVP untuk Google Drive, Microsoft OneDrive, Dropbox, dan Nextcloud. Implementasikan adapter terpisah dan verifikasi setiap provider secara independen melalui live integration tests.
 
-Dukung browse/open/edit/save-back/move hanya sesuai kemampuan API provider.
+Dua mode wajib tersedia untuk setiap provider sesuai batas API:
+A. Encrypted Workspace Storage: client mengenkripsi konten workspace sebelum upload; provider menerima ciphertext untuk konten tersebut; kunci konten tidak disimpan plaintext pada server/provider.
+B. General External File Access: akses file umum melalui OAuth/API provider. File umum dapat plaintext di provider kecuali pengguna secara eksplisit memilih workflow enkripsi.
 
-Token disimpan secara aman, koneksi dapat dicabut, dan kegagalan provider tidak menghapus salinan lokal.
+Kedua mode harus dibedakan pada domain model, API, permission, UX, status, dan test cases. Jangan menyamakan E2EE produk dengan perlindungan seluruh external drive. Provider tetap mengelola keamanan infrastruktur dan akun mereka sendiri.
 
-Kuota, API limits, app verification, dan terms provider harus ditampilkan/ditangani secara jujur.
+Gunakan OAuth scopes minimum, token storage yang aman, refresh/expiry/revocation handling, adapter capability discovery, rate-limit/backoff yang patuh, dan operasi idempotent jika provider mendukungnya. Browse/open/edit/save-back/move hanya boleh ditawarkan jika capability API aktual mendukungnya. Provider failure tidak boleh menghapus perubahan lokal. Dokumentasikan metadata yang terlihat provider, API limits, file-size/format limits, sync semantics, unsupported operations, dan konflik. Tidak ada klaim provider teruji tanpa bukti live test.
 
 7.7 Kuota dan Pemulihan
 
@@ -872,27 +874,27 @@ Berbagi dokumen tidak membagikan API key BYOK, provider credentials, private set
 
 14.2 Model Akses
 
-Sediakan owner, editor, commenter, viewer, dan peran tambahan hanya jika kebutuhan membenarkan.
+Basic Collaboration MVP hanya mewajibkan Owner, Editor, dan Viewer. Owner mengelola ownership dan membership; Editor dapat membaca/menulis sesuai resource scope; Viewer read-only. Commenter dan role tambahan bukan acceptance MVP kecuali kelak disetujui melalui perubahan scope.
 
-Izin diberikan per dokumen/project/workspace.
+Permission ditegakkan pada backend untuk setiap operasi dan diverifikasi kembali pada client. Cakupan meliputi read, write, export, history, sync, invitation, serta retrieval encrypted key envelope. Tidak boleh mengandalkan UI hiding sebagai kontrol akses.
 
-Link sharing harus dapat dibatasi, dicabut, dan diberi masa berlaku jika didukung.
+Invitation harus terikat pada identitas penerima dan memiliki status serta lifecycle yang dapat diaudit. Revocation/removal harus menghentikan akses berikutnya sesuai protokol, membatalkan sesi/otorisasi yang relevan, dan memicu key rotation untuk konten berikutnya.
 
 14.3 Realtime
 
-Gunakan realtime transport untuk presence, cursor, comments, dan document changes sesuai kebutuhan.
+Realtime transport dapat digunakan untuk mengirim notifikasi perubahan, invalidation, dan status sync. Transport WebSocket atau event stream saja tidak membuktikan simultaneous collaboration atau konsistensi data.
 
-Untuk concurrent editing, evaluasi CRDT atau OT berdasarkan format dokumen, kompleksitas, dan kebutuhan offline.
+MVP wajib menyediakan sinkronisasi konten bersama dan lintas perangkat dengan acknowledgement, operation identity, idempotent retry, version/concurrency control, serta payload konten E2EE. Advanced presence, cursor, selection, dan simultaneous co-editing bukan acceptance MVP.
 
-Jangan mengklaim realtime collaboration hanya karena menggunakan WebSocket.
+Setiap document/workspace memiliki content key unik. Kunci dibungkus secara kriptografis untuk setiap collaborator yang berwenang. Server hanya menyimpan encrypted key envelopes; server tidak dapat membuka konten atau key. Viewer read-only dan Editor dapat mengubah sesuai permission.
 
 14.4 Konflik dan Offline Collaboration
 
-Perubahan offline disimpan lokal dan disinkronkan ketika online.
+Perubahan offline disimpan lokal dan masuk queue. Setelah online, operasi dikirim dengan operation ID yang stabil dan idempotent retry; server acknowledgement dan versi dasar digunakan untuk menentukan status.
 
-Konflik harus terlihat dan dapat diselesaikan.
+Konflik harus dideteksi, ditampilkan, dan diselesaikan eksplisit. Simpan versi yang bertentangan sampai pengguna memilih resolusi aman. Hindari last-write-wins sebagai mekanisme yang dapat menghilangkan perubahan. Merge harus spesifik format dan tidak boleh dilakukan diam-diam. Kegagalan sync/provider tidak boleh menghapus local unsynced work.
 
-Strategi merge harus spesifik format; plain text, rich text, dan source code mungkin membutuhkan strategi berbeda.
+Revocation membutuhkan key rotation untuk konten berikutnya. Dokumentasikan bahwa data atau kunci yang telah diunduh/dekripsi sebelumnya tidak dapat ditarik kembali dari perangkat collaborator.
 
 14.5 Audit dan Keamanan
 
@@ -966,13 +968,23 @@ Lakukan security review sebelum fitur eksekusi kode, extension marketplace, dan 
 
 15.8 End-to-End Encryption
 
-E2EE tidak boleh diklaim sebelum key management, multi-device recovery, collaboration, search, backup, dan AI processing dirancang kompatibel.
+Client-side End-to-End Encryption (E2EE) adalah persyaratan wajib MVP untuk seluruh konten dalam cakupan PRD: Notepad Rich Text/Markdown/Plain Text, isi kode, dokumen/file/attachment workspace, saved AI conversations/prompts/context/outputs, serta konten/komentar/diskusi kolaborasi. TLS dan encryption-at-rest bukan pengganti E2EE.
 
-Jika E2EE diterapkan, jelaskan batasnya: server tidak dapat memproses plaintext tanpa mekanisme yang secara eksplisit mengungkapkan data pada titik pemrosesan.
+Trust boundary:
+* Plaintext hanya tersedia pada perangkat yang memiliki otorisasi dan material kunci yang sah.
+* Server tidak menyimpan plaintext content key dan tidak menerima plaintext konten pada jalur storage/sync normal.
+* Server hanya memproses metadata minimum untuk autentikasi, otorisasi, routing, dan sync. Metadata fields, tujuan, retensi, dan akses harus diinventarisasi dan diminimalkan.
+* Search/indexing yang membutuhkan plaintext berjalan lokal pada perangkat berwenang. Jangan mengunggah plaintext index/snippet tanpa persetujuan eksplisit dan threat model.
+* Backup harus dienkripsi client-side; restore harus mempertahankan versi dan key association.
+* Server-side preview, indexing, analytics, logging, atau AI processing tidak boleh diasumsikan kompatibel dengan E2EE.
 
-Lakukan desain kriptografi khusus dan audit sebelum mengaktifkannya.
+Key lifecycle wajib mencakup identity/device keys, enrollment multi-device, device revocation, per-resource content keys, key wrapping untuk collaborator, rotation, recovery/lost-device, history/version access, search/indexing, backup/restore, dan key distribution. Kehilangan seluruh recovery material dapat membuat data tidak dapat dipulihkan; tidak boleh ada backdoor Owner/Admin.
 
-⸻
+Dokumen ini menetapkan kewajiban dan trust boundaries, bukan memilih algoritma kriptografi atau protokol final. Sebelum implementasi, buat ADR khusus yang menetapkan algoritma/library yang diaudit, format envelope, derivation/wrapping, nonce, versioning, device identity, recovery model, rotation, dan threat model. Keputusan tersebut harus ditinjau secara independen; jangan mengarang pilihan algoritma dari asumsi atau memilih kriptografi sendiri.
+
+AI plaintext boundary: dekripsi dan transmisi plaintext ke Built-in AI/BYOK hanya terjadi untuk resource/scope, provider/model, dan tujuan yang ditampilkan kepada pengguna serta setelah consent eksplisit per request atau consent scope yang jelas dapat dicabut. Tidak ada background decryption, plaintext logging, indexing, retry, fallback, atau transmission tanpa otorisasi. BYOK key tidak pernah dibagikan kepada collaborator atau Owner/Admin.
+
+Jangan tampilkan status E2EE Protected atau menyatakan E2EE implemented/verified sebelum seluruh key lifecycle, multi-device, collaboration, backup/restore, AI consent, ciphertext storage/logging, dan security tests lulus. Kegagalan plaintext leakage, key exposure, unauthorized access, atau silent data loss memblokir release.
 
 16. Arsitektur Admin Dashboard
 
