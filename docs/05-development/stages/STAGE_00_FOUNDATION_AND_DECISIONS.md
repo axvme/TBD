@@ -17,7 +17,7 @@ PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX
 
 ## Tugas
 
-1. Perlakukan proyek sebagai pembangunan aplikasi baru (greenfield). Repository saat ini terutama berisi dokumentasi dan spesifikasi; verifikasi branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Bangun komponen aplikasi yang belum tersedia berdasarkan dokumen yang telah disetujui. Jangan menyimpulkan implementasi dari keberadaan dokumentasi, konfigurasi, folder, atau placeholder.
+1. Perlakukan proyek sebagai pembangunan aplikasi baru (greenfield). Repository saat ini terutama berisi dokumentasi dan spesifikasi; verifikasi branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Identifikasi dan catat komponen aplikasi yang belum tersedia; implementasi dilakukan pada stage berikutnya hanya setelah stage terkait disetujui Owner. Jangan menyimpulkan implementasi dari keberadaan dokumentasi, konfigurasi, folder, atau placeholder.
 2. Inventarisasi runtime/tooling, batas sumber daya lokal, dependencies, tests yang tersedia, serta status build.
 3. Petakan modul MVP, dependensi, blockers, dan risiko.
 4. Evaluasi infrastruktur berdasarkan arsitektur portable/vendor-neutral dan target biaya pengembangan Rp0; catat batas free tier dan seluruh catatannya.
