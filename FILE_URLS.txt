@@ -1,1 +1,33 @@
+=== RAW URLS (ISI KODE MENTAH) ===
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/.github/workflows/README.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/.github/workflows/list-urls.yml
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/FILE_URLS.txt
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/README.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/01-product-vision/Product_Vision_Strategy.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/02-product-requirements/PRD_Final.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/03-technical-architecture/Technical_Architecture_Final.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/04-ui-ux/UI_UX_Specification_Final.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/06-ai-skills/readme.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/07-quality-assurance/readme.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/08-checkpoints/readme.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/09-release/readme.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/AI_ONBOARDING.md
+https://raw.githubusercontent.com/ach-santosi/CloudNote-V2/main/docs/PROJECT_INDEX.md
 
+=== GITHUB URLS (HALAMAN WEB) ===
+https://github.com/ach-santosi/CloudNote-V2/blob/main/.github/workflows/README.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/.github/workflows/list-urls.yml
+https://github.com/ach-santosi/CloudNote-V2/blob/main/FILE_URLS.txt
+https://github.com/ach-santosi/CloudNote-V2/blob/main/README.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/01-product-vision/Product_Vision_Strategy.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/02-product-requirements/PRD_Final.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/03-technical-architecture/Technical_Architecture_Final.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/04-ui-ux/UI_UX_Specification_Final.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/06-ai-skills/readme.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/07-quality-assurance/readme.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/08-checkpoints/readme.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/09-release/readme.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/AI_ONBOARDING.md
+https://github.com/ach-santosi/CloudNote-V2/blob/main/docs/PROJECT_INDEX.md
