@@ -1,10 +1,18 @@
-# TECHNICAL ARCHITECTURE — FINAL v1.0
+# TECHNICAL ARCHITECTURE — FINAL v1.2
 
-**Status:** Final baseline  
+**Status:** Final baseline — revisi terarah v1.2  
 **Tanggal:** 18 Desember 2026  
 **Bahasa:** Indonesia  
-**Acuan:** Product Vision & Strategy — Draft Final 1.3 dan PRD Final v1.0  
-**Persetujuan fondasi:** Technical Architecture Bagian 1–3 disetujui pengguna pada 18 Desember 2026.
+**Acuan:** Product Vision & Strategy Final 1.3 (telah disetujui) dan PRD Final v1.2  
+**Persetujuan fondasi:** Technical Architecture Bagian 1–3 disetujui pengguna pada 18 Desember 2026. Revisi v1.1 menyelaraskan rincian arsitektur AI dengan Product Vision dan PRD v1.1; revisi v1.2 memperjelas bahwa preferensi biaya Product AI ditentukan pengguna, sedangkan Free-First untuk Development AI tetap terpisah.
+
+---
+
+## Riwayat Versi
+
+- **v1.2 — 18 Desember 2026:** Klarifikasi terarah pada Bagian 11.7: Product AI mengikuti preferensi biaya, pilihan provider/model, dan persetujuan masing-masing pengguna; Free-First untuk Development AI tidak menjadi kewajiban global bagi Product AI.
+- **v1.1 — 18 Desember 2026:** Penyempurnaan terarah pada arsitektur katalog model dan capability, benchmark/kualifikasi model, serta transparansi keputusan routing dan penggunaan. Fondasi arsitektur, keputusan ADR, dan ruang lingkup produk yang telah disetujui tetap dipertahankan.
+- **v1.0 — 18 Desember 2026:** Baseline Technical Architecture, mencakup Bagian 1–18 dan Appendix A–D.
 
 ---
 
@@ -301,7 +309,34 @@ Setiap operasi memiliki operation ID, entity ID, operation type, payload/referen
 Gunakan optimistic concurrency dan versioning sebagai baseline. Jika dua perangkat mengubah versi yang sama, jangan melakukan last-write-wins secara diam-diam. Tampilkan conflict resolution dengan pilihan membandingkan, mempertahankan salinan, atau menggabungkan jika format memungkinkan. Strategi CRDT dapat dievaluasi khusus untuk kolaborasi realtime, bukan diterapkan tanpa kebutuhan.
 
 ### 7.5 Status
-Status minimal: Saved Locally, Saving, Syncing, Synced, Offline, Sync Error, Conflict Detected. Status harus berasal dari kondisi nyata, bukan animasi atau asumsi.
+
+Sync engine dan seluruh adapter penyimpanan harus menggunakan status kanonis:
+
+- Saved Locally.
+- Saving.
+- Pending Sync.
+- Syncing.
+- Synced.
+- Sync Error.
+- Conflict Detected.
+
+Definisi status:
+
+- Saved Locally: perubahan telah berhasil ditulis ke local database.
+- Saving: operasi penyimpanan lokal sedang berlangsung.
+- Pending Sync: operasi telah masuk ke sync queue dan menunggu diproses.
+- Syncing: operasi sedang dikirim atau diterima oleh tujuan penyimpanan.
+- Synced: operasi telah memperoleh acknowledgement yang sah dari tujuan sinkronisasi.
+- Sync Error: operasi gagal disinkronkan dan tetap harus dipertahankan untuk penanganan atau retry.
+- Conflict Detected: ditemukan ketidaksesuaian versi atau perubahan yang membutuhkan resolusi.
+
+Offline merupakan kondisi konektivitas yang terpisah dari status penyimpanan dan sinkronisasi.
+
+Status harus berasal dari kondisi nyata dan hasil operasi aktual, bukan animasi, asumsi, atau simulasi.
+
+Perubahan lokal tidak boleh dianggap Synced sebelum memperoleh acknowledgement yang sah.
+
+Kegagalan sinkronisasi, retry, dan conflict resolution tidak boleh menghilangkan satu-satunya salinan data pengguna.
 
 ### 7.6 External storage
 Gunakan adapter per provider dan OAuth dengan scope minimum. Dukung browse/open/edit/save-back/move hanya sesuai kemampuan API provider. Token disimpan secara aman, koneksi dapat dicabut, dan kegagalan provider tidak menghapus salinan lokal. Kuota, API limits, app verification, dan terms provider harus ditampilkan/ditangani secara jujur.
@@ -413,8 +448,38 @@ Owner dapat menonaktifkan BYOK secara global tanpa menghapus konfigurasi penggun
 ### 11.6 Provider adapters
 Gunakan interface provider umum untuk model listing, request, streaming, token/usage metadata, error normalization, capability declaration, dan cancellation. Fitur khusus provider harus dinyatakan sebagai capability, bukan diasumsikan tersedia pada semua provider.
 
+### 11.6.1 Model Catalog & Capability Registry
+Sediakan katalog model dan registry capability yang dinormalisasi lintas provider, tanpa menghapus perbedaan perilaku masing-masing provider. Metadata dapat mencakup:
+
+- Identitas provider, model, versi/model revision jika tersedia, dan status ketersediaan.
+- Kategori kemampuan: reasoning, coding, debugging/refactoring, tool/function calling, structured output, vision atau input multimodal jika didukung.
+- Context window, streaming, cancellation, dan batas teknis relevan lainnya jika terverifikasi.
+- Rate limits, kuota, availability, serta status free-tier atau biaya yang diketahui.
+- Status kompatibilitas terhadap fitur produk dan profil kualifikasi model.
+- Sumber informasi dan waktu terakhir metadata diverifikasi.
+
+Metadata diperoleh dari dokumentasi/provider API dan pengujian yang dapat dipertanggungjawabkan. Informasi yang belum diketahui harus ditandai tidak diketahui, bukan diasumsikan. Status harga, kuota, dan free-tier dapat berubah sehingga harus memiliki waktu verifikasi dan mekanisme pembaruan. Penambahan provider/model baru dilakukan melalui adapter dan registry, bukan perubahan pada logika inti aplikasi. Katalog publik model dipisahkan dari konfigurasi privat pengguna, termasuk credential dan preferensi akun.
+
+### 11.6.2 Benchmark & Model Qualification Engine
+Sediakan mekanisme evaluasi yang dapat menguji model berdasarkan kategori tugas, sekurang-kurangnya Assistant, coding, reasoning/problem solving, long-context, dan agent/tool execution jika kemampuan terkait tersedia. Komponen dapat mencakup test-suite terstandar, evaluation runner, metrik, penyimpanan hasil, profil kualifikasi per kategori, serta riwayat versi pengujian.
+
+Setiap hasil benchmark mencatat provider/model ID, versi model bila tersedia, tanggal, metode dan versi test-suite, kategori tugas, kondisi pengujian, serta hasil dan keterbatasannya. Penilaian tidak boleh direduksi menjadi satu peringkat universal; model dapat memenuhi syarat untuk satu kategori tetapi tidak untuk kategori lain. Hasil internal harus dibedakan secara jelas dari klaim atau benchmark yang diterbitkan provider. Hasil lama dapat ditandai kedaluwarsa ketika model, API, kebijakan, atau capability berubah.
+
+Pengujian yang memanggil API langsung hanya boleh dijalankan dengan persetujuan eksplisit pihak yang menanggung penggunaan API tersebut. Sebelum pengujian, tampilkan estimasi biaya dan/atau penggunaan kuota jika informasi tersedia. Tidak boleh ada benchmark berbayar otomatis atau fallback ke layanan berbayar. Gunakan prompt sintetis dan data aman; dokumen privat pengguna, isi workspace, dan API key tidak boleh dipakai sebagai bahan benchmark secara otomatis. Benchmark lokal/offline dapat digunakan jika sesuai.
+
 ### 11.7 Routing dan fallback
-Routing dapat manual, default-based, atau task-based sesuai konfigurasi. Fallback hanya ke provider yang telah terhubung, kompatibel, dan diizinkan pengguna. Tidak ada fallback berbayar tanpa consent eksplisit. Jika semua provider gagal, pertahankan pekerjaan dan tampilkan status.
+Routing Product AI dapat manual, default-based, atau task-based sesuai konfigurasi dan preferensi masing-masing pengguna. Urutan keputusan wajib menghormati batas keamanan, izin, ketersediaan, konfigurasi biaya, serta pilihan eksplisit pengguna terlebih dahulu. Model/provider yang secara eksplisit dipatok (pinned) pengguna tidak boleh diam-diam diganti. Jika pengguna tidak mematok pilihan tertentu, router dapat mempertimbangkan provider/model yang telah terhubung dan diizinkan, kecocokan capability minimum untuk tugas, preferensi biaya dan prioritas provider/model pengguna, kualifikasi dan reliabilitas, latency, serta batas kuota.
+
+Produk tidak menerapkan kewajiban Free-First secara global untuk Product AI. Pengguna dapat memilih preferensi biaya dan routing yang didukung, termasuk mengutamakan opsi gratis, mengutamakan provider/model berbayar, memilih manual, atau menentukan urutan prioritas provider/model. Router harus menghormati preferensi tersebut tanpa mengesampingkan pilihan eksplisit, persetujuan biaya, atau batas penggunaan pengguna. Status free-tier, kuota, rate limit, dan biaya harus diverifikasi sejauh memungkinkan; informasi yang tidak diketahui harus ditandai tidak diketahui.
+
+Preferensi mengutamakan opsi gratis tidak memberi izin untuk beralih ke layanan berbayar ketika opsi gratis tidak tersedia atau tidak memenuhi syarat. Preferensi mengutamakan opsi berbayar juga bukan izin untuk menimbulkan biaya tak terbatas atau biaya baru di luar konfigurasi dan persetujuan eksplisit pengguna. Paid fallback atau perubahan ke provider/model berbayar hanya boleh dilakukan jika provider telah dihubungkan, kompatibel, diizinkan, dan biaya penggunaan telah disetujui sesuai batas yang ditetapkan pengguna. Built-in AI tetap dibatasi oleh provider/model yang diaktifkan Owner, kuota, budget, dan kontrol operasional global.
+
+Kebijakan Free-First untuk Development AI yang digunakan membangun dan memelihara produk berada di luar Product AI dan tidak boleh dipaksakan kepada pengguna produk. Fallback Product AI hanya ke provider yang telah terhubung, kompatibel, diizinkan pengguna, dan sesuai aturan biaya yang telah disetujui. Fallback antarprovider tidak boleh menyeberangkan request dari BYOK ke Built-in AI atau sebaliknya secara diam-diam. Jika semua provider gagal, pertahankan pekerjaan/checkpoint dan tampilkan status yang jelas.
+
+### 11.7.1 Routing Decision & Usage Transparency
+Sediakan metadata keputusan routing yang dapat dijelaskan kepada pengguna, sekurang-kurangnya provider/model terpilih, kategori tugas atau capability yang dibutuhkan, preferensi/aturan yang relevan, alasan fallback bila terjadi, dan status ketersediaan atau batas layanan yang diketahui. Tampilkan penggunaan token/kuota dan biaya hanya jika provider menyediakan data yang dapat dipercaya; tandai data yang tidak tersedia atau bersifat perkiraan.
+
+Log operasional hanya menyimpan metadata minimum yang diperlukan untuk diagnosis, keamanan, dan transparansi. Jangan mencatat API key, secret, atau isi dokumen/prompt privat secara default. Akses log mengikuti prinsip least privilege dan pemisahan Built-in AI dari BYOK. Informasi yang ditampilkan harus tetap menghormati privasi dan tidak membocorkan konfigurasi atau credential pengguna.
 
 ---
 
@@ -636,42 +701,52 @@ Sebelum public release, siapkan status page/announcement mechanism, support work
 Struktur monorepo yang direkomendasikan:
 
 ```text
+
 workspace/
-  apps/
-    web/                  # React application
-    api/                  # Fastify backend
-    worker/               # Background jobs, bila diperlukan
+├── README.md
+├── apps/
+│   ├── web/
+│   ├── api/
+│   └── worker/
+├── packages/
+│   ├── domain/
+│   ├── contracts/
+│   ├── config/
+│   ├── ui/
+│   ├── editor-core/
+│   ├── storage/
+│   ├── sync/
+│   ├── ai-core/
+│   ├── ai-providers/
+│   ├── integrations/
+│   ├── security/
+│   └── testing/
+├── infrastructure/
+│   ├── migrations/
+│   ├── deployment/
+│   └── monitoring/
+├── docs/
+│   ├── 01-product-vision/
+│   │   └── Product_Vision_Strategy.md
+│   ├── 02-product-requirements/
+│   │   └── PRD_Final.md
+│   ├── 03-technical-architecture/
+│   │   └── Technical_Architecture_Final.md
+│   ├── 04-ui-ux/
+│   │   └── UI_UX_Specification_Final.md
+│   ├── 05-development/
+│   │   └── DEVELOPMENT_MASTER_PROMPT.md
+│   ├── 06-ai-skills/
+│   ├── 07-quality-assurance/
+│   ├── 08-checkpoints/
+│   ├── 09-release/
+│   ├── AI_ONBOARDING.md
+│   └── PROJECT_INDEX.md
+├── scripts/
+├── package.json
+├── pnpm-workspace.yaml
+└── turbo.json
 
-  packages/
-    domain/               # Domain entities and rules
-    contracts/            # Shared API/event schemas
-    config/               # Shared configuration
-    ui/                   # Shared UI components
-    editor-core/          # Shared editor abstractions
-    storage/              # Storage interfaces/adapters
-    sync/                 # Sync engine and contracts
-    ai-core/              # AI orchestration interfaces
-    ai-providers/          # Provider adapters
-    integrations/         # External integration adapters
-    security/             # Shared security utilities
-    testing/              # Test helpers
-
-  infrastructure/
-    migrations/
-    deployment/
-    monitoring/
-
-  docs/
-    architecture/
-    decisions/
-    api/
-    security/
-    operations/
-
-  scripts/
-  package.json
-  pnpm-workspace.yaml
-  turbo.json
 ```
 
 Struktur dapat disesuaikan ketika implementasi dimulai, tetapi batas domain dan tanggung jawab harus dipertahankan.
@@ -735,6 +810,6 @@ Fitur yang bergantung pada runtime atau provider tertentu harus melalui proof-of
 
 ---
 
-**Akhir dokumen — Technical Architecture Final v1.0**
+**Akhir dokumen — Technical Architecture Final v1.2**
 
 Dokumen ini merupakan baseline arsitektur. Detail provider, deployment, security key management, runtime, dan protokol sinkronisasi yang memerlukan pengujian harus diselesaikan melalui proof-of-concept dan Architecture Decision Records sebelum implementasi produksi.
