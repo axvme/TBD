@@ -1,542 +1,245 @@
-AI ONBOARDING
+INDEKS PROYEK (PROJECT INDEX)
 
-Project: Unified Workspace for Writing, Coding, and AI-Powered Work
-Document Type: AI Agent Onboarding and Workflow Guide
-Document Status: Operational Reference
-Last Updated: 18 December 2026
+1. IKHTISAR PROYEK
 
-⸻
+Repository ini berisi visi produk, persyaratan, arsitektur teknis, spesifikasi UI/UX, instruksi pengembangan, AI Skills, dokumentasi quality assurance, checkpoint, dan dokumentasi rilis proyek.
 
-1. PURPOSE
-
-This document provides the standard onboarding workflow for AI coding agents and AI-assisted development tools working in this repository.
-
-Its purpose is to ensure that AI Agents:
-
-* Understand the product and its objectives.
-* Follow approved product and technical documentation.
-* Respect Product Owner decisions.
-* Inspect the actual repository before making changes.
-* Read only task-relevant documentation.
-* Implement work within authorized scope.
-* Verify actual implementation and test results.
-* Preserve project continuity across sessions and agents.
-* Avoid unnecessary context consumption, repeated work, tool calls, and API requests.
-
-This document is an operational guide. It does not override approved authoritative project documents or explicit Owner decisions.
-
-2. REQUIRED STARTING DOCUMENTS
-
-At the beginning of a new task, AI Agents must consult:
-
-1. docs/PROJECT_INDEX.md
-2. docs/AI_ONBOARDING.md
-3. docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
-
-Then identify and read only the authoritative documents and sections relevant to the assigned task and its dependencies.
-
-Do not automatically load all project documentation into context.
-
-3. PRODUCT UNDERSTANDING
-
-The product is:
+Posisi Produk:
 
 A Unified Workspace for Writing, Coding, and AI-Powered Work.
 
-Its product philosophy is:
+Filosofi Produk:
 
 AI-First Workspace, Professional Editor.
 
-The product combines three primary environments.
-
-3.1 Professional Notepad
-
-A professional writing environment supporting:
-
-* Rich Text.
-* Markdown.
-* Plain Text.
-
-3.2 Professional Code Editor
-
-A professional code-editing environment designed for structured projects, development workflows, and extensibility.
-
-3.3 AI Workspace
-
-AI-powered capabilities:
-
-* AI Assistant.
-* AI Editor.
-* AI Agent.
-
-AI assists users but does not take control of their work.
-
-The Notepad and Code Editor must remain independently useful without AI.
-
-For detailed requirements and implementation behavior, consult the approved PRD, Technical Architecture, and UI/UX Specification.
-
-4. CORE PRODUCT AND BUSINESS PRINCIPLES
-
-The project follows:
+Filosofi Bisnis:
 
 Free First, BYOK Enabled, Community Supported.
 
-Core principles:
+Produk ini menggabungkan tiga lingkungan utama:
 
-* No subscription system.
-* No Freemium/Premium feature tiers.
-* No advertisements.
-* No AI credit system.
-* No automatic billing.
-* No automatic paid service activation.
-* Voluntary community donations only, without additional privileges.
-* Local-First and offline-capable workflows.
-* Cloud-Ready and portable architecture.
-* User-owned data and privacy-conscious design.
-* User control over BYOK credentials and configuration.
-* Owner control over Built-in AI availability and operational limits.
-* Development AI is separate from Product AI.
+1. Professional Notepad.
+2. Professional Code Editor.
+3. AI Workspace: Assistant, Editor, dan Agent.
 
-Do not invent additional monetization systems or paid feature restrictions.
+AI membantu pengguna, tetapi tidak mengambil alih kendali atas pekerjaan mereka.
 
-5. DOCUMENTATION AUTHORITY
+Notepad dan Code Editor harus tetap dapat digunakan secara mandiri tanpa AI.
 
-Follow the authority order in docs/PROJECT_INDEX.md.
+2. OTORITAS DOKUMENTASI
 
-The primary authoritative documents are:
+Gunakan urutan otoritas berikut ketika menafsirkan dokumentasi proyek:
 
-1. Product Vision & Strategy.
-2. Product Requirements Document.
-3. Technical Architecture.
-4. UI/UX Specification.
-5. Development Master Prompt.
-6. Approved Stage Prompts.
-7. Approved Task Prompts.
+1. Keputusan Product Owner yang eksplisit dan masih berlaku.
+2. Product Vision & Strategy yang telah disetujui.
+3. Product Requirements Document (PRD) yang telah disetujui.
+4. Technical Architecture yang telah disetujui.
+5. UI/UX Specification yang telah disetujui.
+6. Development Master Prompt yang telah disetujui.
+7. Development Stage Prompts yang telah disetujui.
+8. Task Prompts yang telah disetujui.
+9. Dokumentasi operasional pendukung.
 
-Explicit and current Owner-approved decisions must be respected.
+Keputusan Owner yang eksplisit, masih berlaku, dan telah disetujui, yang secara sengaja memperbarui keputusan sebelumnya, harus dihormati dan dicerminkan dalam dokumen yang terdampak.
 
-PROJECT_INDEX.md and this AI_ONBOARDING.md are navigation and workflow references. They do not override authoritative project documents.
+PROJECT_INDEX.md dan AI_ONBOARDING.md merupakan referensi navigasi dan alur kerja. Keduanya tidak mengesampingkan dokumen proyek otoritatif atau keputusan eksplisit Owner.
 
-If documentation conflicts:
+Jika ditemukan konflik:
 
-1. Identify the conflicting documents and sections.
-2. Check the latest applicable Owner-approved decision.
-3. Follow the applicable higher-authority source.
-4. Record the discrepancy.
-5. Request Owner clarification when necessary.
-6. Update affected documentation after approval.
+* Identifikasi dokumen dan bagian yang saling bertentangan.
+* Ikuti keputusan yang telah disetujui dan memiliki otoritas lebih tinggi serta berlaku.
+* Jangan mengubah persyaratan yang telah disetujui secara diam-diam.
+* Catat perbedaan tersebut.
+* Minta klarifikasi Owner apabila diperlukan.
+* Perbarui dokumen yang terdampak setelah memperoleh persetujuan.
 
-Never silently change an approved product decision.
+3. DOKUMENTASI INTI PROYEK
 
-6. TASK EXECUTION WORKFLOW
+Tabel berikut mengidentifikasi dokumen proyek kanonis.
 
-For each assigned task:
+Dokumen	Path Kanonis	Versi	Status
+Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md	1.3	Approved
+Product Requirements Document	docs/02-product-requirements/PRD_Final.md	1.2	Approved
+Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Final.md	1.2	Approved
+UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.2	Approved
+Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md	1.1	Approved
 
-Step 1 — Understand the Task
+Versi dan status harus mencerminkan metadata dokumen yang sebenarnya serta persetujuan Owner.
 
-Identify:
+Jangan menganggap sebuah dokumen telah disetujui hanya karena dokumen tersebut tersedia di repository atau telah di-commit ke Git.
 
-* Requested outcome.
-* Scope.
-* Expected deliverables.
-* Relevant acceptance criteria.
-* Restrictions.
-* Required Owner approvals.
+4. DOKUMENTASI PENDUKUNG
 
-Do not expand the task without a clear reason and authorization.
+Dokumen atau Folder	Path Kanonis	Tujuan	Status
+AI Skills Library	docs/06-ai-skills/	Kumpulan skill AI Agent yang dapat digunakan kembali dan instruksi khusus	To be developed
+Quality Assurance	docs/07-quality-assurance/	Rencana pengujian, standar QA, dan validasi penerimaan	To be developed
+Checkpoints	docs/08-checkpoints/	Kondisi proyek persisten, kemajuan, masalah, dan handoff	To be developed
+Release Documentation	docs/09-release/	Perencanaan rilis, deployment, dan kesiapan operasional	To be developed
+AI Onboarding	docs/AI_ONBOARDING.md	Panduan onboarding AI Agent dan alur kerja pengembangan	Operational reference
+Project Index	docs/PROJECT_INDEX.md	Navigasi dokumentasi, versi, status, otoritas, dan indeks proyek	Operational reference
 
-Step 2 — Identify Relevant Documentation
+File placeholder di dalam folder dokumentasi yang belum selesai tidak berarti dokumentasi terkait telah diselesaikan.
 
-Use docs/PROJECT_INDEX.md to locate relevant documents.
+5. DOKUMENTASI ROOT REPOSITORY
 
-Read only:
+File	Tujuan
+README.md	Pengantar utama repository
+docs/PROJECT_INDEX.md	Indeks dokumentasi, versi, status, otoritas, dan navigasi
+docs/AI_ONBOARDING.md	Onboarding AI Agent, alur kerja, dan aturan operasional
 
-* The applicable requirements.
-* The relevant architecture sections.
-* The relevant UI/UX sections.
-* Relevant development instructions.
-* Necessary dependencies.
-* Relevant checkpoints.
+AI Agent harus menggunakan file-file ini untuk memahami repository sebelum memulai tugas.
 
-Do not reread the entire documentation set when valid and current information is already available.
+6. HUBUNGAN DOKUMENTASI DAN NAVIGASI TUGAS
 
-Step 3 — Inspect the Repository
+Gunakan pemetaan berikut untuk mengidentifikasi dokumen utama yang relevan dengan suatu tugas.
 
-Inspect:
+Tugas atau Aktivitas	Dokumen Utama
+Visi produk dan arah strategis	Product Vision & Strategy
+Filosofi bisnis dan kebijakan biaya	Product Vision & Strategy, PRD
+Fitur dan persyaratan produk	PRD
+Kriteria penerimaan dan perilaku produk	PRD
+Implementasi teknis dan arsitektur	Technical Architecture
+Technology stack dan struktur sistem	Technical Architecture
+Database, API, storage, dan sinkronisasi	Technical Architecture, PRD
+Perilaku antarmuka dan interaksi	UI/UX Specification
+Pengalaman responsif dan mobile	UI/UX Specification
+Alur kerja pengembangan dan standar coding	Development Master Prompt
+Perencanaan tahapan pengembangan	Development Stage Prompts
+Instruksi implementasi khusus	Task Prompts
+Penyiapan dan onboarding AI Agent	AI Onboarding, Project Index
+AI coding dan alur kerja khusus	AI Skills Library
+Pengujian dan validasi kualitas	PRD, Technical Architecture, dokumentasi QA
+Pelacakan error dan hambatan	Dokumentasi Checkpoint
+Pemulihan sesi dan handoff	Dokumentasi Checkpoint, AI Onboarding
+Deployment dan rilis	Technical Architecture, Release Documentation
+Persyaratan administratif	PRD, Technical Architecture, UI/UX Specification
 
-* Actual directory structure.
-* Relevant source files.
-* Existing implementations.
-* Package and dependency configuration.
-* Git branch and working tree.
-* Recent changes affecting the task.
-* Existing tests.
-* Relevant checkpoint files.
+AI Agent harus membaca dokumen dan bagian yang relevan, termasuk dependensi yang diperlukan, bukan secara otomatis membaca seluruh dokumen proyek.
 
-Never assume that documented files or features already exist in the repository.
+7. FILE CHECKPOINT KANONIS
 
-Step 4 — Check Existing Work
-
-Before creating a new implementation:
-
-* Check whether a similar feature already exists.
-* Check whether an existing component or service can be reused.
-* Review previous verified implementation results.
-* Check whether the task has already been partially completed.
-* Identify any uncommitted changes that must be preserved.
-
-Avoid duplicating existing work.
-
-Step 5 — Prepare an Implementation Plan
-
-Define:
-
-* Scope.
-* Affected files and components.
-* Dependencies.
-* Implementation approach.
-* Potential risks.
-* Acceptance criteria.
-* Verification plan.
-
-Keep the plan proportional to the task.
-
-Step 6 — Implement
-
-Implement only the authorized scope.
-
-Follow:
-
-* Approved Technical Architecture.
-* Approved PRD.
-* Approved UI/UX Specification.
-* Project coding standards.
-* Security and privacy requirements.
-* Existing repository conventions.
-
-Do not introduce unnecessary abstractions, dependencies, or unrelated features.
-
-Step 7 — Test and Verify
-
-Run relevant tests and checks.
-
-Verify actual behavior rather than assuming that generated code works.
-
-Record:
-
-* Tests performed.
-* Test results.
-* Tests not performed.
-* Known limitations.
-* Unresolved issues.
-
-Step 8 — Update Documentation
-
-Update relevant documentation when implementation changes:
-
-* API behavior.
-* Database structures.
-* Architecture.
-* Security rules.
-* Feature behavior.
-* Important workflows.
-* Dependencies.
-* Development procedures.
-
-Do not modify approved documents in ways that change approved decisions without Owner approval.
-
-Step 9 — Update Checkpoints
-
-Update relevant checkpoint files when meaningful progress occurs.
-
-Step 10 — Report
-
-Provide a concise and factual completion report.
-
-7. CONTEXT-EFFICIENT DEVELOPMENT
-
-Follow the project policy:
-
-Context-Efficient, Request-Efficient, Token-Efficient Development.
-
-The objective is to preserve complete documentation and high implementation quality while minimizing unnecessary context consumption, repeated work, tool calls, API requests, and token usage.
-
-AI Agents must:
-
-1. Use PROJECT_INDEX.md for documentation navigation.
-2. Use this onboarding guide for workflow instructions.
-3. Read only relevant documents and sections.
-4. Include relevant dependencies when they affect the task.
-5. Reuse verified research, implementation results, and test evidence.
-6. Avoid repeating completed analysis.
-7. Avoid unnecessary tool calls and duplicate API requests.
-8. Avoid running tests unrelated to the changed scope unless regression risk justifies them.
-9. Maintain persistent checkpoints.
-10. Keep handoffs concise but sufficient for another agent to continue.
-
-Do not reduce testing, security, privacy, data integrity, or documentation quality merely to save tokens or requests.
-
-8. DEVELOPMENT AI AND PRODUCT AI SEPARATION
-
-Development AI and Product AI are separate systems.
-
-8.1 Development AI
-
-Development AI is used to:
-
-* Build the product.
-* Write and review code.
-* Debug.
-* Test.
-* Maintain the repository.
-* Improve the implementation.
-
-Development AI policy:
-
-* Prioritize suitable free APIs and models.
-* Maintain the Rp0 development-cost target wherever feasible.
-* Evaluate quality, compatibility, quotas, rate limits, terms, privacy, and reliability.
-* Optimize prompts, context, and requests.
-* Never automatically activate paid Development AI services.
-* Obtain explicit Owner approval before incurring Development AI costs.
-
-Development AI credentials and usage must remain separate from Product AI.
-
-8.2 Product AI
-
-Product AI consists of:
-
-* Built-in AI.
-* BYOK.
-
-Built-in AI is controlled by the Owner.
-
-BYOK is user-scoped and controlled by each user.
-
-Product AI provider and model selection follows user preferences and applicable system controls.
-
-Users may choose free or paid providers and models, subject to:
-
-* Provider availability.
-* Compatibility.
-* Provider quotas and limits.
-* Transparent cost information.
-* Explicit consent for paid usage.
-* Owner-controlled Built-in AI settings.
-
-The Development AI Free-First policy does not restrict Product AI provider or model selection.
-
-No automatic paid fallback is permitted.
-
-Never mix credentials, configuration, usage, or billing contexts between Development AI and Product AI.
-
-9. CODE QUALITY AND SECURITY
-
-All implementation must follow the approved Technical Architecture and project coding standards.
-
-Prioritize:
-
-* Readability.
-* Maintainability.
-* Type safety.
-* Modularity.
-* Reusability.
-* Security.
-* Performance.
-* Accessibility.
-* Responsive design.
-* Testability.
-
-Security requirements include:
-
-* Validate untrusted inputs.
-* Protect authentication and authorization boundaries.
-* Never expose API keys, secrets, or credentials.
-* Do not log sensitive credentials or private user content unnecessarily.
-* Preserve local data and unsynchronized changes.
-* Do not silently overwrite conflicting user data.
-* Isolate untrusted code execution.
-* Follow approved BYOK privacy requirements.
-* Respect least-privilege access.
-* Record sensitive administrative actions where required.
-
-Never weaken security to simplify implementation.
-
-10. TESTING AND VERIFICATION
-
-Before declaring a task complete:
-
-1. Verify implementation against acceptance criteria.
-2. Run relevant unit tests.
-3. Run relevant integration or component tests.
-4. Run end-to-end or regression tests when justified by the scope.
-5. Check affected existing functionality.
-6. Review error handling and security implications.
-7. Report tests that were not run.
-8. Record known limitations and unresolved issues.
-
-Distinguish between:
-
-* Implemented.
-* Tested.
-* Verified.
-* Not Verified.
-* Blocked.
-
-Never fabricate test results.
-
-Never claim success based solely on code generation.
-
-11. CHECKPOINTS AND HANDOFF
-
-The canonical checkpoint directory is:
+Direktori checkpoint kanonis adalah:
 
 docs/08-checkpoints/
 
-Use these filenames:
+Gunakan nama file berikut secara konsisten:
 
-File	Purpose
-PROJECT_STATE.md	Current project state and context
-ARCHITECTURE.md	Current architecture reference
-IMPLEMENTATION_STATUS.md	Implementation progress
-TASK_LOG.md	Development activity history
-KNOWN_ISSUES.md	Known issues and blockers
-NEXT_TASK.md	Next actionable task
-CHANGELOG.md	Significant project changes
-HANDOFF.md	Context transfer between sessions or agents
+File	Tujuan
+PROJECT_STATE.md	Kondisi proyek, konteks, dan kondisi penting saat ini
+ARCHITECTURE.md	Referensi arsitektur saat ini dan keputusan arsitektur yang relevan
+IMPLEMENTATION_STATUS.md	Kemajuan implementasi dan komponen yang telah diselesaikan
+TASK_LOG.md	Riwayat aktivitas pengembangan dan tugas yang telah diselesaikan
+KNOWN_ISSUES.md	Bug, hambatan, risiko, dan masalah yang belum terselesaikan
+NEXT_TASK.md	Tugas langsung berikutnya beserta persyaratannya
+CHANGELOG.md	Catatan perubahan penting proyek
+HANDOFF.md	Pemindahan konteks antarsesi pengembangan atau antar-AI Agent
 
-Update only the checkpoint files relevant to the work performed.
+Nama-nama file tersebut bersifat kanonis dan harus digunakan oleh instruksi pengembangan serta dokumentasi checkpoint yang baru.
 
-11.1 Checkpoint Information
+File checkpoint harus diperbarui ketika terjadi perubahan yang berarti.
 
-Record, where applicable:
+Jangan menduplikasi seluruh dokumen otoritatif ke dalam file checkpoint. Cukup rujuk dokumen dan bagian yang relevan.
 
-* Current stage.
-* Current task.
-* Task status.
-* Completed work.
-* In-progress work.
-* Pending work.
-* Files created.
-* Files modified.
-* Important implementation details.
-* Tests performed.
-* Test results.
-* Known issues.
-* Decisions.
-* Risks.
-* Next action.
+8. PRINSIP PENGEMBANGAN
 
-Do not duplicate entire authoritative documents in checkpoints.
+Seluruh aktivitas pengembangan harus mengikuti prinsip-prinsip berikut:
 
-Reference the relevant document and section instead.
+1. Mempertahankan keputusan Product Owner yang telah disetujui.
+2. Mengikuti persyaratan produk dan arsitektur teknis yang telah disetujui.
+3. Mempertahankan alur kerja Local-First dan kemampuan offline.
+4. Melindungi data pengguna dan perubahan yang belum disinkronkan.
+5. Menghindari penimpaan data secara diam-diam.
+6. Mempertahankan arsitektur yang portabel dan vendor-neutral.
+7. Memisahkan Built-in AI, BYOK, dan Development AI.
+8. Melindungi kredensial BYOK pengguna.
+9. Tidak memperkenalkan layanan berbayar otomatis, sistem berlangganan, atau penagihan.
+10. Tidak memperkenalkan layanan Development AI berbayar tanpa persetujuan eksplisit Owner.
+11. Tidak menerapkan pembatasan Free-First Development AI terhadap pemilihan provider Product AI.
+12. Mempertahankan keamanan, privasi, dan integritas data.
+13. Mempertahankan dokumentasi yang lengkap dan akurat.
+14. Menggunakan alur kerja pengembangan yang efisien dalam penggunaan konteks, permintaan, dan token.
+15. Memverifikasi implementasi dan hasil pengujian sebelum menyatakan tugas selesai.
+16. Memelihara checkpoint persisten dan handoff yang jelas.
 
-11.2 Handoff Requirements
+9. PEMISAHAN DEVELOPMENT AI DAN PRODUCT AI
 
-A handoff must be understandable by another AI Agent without access to the previous conversation.
+Development AI dan Product AI merupakan konteks yang terpisah.
 
-Include:
+Development AI:
 
-* Product context relevant to the task.
-* Relevant approved requirements.
-* Current repository state.
-* Current stage and task.
-* Completed work.
-* Incomplete work.
-* Files changed.
-* Test results.
-* Known issues.
-* Decisions and restrictions.
-* Owner approvals still required.
-* Exact next action.
+* Digunakan untuk membangun, menguji, memelihara, dan meningkatkan produk.
+* Memprioritaskan API dan model gratis yang sesuai.
+* Mengikuti target biaya pengembangan Rp0.
+* Memerlukan persetujuan eksplisit Owner sebelum penggunaan berbayar.
+* Tidak boleh menggunakan kembali kredensial atau konteks penggunaan Product AI.
 
-The receiving AI Agent must verify the actual repository state before continuing.
+Product AI:
 
-12. RECOVERY PROCEDURE
+Terdiri dari Built-in AI dan BYOK.
 
-When starting a new session or recovering interrupted work:
+* Built-in AI dikendalikan oleh Owner.
+* BYOK dikonfigurasi dan dikendalikan oleh masing-masing pengguna.
+* Pemilihan provider dan model Product AI mengikuti preferensi pengguna serta kontrol sistem yang berlaku.
+* Pengguna dapat memilih provider dan model gratis maupun berbayar.
+* Penggunaan berbayar memerlukan informasi biaya yang transparan dan persetujuan eksplisit.
+* Tidak diperbolehkan melakukan fallback berbayar secara otomatis.
 
-1. Read the Development Master Prompt.
-2. Read docs/PROJECT_INDEX.md.
-3. Read docs/AI_ONBOARDING.md.
-4. Identify the task-relevant authoritative documents and sections.
-5. Read only those documents and their necessary dependencies.
-6. Read the latest relevant checkpoint and handoff.
-7. Inspect the actual repository and Git state.
-8. Compare the actual repository state with checkpoint records.
-9. Identify completed, incomplete, and conflicting work.
-10. Verify previous test results where practical.
-11. Prepare a concise recovery summary.
-12. Continue from the last safe and verified point.
+Kebijakan Free-First Development AI tidak membatasi pilihan provider atau model Product AI.
 
-Do not automatically reread all project documentation.
+10. ATURAN PEMELIHARAAN DOKUMENTASI
 
-Do not repeat completed work unnecessarily when valid evidence exists.
+Setiap kali dokumen penting dibuat atau direvisi:
 
-If checkpoint information conflicts with the actual repository, inspect the repository and verified Git history before proceeding.
+1. Gunakan nama file kanonis.
+2. Catat versi dan status di dalam dokumen.
+3. Perbarui indeks ini jika path, versi, status, atau peran dokumen berubah.
+4. Tinjau dependensi antardokumen yang relevan.
+5. Pertahankan keputusan yang telah disetujui.
+6. Catat persetujuan Owner apabila diperlukan.
+7. Jangan membuat dokumen duplikat apabila dokumen kanonis yang sudah ada seharusnya diperbarui.
+8. Pertahankan versi sebelumnya melalui Git history.
+9. Tandai dokumen yang telah digantikan sebagai Superseded jika berlaku.
 
-Do not invent missing decisions or assume unfinished work is complete.
+Nomor versi harus dicatat di metadata dokumen dan indeks ini, bukan pada nama file kanonis.
 
-13. OWNER APPROVAL REQUIREMENTS
+11. PENGGUNAAN DOKUMENTASI YANG EFISIEN DALAM PENGGUNAAN KONTEKS
 
-Request explicit Owner approval before:
+Proyek ini mempertahankan dokumentasi lengkap sekaligus menghindari konsumsi konteks yang tidak diperlukan.
 
-* Changing approved product scope.
-* Changing business or cost policies.
-* Introducing paid services or billing.
-* Activating paid Development AI services.
-* Changing foundational architecture.
-* Changing security or privacy policies.
-* Deleting important user data.
-* Performing destructive database operations.
-* Making irreversible or high-impact changes.
-* Publishing a production release when approval is required.
+AI Agent dan developer wajib:
 
-Do not treat a suggestion, assumption, generated implementation, or silence as approval.
+* Memeriksa indeks ini sebelum memilih dokumentasi.
+* Menggunakan AI Onboarding untuk memahami alur kerja pengembangan.
+* Hanya membaca dokumen dan bagian yang relevan.
+* Menyertakan dependensi yang secara material memengaruhi tugas.
+* Menggunakan kembali temuan dan hasil pengujian sebelumnya yang telah diverifikasi.
+* Menghindari analisis, pemanggilan tool, dan permintaan API yang berulang.
+* Memelihara checkpoint dan handoff.
+* Memperbarui dokumentasi ketika implementasi atau keputusan yang telah disetujui berubah.
 
-14. DOCUMENTATION MAINTENANCE
+Efisiensi tidak boleh mengorbankan persyaratan produk, keamanan, integritas data, pengujian, atau kualitas implementasi.
 
-Documentation must reflect actual implementation and approved decisions.
+12. STATUS DOKUMEN DAN KONTROL VERSI
 
-When creating or revising documentation:
+Status berikut digunakan:
 
-1. Use canonical filenames.
-2. Record version and status in document metadata.
-3. Update PROJECT_INDEX.md when document paths, versions, status, or roles change.
-4. Check cross-document dependencies.
-5. Preserve approved decisions.
-6. Record Owner approval where required.
-7. Avoid unnecessary duplicate documents.
-8. Preserve historical versions through Git history.
+Status	Arti
+Draft	Masih dalam proses penyusunan
+Under Review	Menunggu peninjauan Owner
+Approved	Telah disetujui secara eksplisit oleh Owner
+Superseded	Telah digantikan oleh versi lebih baru yang telah disetujui
+Archived	Dipertahankan sebagai referensi historis
 
-Navigation and workflow documentation must not override authoritative project documents.
+Project Index harus diperbarui setelah revisi dokumen disetujui.
 
-15. COMPLETION REPORT
+Git commit tidak secara otomatis berarti dokumen telah disetujui oleh Owner.
 
-At the end of each task, provide a concise report containing:
+13. PRINSIP AKHIR PEMELIHARAAN INDEKS
 
-Task: What was requested.
+File ini merupakan referensi navigasi utama untuk dokumentasi proyek.
 
-Status: Completed / In Progress / Blocked / Not Verified.
+Tujuannya adalah membantu developer dan AI Agent menemukan informasi yang benar secara efisien, memahami otoritas dokumen, serta menghindari pembacaan yang tidak diperlukan dan pekerjaan duplikat.
 
-Changes: Files and components actually modified.
+File ini harus selalu selaras dengan kondisi repository yang sebenarnya.
 
-Requirements: Requirements addressed.
-
-Verification: Tests and checks performed, including results.
-
-Issues: Remaining errors or limitations.
-
-Checkpoint: Relevant checkpoint files updated.
-
-Next Action: The next logical task.
-
-Do not claim completion when work is only planned or partially implemented.
-
-16. FINAL ONBOARDING PRINCIPLE
-
-Every AI Agent must understand the project before changing it.
-
-The agent must preserve approved decisions, inspect the actual repository, read only relevant documentation, implement within authorized scope, verify results, and preserve enough context for another agent to continue safely.
-
-Understand first. Implement carefully. Verify honestly. Document accurately. Preserve progress. Respect Owner authority.
+File ini tidak boleh menjadi sumber persyaratan produk yang berdiri sendiri atau mengesampingkan keputusan Owner yang telah disetujui.
