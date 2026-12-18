@@ -18,6 +18,8 @@ Tujuannya adalah memastikan bahwa AI Agent:
 
 Dokumen ini merupakan panduan operasional. Dokumen ini tidak menggantikan atau mengesampingkan dokumen proyek otoritatif yang telah disetujui maupun keputusan eksplisit dari Owner.
 
+⸻
+
 2. DOKUMEN AWAL YANG WAJIB DIBACA
 
 Pada awal setiap tugas baru, AI Agent wajib memeriksa:
@@ -29,6 +31,8 @@ Pada awal setiap tugas baru, AI Agent wajib memeriksa:
 Selanjutnya, identifikasi dan baca hanya dokumen serta bagian otoritatif yang relevan dengan tugas yang diberikan dan dependensinya.
 
 Jangan secara otomatis memuat seluruh dokumentasi proyek ke dalam konteks.
+
+⸻
 
 3. PEMAHAMAN PRODUK
 
@@ -68,6 +72,8 @@ Notepad dan Code Editor harus tetap dapat digunakan secara mandiri tanpa AI.
 
 Untuk persyaratan terperinci dan perilaku implementasi, lihat PRD, Technical Architecture, dan UI/UX Specification yang telah disetujui.
 
+⸻
+
 4. PRINSIP INTI PRODUK DAN BISNIS
 
 Proyek ini mengikuti prinsip:
@@ -91,6 +97,8 @@ Prinsip inti:
 * Development AI terpisah dari Product AI.
 
 Jangan menciptakan sistem monetisasi tambahan atau pembatasan fitur berbayar.
+
+⸻
 
 5. OTORITAS DOKUMENTASI
 
@@ -120,6 +128,8 @@ Jika terdapat konflik dokumentasi:
 6. Perbarui dokumentasi yang terdampak setelah memperoleh persetujuan.
 
 Jangan pernah mengubah keputusan yang telah disetujui secara diam-diam.
+
+⸻
 
 6. ALUR EKSEKUSI TUGAS
 
@@ -246,6 +256,8 @@ Langkah 10 — Membuat Laporan
 
 Berikan laporan penyelesaian yang ringkas dan faktual.
 
+⸻
+
 7. PENGEMBANGAN YANG EFISIEN DALAM PENGGUNAAN KONTEKS
 
 Ikuti kebijakan proyek:
@@ -268,6 +280,8 @@ AI Agent wajib:
 10. Menjaga proses handoff tetap ringkas tetapi cukup agar AI Agent lain dapat melanjutkan pekerjaan.
 
 Jangan mengurangi pengujian, keamanan, privasi, integritas data, atau kualitas dokumentasi hanya untuk menghemat token atau permintaan.
+
+⸻
 
 8. PEMISAHAN DEVELOPMENT AI DAN PRODUCT AI
 
@@ -323,6 +337,8 @@ Tidak diperbolehkan melakukan fallback berbayar secara otomatis.
 
 Jangan pernah mencampur kredensial, konfigurasi, konteks penggunaan, atau penagihan antara Development AI dan Product AI.
 
+⸻
+
 9. KUALITAS KODE DAN KEAMANAN
 
 Seluruh implementasi harus mengikuti Technical Architecture yang telah disetujui dan standar coding proyek.
@@ -355,6 +371,8 @@ Persyaratan keamanan mencakup:
 
 Jangan pernah melemahkan keamanan demi menyederhanakan implementasi.
 
+⸻
+
 10. PENGUJIAN DAN VERIFIKASI
 
 Sebelum menyatakan tugas selesai:
@@ -379,6 +397,8 @@ Bedakan antara:
 Jangan pernah membuat-buat hasil pengujian.
 
 Jangan menyatakan keberhasilan hanya berdasarkan kode yang dihasilkan.
+
+⸻
 
 11. CHECKPOINT DAN HANDOFF
 
@@ -445,6 +465,8 @@ Sertakan:
 
 AI Agent penerima harus memverifikasi kondisi repository yang sebenarnya sebelum melanjutkan.
 
+⸻
+
 12. PROSEDUR PEMULIHAN (RECOVERY PROCEDURE)
 
 Ketika memulai sesi baru atau memulihkan pekerjaan yang terhenti, AI Agent wajib mengikuti urutan berikut:
@@ -470,6 +492,8 @@ Jika informasi checkpoint bertentangan dengan kondisi repository yang sebenarnya
 
 Jangan mengarang keputusan yang tidak tersedia atau menganggap pekerjaan yang belum selesai sebagai pekerjaan yang sudah selesai.
 
+⸻
+
 13. PERSETUJUAN OWNER
 
 Minta persetujuan eksplisit Owner sebelum:
@@ -487,6 +511,10 @@ Minta persetujuan eksplisit Owner sebelum:
 
 Jangan menganggap saran, asumsi, implementasi yang dihasilkan, atau tidak adanya tanggapan sebagai persetujuan.
 
+Untuk status persetujuan dokumen, ikuti proses Owner yang tercantum dalam PROJECT_INDEX.md: dokumen yang telah dibaca Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap Approved.
+
+⸻
+
 14. PEMELIHARAAN DOKUMENTASI
 
 Dokumentasi harus mencerminkan implementasi yang sebenarnya dan keputusan yang telah disetujui.
@@ -494,15 +522,17 @@ Dokumentasi harus mencerminkan implementasi yang sebenarnya dan keputusan yang t
 Ketika membuat atau merevisi dokumentasi:
 
 1. Gunakan nama file kanonis.
-2. Catat versi dan status di metadata dokumen.
-3. Perbarui PROJECT_INDEX.md apabila path, versi, status, atau peran dokumen berubah.
+2. Pertahankan isi dokumen agar hanya memuat judul dan konten substantif. Jangan menambahkan metadata administratif seperti nomor versi, status persetujuan, tanggal pembaruan, riwayat revisi, atau informasi administratif sejenis.
+3. Perbarui docs/PROJECT_INDEX.md apabila path, versi, status, atau peran dokumen berubah.
 4. Periksa dependensi antardokumen.
 5. Pertahankan keputusan yang telah disetujui.
-6. Catat persetujuan Owner apabila diwajibkan.
+6. Pastikan status persetujuan Owner dicatat di PROJECT_INDEX.md.
 7. Hindari pembuatan dokumen duplikat yang tidak diperlukan.
 8. Pertahankan versi historis melalui Git history.
 
 Dokumentasi navigasi dan alur kerja tidak boleh mengesampingkan dokumen proyek otoritatif.
+
+⸻
 
 15. LAPORAN PENYELESAIAN
 
@@ -525,6 +555,8 @@ Checkpoint: File checkpoint relevan yang diperbarui.
 Next Action: Tugas logis berikutnya.
 
 Jangan mengklaim pekerjaan telah selesai apabila pekerjaan baru direncanakan atau baru diselesaikan sebagian.
+
+⸻
 
 16. PRINSIP AKHIR ONBOARDING
 
