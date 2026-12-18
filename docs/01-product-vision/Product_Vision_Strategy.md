@@ -658,17 +658,21 @@ Model yang belum memenuhi kriteria tidak boleh digunakan otomatis untuk tugas pe
 
 5.10 Free API Priority During Development
 
-Selama pembangunan dan penggunaan pribadi:
+The project follows a Free-First approach during development and personal development use to minimize development costs and maintain the Rp0 development-cost target.
 
-* Mengutamakan API gratis atau free tier.
-* Tidak mewajibkan langganan berbayar.
-* Tidak menggunakan pay-as-you-go tanpa persetujuan.
-* Tidak menggunakan paid fallback otomatis.
-* Jika kuota habis, tugas dapat menunggu atau beralih ke provider gratis yang memenuhi syarat.
-* Tidak menggunakan metode yang melanggar ketentuan provider untuk menghindari limit.
+This priority applies specifically to Development AI: AI services, APIs, and models used to build, test, maintain, and improve the product.
 
-Setiap provider harus diperiksa terkait kuota, rate limit, token limit, syarat penggunaan, privasi, dan kompatibilitas.
+Development AI should prioritize suitable free services while considering quality, compatibility, quotas, rate limits, terms of service, privacy, and reliability.
 
+Paid Development AI services and other paid development resources require explicit Owner approval. No automatic paid fallback, subscription, upgrade, or billing is permitted.
+
+This policy does not impose a global Free-First restriction on Product AI.
+
+Product AI consists of Built-in AI and BYOK. Its provider and model selection follows approved product requirements, user preferences, provider availability, transparent cost information, explicit consent, and applicable Owner-controlled settings.
+
+Users may choose free or paid Product AI providers and models according to their preferences and the applicable system controls.
+
+Development AI and Product AI must remain separate in credentials, configuration, usage, access control, and cost management.
 5.11 AI Data Privacy
 
 * Dokumen tidak dikirim seluruhnya secara otomatis.
