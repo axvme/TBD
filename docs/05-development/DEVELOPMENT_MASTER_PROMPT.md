@@ -282,7 +282,7 @@ Perubahan yang memengaruhi keputusan yang telah disetujui membutuhkan persetujua
 
 5.1 Free First
 
-Target biaya Rp0 berlaku untuk Development AI dan infrastruktur yang digunakan dalam proses pengembangan. Target ini tidak membatasi pilihan Product AI pengguna dan tidak menetapkan bahwa seluruh biaya operasional produk harus Rp0. Biaya operasional produk memerlukan evaluasi serta persetujuan Owner secara terpisah; penggunaan Product AI berbayar mengikuti persetujuan eksplisit pengguna atau konfigurasi Built-in AI yang dikendalikan Owner. Tidak boleh ada billing atau paid fallback otomatis.
+Proyek menargetkan biaya pengembangan dan operasional penggunaan pribadi sebesar Rp0 selama secara teknis dan aman memungkinkan.
 
 Prioritas Free-First untuk API dan model secara khusus berlaku bagi Development AI, yaitu layanan AI, API, dan model yang digunakan untuk membangun, menguji, memelihara, dan meningkatkan produk.
 

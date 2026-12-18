@@ -32,7 +32,7 @@ Laporan repository/environment dengan commit yang tepat; dependency/risk registe
 
 ## Pengujian dan kondisi penghentian
 
-Lakukan pemeriksaan repository secara read-only dan inventarisasi tests yang sudah ada. Catat perintah dan hasil secara tepat jika dijalankan; jika tidak dijalankan, tulis Not Run. Hentikan pekerjaan jika kondisi repository tidak konsisten, terdapat keputusan berdampak tinggi yang belum terselesaikan, ada biaya yang diperlukan, atau terdapat kekurangan dalam desain keamanan.
+Lakukan pemeriksaan source code, package manifests, application configuration, runtime state, dan data pengguna secara read-only serta inventarisasi tests yang sudah ada. Stage 00 adalah tahap validasi/perencanaan, bukan tahap implementasi aplikasi. Stage 00 boleh membuat atau memperbarui artefak perencanaan saja—laporan validasi, dependency/risk register, draft ADR, catatan kelayakan provider/biaya, dan checkpoint/handoff—tanpa mengubah source code, dependensi aplikasi, konfigurasi runtime, schema, atau data pengguna. Catat perintah dan hasil secara tepat jika dijalankan; jika tidak dijalankan, tulis Not Run. Setiap perubahan dokumentasi perencanaan harus berada dalam branch yang diizinkan; commit tetap memerlukan persetujuan terpisah. Hentikan pekerjaan jika kondisi repository tidak konsisten, terdapat keputusan berdampak tinggi yang belum terselesaikan, ada biaya yang diperlukan, atau terdapat kekurangan dalam desain keamanan.
 
 ## Persetujuan
 

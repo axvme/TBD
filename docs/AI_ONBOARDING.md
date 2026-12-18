@@ -24,9 +24,11 @@ Dokumen ini merupakan panduan operasional. Dokumen ini tidak menggantikan atau m
 
 Pada awal setiap tugas baru, AI Agent wajib memeriksa:
 
-1. docs/PROJECT_INDEX.md
-2. docs/AI_ONBOARDING.md
-3. docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
+1. docs/PROJECT_INDEX.md untuk menemukan struktur, otoritas, versi, dan status dokumentasi.
+2. docs/AI_ONBOARDING.md untuk memahami aturan operasional yang relevan.
+3. docs/05-development/DEVELOPMENT_MASTER_PROMPT.md untuk memahami batas kewenangan dan instruksi pengembangan yang berlaku.
+
+Untuk Development Master Prompt, baca bagian global yang diperlukan untuk tugas tersebut—terutama kewenangan, keamanan/privasi, biaya, alur kerja, dan governance—serta bagian khusus yang relevan. Jangan memuat seluruh Master Prompt secara otomatis untuk tugas rutin. Baca lebih luas apabila tugas berupa audit menyeluruh, konflik lintas dokumen, atau risiko mengharuskan konteks tambahan.
 
 Selanjutnya, identifikasi dan baca hanya dokumen serta bagian otoritatif yang relevan dengan tugas yang diberikan dan dependensinya.
 
