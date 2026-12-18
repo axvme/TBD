@@ -491,7 +491,7 @@ Menetapkan aturan permanen dan batas kewenangan bagi seluruh AI Coding Agent.
 
 Level 2: Development Stage Prompts
 
-Menentukan setiap tahap pengembangan, tujuan, deliverable, dependensi, dan acceptance criteria.
+Menentukan setiap tahap pengembangan, tujuan, deliverable, dependensi, dan acceptance criteria. Hanya Stage Prompt yang secara eksplisit berstatus Approved di PROJECT_INDEX dan telah diizinkan Owner yang boleh dijalankan. File Draft atau Under Review adalah rancangan untuk ditinjau, bukan instruksi kerja atau izin implementasi.
 
 Level 3: Task Prompts
 
@@ -989,7 +989,7 @@ Urutan baseline:
 
 Urutan teknis ini harus digunakan sebagai baseline yang konsisten dengan Technical Architecture.
 
-Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui, dependensi aktual, hasil proof-of-concept, dan kesiapan lingkungan pengembangan.
+Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui, dependensi aktual, hasil proof-of-concept, dan kesiapan lingkungan pengembangan. Stage Prompts di docs/05-development/stages/ yang masih berstatus Draft — Pending Owner Approval tidak boleh dieksekusi meskipun tersedia di repository.
 
 Stage Prompts boleh membagi pekerjaan menjadi task yang lebih kecil atau menyesuaikan urutan pelaksanaan berdasarkan dependensi yang telah diverifikasi. Penyesuaian tersebut tidak boleh secara diam-diam mengubah prioritas arsitektur atau ruang lingkup produk yang telah disetujui.
 

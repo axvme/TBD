@@ -539,7 +539,7 @@ BYOK OFF tidak boleh otomatis mengaktifkan Built-in AI.
 
 Arsitektur harus mendukung beberapa provider dan model melalui lapisan adapter.
 
-Provider yang dapat dipertimbangkan:
+Provider wajib MVP:
 
 * OpenAI.
 * Gemini.
@@ -1060,18 +1060,19 @@ Target kemampuan:
 
 Panel dan fitur kompleks dapat menggunakan layar khusus atau bottom sheet agar nyaman pada perangkat kecil.
 
-7.12 Kolaborasi Real-Time
+7.12 Kolaborasi
 
-Kolaborasi masuk Roadmap.
+Basic Collaboration merupakan bagian wajib MVP: berbagi dokumen/workspace, undangan, role Owner/Editor/Viewer, permission enforcement, sinkronisasi konten bersama, pengelolaan anggota, dan revocation. Berlaku untuk dokumen dan kode sesuai dukungan resource.
 
-Arsitektur harus dapat diperluas untuk mendukung:
+Arsitektur dan UX mendukung:
+* Invite dan penerimaan undangan yang terikat pada identitas penerima.
+* Viewer read-only dan Editor dengan izin tulis sesuai resource.
+* Daftar anggota, perubahan role, remove/leave, dan revoke access.
+* E2EE per resource dengan encrypted key envelope bagi setiap collaborator berwenang.
+* Key rotation untuk konten berikutnya setelah revocation.
+* Status sinkronisasi konten bersama dan penanganan konflik yang aman.
 
-* Kolaborasi dokumen.
-* Kolaborasi kode.
-* Shared Workspace.
-* Presence.
-* Collaborative Editing.
-* Permission Management.
+Advanced simultaneous editing, shared cursors/selections, presence, dan collaborative editing real-time tingkat lanjut merupakan roadmap. Penundaan fitur advanced tidak boleh menunda Basic Collaboration MVP.
 
 ⸻
 
@@ -1120,7 +1121,7 @@ Provider yang dapat dipertimbangkan:
 * OneDrive.
 * Dropbox.
 * Nextcloud.
-* Provider lain yang memenuhi persyaratan integrasi.
+
 
 External Cloud Storage tersedia bagi semua pengguna tanpa pembatasan paket atau langganan.
 
@@ -1137,9 +1138,9 @@ Target kemampuan:
 * Open Files.
 * Edit Files.
 * Save Back to Provider.
-* Move Between Providers.
+* Move Between Providers (hanya jika didukung API provider).
 * Local Cache.
-* Offline Access.
+* Offline Access sesuai kemampuan cache, izin, dan batas API provider; status harus akurat.
 * Sync Status.
 * Conflict Detection.
 * Conflict Resolution.
@@ -2281,8 +2282,10 @@ MVP mencakup fondasi produk:
 * File Management.
 * Project Management.
 * Local Storage.
-* Cloud Sync sesuai kelayakan.
-* Basic External Cloud Storage Integration sesuai kelayakan.
+* Real-Time Sync lintas perangkat untuk akun yang sama, termasuk offline queue dan conflict handling.
+* External Cloud Storage wajib: Google Drive, OneDrive, Dropbox, dan Nextcloud; masing-masing mendukung Encrypted Workspace Storage serta General External File Access sesuai kemampuan API yang diverifikasi.
+* E2EE client-side untuk seluruh konten workspace, termasuk key lifecycle dan AI consent boundary.
+* Basic Collaboration dengan E2EE.
 * Security Foundation.
 * Git.
 * Terminal.
@@ -2334,15 +2337,14 @@ Notepad
 
 Collaboration
 
-* Real-Time Collaboration.
-* Shared Workspace.
-* Collaborative Editing.
-* Advanced Permission.
+* Advanced simultaneous editing.
+* Shared cursors, selections, dan presence.
+* Advanced collaboration workflows dan permission di luar Owner/Editor/Viewer.
 
 Storage
 
 * Advanced Cloud Features.
-* Advanced External Storage Integration.
+* Advanced External Storage capabilities di luar dua mode wajib MVP, setelah dukungan API dan keamanan diverifikasi.
 * Advanced Backup.
 * Advanced Recovery.
 * Advanced Sync.

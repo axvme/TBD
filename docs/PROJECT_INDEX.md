@@ -62,11 +62,11 @@ Jika ditemukan konflik:
 Tabel berikut mengidentifikasi dokumen proyek kanonis.
 
 Dokumen	Path Kanonis	Versi	Status
-Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md	1.3	Approved
-Product Requirements Document	docs/02-product-requirements/PRD_Final.md	1.2	Approved
-Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Final.md	1.2	Approved
-UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.2	Approved
-Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md	1.1	Approved
+Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md	1.3	Under Review
+Product Requirements Document	docs/02-product-requirements/PRD_Final.md	1.2	Under Review
+Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Final.md	1.2	Under Review
+UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.2	Under Review
+Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md	1.1	Under Review
 
 PROJECT_INDEX.md merupakan pusat pencatatan versi dan status dokumen proyek.
 
@@ -87,6 +87,7 @@ AI Skills Library	docs/06-ai-skills/	Kumpulan skill AI Agent yang dapat digunaka
 Quality Assurance	docs/07-quality-assurance/	Strategi QA, matriks pengujian, keamanan, dan acceptance criteria	Maintained
 Checkpoints	docs/08-checkpoints/	Kondisi proyek persisten, kemajuan, masalah, dan handoff	Maintained
 Release Documentation	docs/09-release/	Strategi rilis, checklist, deployment, rollback, dan release gates	Maintained
+Development Stage Prompts	docs/05-development/stages/	Rancangan tahapan implementasi; seluruh prompt masih draft dan belum boleh dieksekusi	Draft — Pending Owner Approval
 AI Onboarding	docs/AI_ONBOARDING.md	Panduan onboarding AI Agent dan alur kerja pengembangan	Operational reference
 Project Index	docs/PROJECT_INDEX.md	Navigasi dokumentasi, versi, status, otoritas, dan indeks proyek	Operational reference
 
@@ -287,7 +288,7 @@ File ini tidak boleh menjadi sumber persyaratan produk yang berdiri sendiri atau
 Standar kanonis: docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md. Development AI wajib menerapkan Context Budget (panduan, bukan hard cap), Dependency-aware Reading, Change-based Context, Compact Handoff, Model Routing berbasis kompleksitas/risiko, dan Request Efficiency. Perluas konteks dan tes bila dibutuhkan untuk keamanan/kebenaran; jangan menghemat token dengan mengurangi kualitas atau security tests.
 
 15. DOKUMEN PENDUKUNG KANONIS
-Development: docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md; docs/05-development/stages/README.md.
+Development: docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md; docs/05-development/stages/README.md; STAGE_00_FOUNDATION_AND_DECISIONS.md; STAGE_01_PLATFORM_FOUNDATION.md; STAGE_02_EDITORS.md; STAGE_03_E2EE.md; STAGE_04_REALTIME_SYNC.md; STAGE_05_BASIC_COLLABORATION.md; STAGE_06_EXTERNAL_STORAGE.md; STAGE_07_AI_WORKSPACE.md; STAGE_08_ADMIN_QA_RELEASE.md. Semua Stage Prompts berstatus Draft — Pending Owner Approval dan tidak boleh dieksekusi sampai prompt terkait disetujui secara eksplisit.
 AI Skills: docs/06-ai-skills/AI_SKILLS_STANDARD.md; docs/06-ai-skills/AI_SKILLS_TEMPLATE.md.
 QA: docs/07-quality-assurance/QA_STRATEGY.md; TEST_MATRIX.md; SECURITY_TEST_PLAN.md; ACCEPTANCE_CRITERIA.md.
 Checkpoints: PROJECT_STATE.md; ARCHITECTURE.md; IMPLEMENTATION_STATUS.md; TASK_LOG.md; KNOWN_ISSUES.md; NEXT_TASK.md; CHANGELOG.md; HANDOFF.md di docs/08-checkpoints/.

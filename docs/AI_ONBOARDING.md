@@ -111,7 +111,7 @@ Dokumen utama yang bersifat otoritatif adalah:
 3. Technical Architecture.
 4. UI/UX Specification.
 5. Development Master Prompt.
-6. Development Stage Prompts yang telah disetujui.
+6. Development Stage Prompts yang telah disetujui. Stage Prompts berstatus Draft atau Under Review hanya bahan peninjauan dan tidak boleh dieksekusi sampai Owner menyetujui prompt terkait.
 7. Task Prompts yang telah disetujui.
 
 Keputusan Owner yang eksplisit, masih berlaku, dan telah disetujui harus dihormati.
