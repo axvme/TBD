@@ -301,7 +301,7 @@ Development AI digunakan untuk:
 Kebijakan Development AI:
 
 * Memprioritaskan API dan model gratis yang sesuai.
-* Mempertahankan target biaya pengembangan Rp0 sejauh memungkinkan.
+* Mempertahankan target biaya Rp0 untuk Development AI dan infrastruktur pengembangan sejauh memungkinkan.
 * Mengevaluasi kualitas, kompatibilitas, kuota, batas penggunaan, ketentuan layanan, privasi, dan keandalan.
 * Mengoptimalkan prompt, konteks, dan permintaan.
 * Tidak pernah mengaktifkan layanan Development AI berbayar secara otomatis.

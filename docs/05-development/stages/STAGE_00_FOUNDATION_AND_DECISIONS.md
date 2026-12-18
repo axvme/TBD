@@ -20,7 +20,7 @@ PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX
 1. Perlakukan proyek sebagai pembangunan aplikasi baru (greenfield). Repository saat ini terutama berisi dokumentasi dan spesifikasi; verifikasi branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Identifikasi dan catat komponen aplikasi yang belum tersedia; implementasi dilakukan pada stage berikutnya hanya setelah stage terkait disetujui Owner. Jangan menyimpulkan implementasi dari keberadaan dokumentasi, konfigurasi, folder, atau placeholder.
 2. Inventarisasi runtime/tooling, batas sumber daya lokal, dependencies, tests yang tersedia, serta status build.
 3. Petakan modul MVP, dependensi, blockers, dan risiko.
-4. Evaluasi infrastruktur berdasarkan arsitektur portable/vendor-neutral dan target biaya pengembangan Rp0; catat batas free tier dan seluruh catatannya.
+4. Evaluasi infrastruktur pengembangan berdasarkan arsitektur portable/vendor-neutral dan target biaya Rp0 untuk Development AI serta development infrastructure; catat batas free tier dan seluruh catatannya. Biaya operasional produk dan Product AI harus dipisahkan dalam analisis dan tidak boleh diasumsikan wajib Rp0.
 5. Buat draft ADR untuk E2EE/key lifecycle, identity/device enrollment/recovery, sync/conflicts, provider adapters, metadata, dan batas plaintext AI.
 6. Bandingkan crypto libraries yang terpelihara, telah diaudit, dan sesuai dengan dukungan platform; jangan menciptakan algoritma atau menyetujui protokol sendiri. Dapatkan independent security review.
 7. Teliti kemampuan API dan prasyarat yang terdokumentasi untuk Google Drive, OneDrive, Dropbox, dan Nextcloud. Jangan mengklaim telah melakukan live test atau mendaftarkan aplikasi.
