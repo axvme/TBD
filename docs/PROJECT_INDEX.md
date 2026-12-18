@@ -62,10 +62,10 @@ Jika ditemukan konflik:
 Tabel berikut mengidentifikasi dokumen proyek kanonis.
 
 Dokumen	Path Kanonis	Versi	Status
-Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md	1.4	Under Review
-Product Requirements Document	docs/02-product-requirements/PRD_Final.md	1.3	Under Review
+Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md	1.5	Under Review
+Product Requirements Document	docs/02-product-requirements/PRD_Final.md	1.4	Under Review
 Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Final.md	1.2	Approved
-UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.2	Approved
+UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.3	Under Review
 Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md	1.2	Under Review
 
 PROJECT_INDEX.md merupakan pusat pencatatan versi dan status dokumen proyek.

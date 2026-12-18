@@ -2287,10 +2287,6 @@ MVP mencakup fondasi produk:
 * E2EE client-side untuk seluruh konten workspace, termasuk key lifecycle dan AI consent boundary.
 * Basic Collaboration dengan E2EE.
 * Security Foundation.
-* Git.
-* Terminal.
-* Debugger sesuai dukungan runtime.
-* Extension Foundation.
 * Backup.
 * Version History.
 * Import dan Export.
@@ -2351,10 +2347,12 @@ Storage
 
 Code Editor
 
-* Advanced Debugging.
-* Advanced Terminal.
-* Advanced Extension Marketplace.
-* Advanced Runtime Support.
+* Advanced language services dan LSP.
+* Terminal dan runtime sandbox.
+* Debugger dan debugging workflows.
+* Git integration.
+* Extension framework dan marketplace.
+* Advanced runtime support.
 
 AI
 

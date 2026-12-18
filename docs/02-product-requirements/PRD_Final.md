@@ -30,9 +30,10 @@ AI menjadi kemampuan terintegrasi untuk membantu pekerjaan, tetapi tidak mengamb
     * Plain Text.
 2. Professional Code Editor
     * Pengalaman pengeditan kode profesional.
-    * Syntax highlighting dan layanan bahasa (language services).
-    * IntelliSense dan navigasi kode sesuai dukungan runtime/tooling.
-    * Debugger, Terminal, Git, Project Explorer, dan Extensions sesuai kemampuan lingkungan eksekusi.
+    * Core code editing dan syntax highlighting.
+    * Language services, IntelliSense, dan navigasi kode sesuai dukungan runtime/tooling serta tahapan rilis.
+    * Project Explorer sebagai bagian pengelolaan file/proyek.
+    * Terminal, Debugger, Git, dan Extensions sebagai kemampuan bertahap sesuai kelayakan lingkungan dan persetujuan scope.
 3. AI Workspace
     * AI Assistant.
     * AI Editor.
@@ -363,7 +364,9 @@ Konversi antar-mode dapat dikembangkan sebagai roadmap. Jika konversi berpotensi
 
 7.1 Tujuan
 
-Professional Code Editor menyediakan pengalaman IDE-like untuk membuat, membaca, mengedit, menavigasi, menguji, dan mengelola kode. Fungsi inti editor harus tetap berjalan tanpa AI.
+Professional Code Editor menyediakan pengalaman IDE-like untuk membuat, membaca, mengedit, menavigasi, dan mengelola kode. Fungsi inti editor harus tetap berjalan tanpa AI.
+
+Ruang lingkup baseline MVP adalah editor kode inti dan alur kerja file/proyek lokal. Terminal/runtime sandbox, debugger, Git integration, extension framework/marketplace, serta language services lanjutan/LSP merupakan kemampuan bertahap dan bukan acceptance baseline Stage 02. Kemampuan tersebut hanya boleh dipromosikan ke MVP atau dijadwalkan setelah Stage 00 memverifikasi dukungan environment, kelayakan biaya, isolasi keamanan, dan Owner menyetujui scope secara eksplisit. Spesifikasi kemampuan pada bagian berikut merupakan target produk bertahap, bukan klaim bahwa kemampuan tersebut tersedia pada MVP.
 
 7.2 Bahasa Pemrograman
 

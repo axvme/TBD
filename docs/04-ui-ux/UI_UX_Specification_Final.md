@@ -1240,7 +1240,8 @@ Setiap error harus:
 
 * Editor memiliki syntax highlighting, navigasi, search, dan pengaturan inti.
 * Language services hanya menampilkan kemampuan yang benar-benar tersedia.
-* Problems, Terminal, Debugger, Git, dan Explorer memiliki pemisahan fungsi yang jelas.
+* Problems, Terminal, Debugger, Git, dan Explorer memiliki pemisahan fungsi yang jelas ketika masing-masing capability telah masuk ke stage yang disetujui.
+* Terminal/runtime sandbox, Debugger, Git integration, Extensions, dan advanced LSP bukan acceptance baseline MVP; desain UI-nya tidak boleh ditampilkan sebagai fitur tersedia sebelum implementasi dan dukungan environment diverifikasi.
 * Runtime dan batasan eksekusi ditampilkan secara akurat.
 * Operasi berisiko memerlukan konfirmasi.
 * Perubahan lokal tidak hilang akibat navigasi atau panel switching.
