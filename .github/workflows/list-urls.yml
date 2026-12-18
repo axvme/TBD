@@ -8,16 +8,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate-urls:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil isi repositori
+      - name: Checkout repository
         uses: actions/checkout@v5
-
-      - name: Buat daftar URL semua file
+        with:
+          ref: main
+      - name: Generate repository file URLs
         run: |
           REPO="axvme/TBD"
           BRANCH="main"
@@ -28,10 +29,10 @@ jobs:
             echo "=== GITHUB URLS (HALAMAN WEB) ==="
             git ls-files | sed "s|^|https://github.com/$REPO/blob/$BRANCH/|"
           } > FILE_URLS.txt
-
-      - name: Simpan FILE_URLS.txt ke repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add FILE_URLS.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update daftar URL file otomatis" && git push)
+      - name: Upload URL list as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-file-urls
+          path: FILE_URLS.txt
+          if-no-files-found: error
+          retention-days: 14

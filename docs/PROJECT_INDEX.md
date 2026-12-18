@@ -84,9 +84,9 @@ Jangan menambahkan metadata administratif ke dalam isi dokumen hanya untuk menca
 
 Dokumen atau Folder	Path Kanonis	Tujuan	Status
 AI Skills Library	docs/06-ai-skills/	Kumpulan skill AI Agent yang dapat digunakan kembali dan instruksi khusus	To be developed
-Quality Assurance	docs/07-quality-assurance/	Rencana pengujian, standar QA, dan validasi penerimaan	To be developed
-Checkpoints	docs/08-checkpoints/	Kondisi proyek persisten, kemajuan, masalah, dan handoff	To be developed
-Release Documentation	docs/09-release/	Perencanaan rilis, deployment, dan kesiapan operasional	To be developed
+Quality Assurance	docs/07-quality-assurance/	Strategi QA, matriks pengujian, keamanan, dan acceptance criteria	Maintained
+Checkpoints	docs/08-checkpoints/	Kondisi proyek persisten, kemajuan, masalah, dan handoff	Maintained
+Release Documentation	docs/09-release/	Strategi rilis, checklist, deployment, rollback, dan release gates	Maintained
 AI Onboarding	docs/AI_ONBOARDING.md	Panduan onboarding AI Agent dan alur kerja pengembangan	Operational reference
 Project Index	docs/PROJECT_INDEX.md	Navigasi dokumentasi, versi, status, otoritas, dan indeks proyek	Operational reference
 
@@ -128,7 +128,7 @@ Pengujian dan validasi kualitas	PRD, Technical Architecture, dokumentasi QA
 Pelacakan error dan hambatan	Dokumentasi Checkpoint
 Pemulihan sesi dan handoff	Dokumentasi Checkpoint, AI Onboarding
 Deployment dan rilis	Technical Architecture, Release Documentation
-Persyaratan administratif	PRD, Technical Architecture, UI/UX Specification
+Persyaratan produk, teknis, dan UI/UX	PRD, Technical Architecture, UI/UX Specification
 
 AI Agent harus membaca dokumen dan bagian yang relevan, termasuk dependensi yang diperlukan, bukan secara otomatis membaca seluruh dokumen proyek.
 
@@ -279,3 +279,16 @@ Tujuannya adalah membantu developer dan AI Agent menemukan informasi yang benar 
 File ini harus selalu selaras dengan kondisi repository yang sebenarnya.
 
 File ini tidak boleh menjadi sumber persyaratan produk yang berdiri sendiri atau mengesampingkan keputusan Owner yang telah disetujui.
+
+⸻
+
+14. STANDAR EFISIENSI PENGEMBANGAN
+
+Standar kanonis: docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md. Development AI wajib menerapkan Context Budget (panduan, bukan hard cap), Dependency-aware Reading, Change-based Context, Compact Handoff, Model Routing berbasis kompleksitas/risiko, dan Request Efficiency. Perluas konteks dan tes bila dibutuhkan untuk keamanan/kebenaran; jangan menghemat token dengan mengurangi kualitas atau security tests.
+
+15. DOKUMEN PENDUKUNG KANONIS
+Development: docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md; docs/05-development/stages/README.md.
+AI Skills: docs/06-ai-skills/AI_SKILLS_STANDARD.md; docs/06-ai-skills/AI_SKILLS_TEMPLATE.md.
+QA: docs/07-quality-assurance/QA_STRATEGY.md; TEST_MATRIX.md; SECURITY_TEST_PLAN.md; ACCEPTANCE_CRITERIA.md.
+Checkpoints: PROJECT_STATE.md; ARCHITECTURE.md; IMPLEMENTATION_STATUS.md; TASK_LOG.md; KNOWN_ISSUES.md; NEXT_TASK.md; CHANGELOG.md; HANDOFF.md di docs/08-checkpoints/.
+Release: RELEASE_STRATEGY.md; RELEASE_CHECKLIST.md; DEPLOYMENT_GUIDE.md; ROLLBACK_PLAN.md; RELEASE_GATES.md di docs/09-release/.

@@ -1380,3 +1380,17 @@ Appendix C — Scope and Implementation Notes
 * Detail interaksi tertentu dapat disempurnakan selama usability testing tanpa mengubah prinsip non-negotiable.
 * Semua desain akhir harus diuji pada desktop, tablet, dan smartphone serta dengan keyboard dan screen reader.
 * Tidak ada layanan berbayar atau infrastruktur berbiaya yang boleh diaktifkan tanpa persetujuan eksplisit Owner.
+
+⸻
+
+19. UI/UX WAJIB MVP
+
+Sediakan Security & Encryption Center untuk status E2EE, perangkat/sesi, enrollment/revocation, recovery readiness, metadata disclosure, dan backup status. Jangan tampilkan label E2EE protected untuk alur yang belum terverifikasi.
+
+AI Data Access & Consent harus menampilkan resource/scope, provider/model, tujuan, dan peringatan bahwa plaintext keluar dari boundary E2EE storage untuk diproses provider. Minta otorisasi eksplisit; izinkan mempersempit scope dan membatalkan. Tidak ada background transfer tanpa izin.
+
+Sync & Conflict Center menampilkan connectivity terpisah dari storage/sync state, pending queue, last successful sync, retry, error, versi/sumber konflik, dan opsi aman seperti keep both/compare/merge. Jangan hapus versi tanpa persetujuan dan jangan tampilkan Synced tanpa acknowledgement.
+
+Collaboration Management mendukung invite/share, Viewer/Editor, daftar anggota/status invitation, perubahan role, revoke access, dan penjelasan key rotation serta keterbatasan salinan yang sudah diunduh. Advanced cursors/presence/simultaneous co-editing bukan acceptance MVP.
+
+External Storage UI wajib menampilkan Google Drive, OneDrive, Dropbox, Nextcloud; membedakan Encrypted Workspace Storage dari General External File Access; menjelaskan OAuth scopes, akun/provider, lokasi, metadata, batas API/format, status, expiry, konflik, disconnect, dan fakta bahwa file umum mungkin plaintext di provider. UI tidak boleh menyatakan operasi berhasil sebelum provider mengonfirmasi. Uji semua alur pada desktop/tablet/mobile.

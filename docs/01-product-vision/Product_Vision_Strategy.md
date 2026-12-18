@@ -2441,3 +2441,21 @@ Dokumen ini menetapkan visi, prinsip, ruang lingkup produk, dan strategi.
 Detail implementasi, pemilihan teknologi, kelayakan infrastruktur, kapasitas layanan, keamanan teknis, dan spesifikasi operasional dijelaskan lebih lanjut dalam dokumen turunannya.
 
 Setiap perubahan strategis harus ditinjau terlebih dahulu agar dokumen turunan dan implementasi produk tetap konsisten dengan arah produk.
+
+⸻
+
+21. BASELINE WAJIB MVP
+
+Persyaratan ini wajib MVP dan mengesampingkan redaksi lama yang menyebutnya kandidat, opsional, evaluasi, atau roadmap.
+
+E2EE: Client-side end-to-end encryption wajib melindungi seluruh konten Notepad (Rich Text, Markdown, Plain Text), isi kode, dokumen/file/attachment workspace, saved AI conversations/prompts/context/outputs, serta konten/komentar/diskusi kolaborasi. TLS dan encryption-at-rest bukan pengganti E2EE. Server hanya boleh memproses metadata minimum untuk autentikasi, otorisasi, routing, dan sync; jenis, tujuan, retensi, dan akses metadata harus didokumentasikan dan diminimalkan. Server tidak boleh menyimpan plaintext content key atau menerima plaintext konten pada jalur storage/sync normal.
+
+Key lifecycle wajib dirancang dan diuji: identity/device keys, enrollment multi-device, key wrapping, device revocation, rotation, recovery, history, search/indexing, backup/restore, dan kolaborasi. Kehilangan seluruh recovery material dapat membuat data tidak dapat dipulihkan; jelaskan trade-off tanpa backdoor Owner/Admin. Jangan klaim E2EE sebelum lifecycle diuji.
+
+AI boundary: sebelum plaintext dari konten E2EE dikirim ke Built-in AI atau BYOK provider, jelaskan resource/scope, provider/model penerima, tujuan, dan implikasi privasi; minta otorisasi eksplisit pengguna untuk request tersebut. Tidak ada dekripsi, indexing, logging, retry, fallback, atau transmisi plaintext diam-diam. BYOK key tidak pernah dibagikan.
+
+Real-Time Sync: lintas perangkat untuk akun yang sama wajib MVP. Online changes sync otomatis berdasarkan acknowledgement aktual. Offline editing tetap tersedia; perubahan disimpan lokal dan antre dalam queue. Gunakan operation identity/idempotent retry serta version/concurrency control. Konflik harus dideteksi dan diselesaikan eksplisit; no silent overwrite, no data loss, no false Synced state. Payload konten tetap E2EE.
+
+Basic Collaboration: share/invite, Viewer dan Editor roles, permission enforcement, sync konten bersama, member management, dan revocation wajib MVP. Setiap document/workspace memiliki content key unik yang dibungkus untuk setiap collaborator berwenang. Server hanya menyimpan encrypted content dan encrypted key envelopes. Viewer read-only; Editor dapat mengubah sesuai izin. Revocation memerlukan key rotation untuk konten berikutnya. Jelaskan bahwa salinan yang telah diunduh/didekripsi sebelumnya tidak dapat dihapus jarak jauh. Advanced simultaneous editing, cursors, selections, presence, dan co-editing penuh adalah roadmap.
+
+External Cloud Storage: Google Drive, OneDrive, Dropbox, dan Nextcloud wajib MVP dengan dua mode. A. Encrypted Workspace Storage: client mengenkripsi konten workspace sebelum upload. B. General External File Access: akses file umum sesuai OAuth scopes/API provider. File biasa pada mode B dapat plaintext di provider kecuali pengguna eksplisit memilih alur enkripsi. E2EE produk tidak otomatis melindungi seluruh external drive; provider bertanggung jawab atas infrastruktur/keamanan akun/provider. Dokumentasikan scopes, metadata exposure, API limits, format, sync semantics, unsupported operations, dan konflik. Jangan klaim integrasi teruji sebelum diuji pada provider nyata.

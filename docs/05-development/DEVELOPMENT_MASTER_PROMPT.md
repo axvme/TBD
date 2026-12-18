@@ -1107,3 +1107,15 @@ Tujuannya adalah membangun produk yang andal, aman, mudah dipelihara, dan profes
 * Memungkinkan model atau provider AI lain melanjutkan pekerjaan secara aman.
 
 Bangun dengan cermat. Verifikasi dengan jujur. Dokumentasikan secara berkelanjutan. Pertahankan progres. Hormati kewenangan Owner. Jangan pernah secara diam-diam mengorbankan persyaratan yang telah disetujui.
+
+⸻
+
+21. PRIORITAS IMPLEMENTASI MVP YANG TIDAK BOLEH DITURUNKAN
+
+Workstream wajib MVP: E2EE seluruh konten workspace dan key lifecycle; Real-Time Sync lintas perangkat dengan offline queue/idempotency/conflict; Basic Collaboration dengan share/invite, Viewer/Editor, permission, revocation, dan key wrapping; External Cloud Storage untuk Google Drive, OneDrive, Dropbox, Nextcloud dengan dua mode storage; UI security/consent/sync/conflict/collaboration/provider disclosure; QA/security/release gates.
+
+Basic Collaboration adalah MVP; advanced simultaneous co-editing/cursors/selections/presence adalah roadmap. Keempat provider dan kedua storage modes tetap wajib. Keterbatasan API harus didokumentasikan per provider, tidak boleh ada klaim palsu.
+
+Jangan kirim plaintext E2EE ke provider AI, index, logs, analytics, atau background job secara diam-diam. Setiap AI request yang membutuhkan plaintext harus menjelaskan scope/provider/purpose dan mendapat otorisasi eksplisit. Temuan plaintext leakage, key exposure, unauthorized access, atau data loss memblokir acceptance.
+
+Development AI wajib mengikuti docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md: Context Budget, Dependency-aware Reading, Change-based Context, Compact Handoff, Model Routing berbasis risiko, dan Request Efficiency. Ini bukan hard cap dan tidak boleh mengurangi pengujian keamanan, privasi, kriptografi, sync, atau integritas data. Pisahkan approval scope, branch, commit, merge, deployment, dan biaya; satu approval tidak mencakup tindakan lain.
