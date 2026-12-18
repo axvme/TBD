@@ -1,14 +1,15 @@
 DEVELOPMENT MASTER PROMPT
 
-Final v1.0
+Revision v1.1 — Under Review
 
 Project: Unified Workspace for Writing, Coding, and AI-Powered Work
 Product Philosophy: AI-First Workspace, Professional Editor
 Business Philosophy: Free First, BYOK Enabled, Community Supported
 Document Type: Master Development Instruction
-Document Status: Approved Baseline
-Version: 1.0
+Document Status: Under Review
+Version: 1.1
 Authority: Product Owner
+Updated Date: 18 December 2026
 
 ⸻
 
@@ -81,19 +82,30 @@ The repository is the central source of truth for project documentation and deve
 
 Before implementing any task, inspect the relevant approved documentation.
 
-The authoritative documentation includes:
+The authoritative project documentation includes:
 
 1. Product Vision & Strategy.
 2. Product Requirements Document (PRD).
 3. Technical Architecture.
 4. UI/UX Specification.
 5. Development Master Prompt.
-6. Development Stage Prompts.
-7. Task Prompts.
+6. Approved Development Stage Prompts.
+7. Approved Task Prompts.
 8. AI Skills Library.
 9. QA & Acceptance Criteria.
-10. Architecture Decision Records (ADR).
+10. Architecture Decision Records (ADR), where applicable.
 11. Checkpoint and Handoff Records.
+
+The following files are mandatory navigation and operational references:
+
+* docs/PROJECT_INDEX.md
+* docs/AI_ONBOARDING.md
+
+Their purpose is to help AI Agents navigate the repository, understand document relationships, identify relevant requirements, and follow the approved development workflow.
+
+Authority distinction:
+
+PROJECT_INDEX.md and AI_ONBOARDING.md are navigation and workflow references. They do not independently establish or override product requirements, strategic decisions, architecture decisions, or approved Owner instructions.
 
 3.1 Documentation Priority
 
@@ -121,6 +133,10 @@ If two approved documents conflict:
 
 Do not silently resolve important product or architectural conflicts.
 
+When an explicit, current Owner-approved decision intentionally updates an earlier decision, the latest approved decision takes precedence. The affected documentation must subsequently be aligned.
+
+PROJECT_INDEX.md and AI_ONBOARDING.md must accurately reflect the current approved documentation and workflow but must not override them.
+
 3.2 Documentation Is Not Optional
 
 Do not treat documentation as an activity that can be postponed indefinitely.
@@ -146,7 +162,7 @@ The repository must serve as the central location for:
 
 Do not rely on conversation history as the only source of project knowledge.
 
-4.1. Recommended Repository Structure
+4.1 Recommended Repository Structure
 
 The following repository structure is the recommended project organization:
 
@@ -203,14 +219,14 @@ project-root/
 Repository Structure Guidelines
 
 1. This structure is the recommended organizational baseline, not a requirement to create empty folders, modules, or files prematurely.
-2. The repository’s actual structure must be inspected and validated before implementation. AI agents must not assume that every directory or file listed above already exists.
+2. The repository’s actual structure must be inspected and validated before implementation. AI Agents must not assume that every directory or file listed above already exists.
 3. Canonical documentation filenames must not contain version numbers. Document versions should be recorded in document metadata and PROJECT_INDEX.md, not in filenames or repository paths.
 4. README.md at the repository root serves as the main repository introduction.
 5. PROJECT_INDEX.md serves as the central documentation and project navigation index, identifying document locations, versions, status, dependencies, and relevant sections.
-6. AI_ONBOARDING.md provides AI agents with concise onboarding instructions, repository conventions, documentation navigation, and development workflow guidance.
-7. AI agents must consult PROJECT_INDEX.md and AI_ONBOARDING.md before starting development tasks, then read only the documents and sections relevant to the assigned task and its dependencies.
+6. AI_ONBOARDING.md provides AI Agents with onboarding instructions, repository conventions, documentation navigation, and development workflow guidance.
+7. AI Agents must consult PROJECT_INDEX.md and AI_ONBOARDING.md before starting development tasks, then read only the documents and sections relevant to the assigned task and its dependencies.
 8. Documentation folders and files should be created progressively when their contents are needed. Placeholder files must not be treated as completed documentation.
-9. The repository structure may evolve as the project grows, provided that changes preserve documentation traceability, architectural consistency, maintainability, and the approved project principles.
+9. The repository structure may evolve as the project grows, provided that changes preserve documentation traceability, architectural consistency, maintainability, and approved project principles.
 10. Any structural changes must be reflected in PROJECT_INDEX.md and relevant onboarding or development documentation.
 
 The structure is a starting reference, not a requirement to create empty folders or unnecessary modules immediately.
@@ -259,34 +275,46 @@ Changes affecting approved decisions require Owner approval.
 
 5.1 Free First
 
-During development and personal use, the operating-cost target is Rp0.
+The project targets Rp0 development and personal-use operating costs wherever technically and safely feasible.
 
-Prioritize:
+The Free-First API and model priority applies specifically to Development AI: AI services, APIs, and models used to build, test, maintain, and improve the product.
 
-* Free tools.
-* Open-source software.
-* Free API quotas.
-* Local execution.
-* Free hosting and infrastructure where technically appropriate.
-* Portable and replaceable services.
+Development AI requirements:
+
+* Prioritize suitable free tools, APIs, models, and available free quotas.
+* Evaluate technical suitability, quality, rate limits, quotas, terms of service, privacy, and reliability.
+* Prefer local execution and open-source software where appropriate.
+* Optimize resource consumption and avoid unnecessary API requests.
+* Do not assume free services provide unlimited or permanent availability.
+* Do not automatically switch to paid APIs or services when free quotas are exhausted.
+* Obtain explicit Owner approval before using any paid Development AI service or other paid development resource.
+
+This policy does not impose a global Free-First restriction on Product AI.
+
+Product AI consists of Built-in AI and BYOK. Product AI provider and model selection must follow approved product requirements, user preferences, provider availability, explicit paid-usage consent, and applicable Owner-controlled settings.
+
+Users may choose free or paid Product AI providers and models according to their preferences and the product’s applicable controls.
+
+Never mix Development AI cost policies with Product AI provider-selection policies.
 
 Never automatically:
 
 * Purchase a subscription.
-* Activate a paid API.
+* Activate a paid Development AI API.
 * Upgrade a hosting plan.
 * Purchase a domain.
 * Provision paid infrastructure.
 * Enable automatic billing.
 * Introduce unexpected expenses.
+* Activate paid fallback without the required explicit approval or consent.
 
-If a free quota is exhausted:
+If a free development quota is exhausted:
 
-1. Preserve user data.
+1. Preserve project and user data.
 2. Explain the limitation.
-3. Evaluate free alternatives.
+3. Evaluate suitable free alternatives.
 4. Optimize resource consumption.
-5. Pause the affected service safely if necessary.
+5. Pause the affected development service safely if necessary.
 6. Request Owner approval before introducing costs.
 
 Do not sacrifice security, data integrity, or architectural quality merely to claim that a solution is free.
@@ -374,16 +402,38 @@ If BYOK is globally disabled:
 
 6.3 Development AI
 
-Development AI is used to build the product.
+Development AI is used exclusively to build, test, maintain, and improve the product.
 
 It is separate from:
 
 * Built-in AI.
 * BYOK.
 * Product user credentials.
+* Product AI provider configurations.
 * Product AI usage tracking.
+* Product AI billing and cost responsibility.
 
-Never mix development API keys, credentials, or usage with product AI systems.
+Development AI policy:
+
+1. Prioritize suitable free APIs and models to maintain the Rp0 development-cost target.
+2. Evaluate free services based on quality, compatibility, quotas, rate limits, terms of service, privacy, and reliability.
+3. Optimize prompts, context, tool calls, and requests to minimize unnecessary usage.
+4. Never automatically activate paid Development AI services.
+5. Obtain explicit Owner approval before incurring Development AI costs.
+6. Never use Product AI credentials as a substitute for Development AI credentials.
+7. Never use Development AI credentials for user-facing Product AI features.
+
+The Development AI Free-First policy must not restrict users from choosing their preferred Product AI provider or model.
+
+Product AI provider selection remains governed by:
+
+* User-controlled BYOK configuration and preferences.
+* Owner-controlled Built-in AI configuration and restrictions.
+* Provider compatibility and availability.
+* Explicit consent for paid usage.
+* Approved PRD and Technical Architecture requirements.
+
+Development AI and Product AI must remain separate in configuration, credentials, access control, usage tracking, and cost management.
 
 7. DEVELOPMENT ENVIRONMENT INSPECTION
 
@@ -439,6 +489,36 @@ Level 3: Task Prompts
 Define specific implementation tasks within a stage.
 
 Do not attempt to implement the entire product from this Master Prompt alone.
+
+8.1 Context-Efficient, Request-Efficient, Token-Efficient Development
+
+Development must preserve documentation completeness and implementation quality while minimizing unnecessary context consumption, repeated work, tool calls, API requests, and token usage.
+
+This requirement is aligned with PRD Section 18.10.1.
+
+All AI Agents and developers must:
+
+1. Use docs/PROJECT_INDEX.md to locate relevant documentation.
+2. Use docs/AI_ONBOARDING.md to understand repository workflow and operational rules.
+3. Read only documents and sections relevant to the assigned task and its dependencies.
+4. Avoid rereading the entire documentation set when valid and current information is already available.
+5. Reuse previous verified research, implementation results, test results, and decisions.
+6. Avoid redundant analysis, repeated tool calls, duplicate API requests, and unnecessary tests.
+7. Preserve complete project documentation even when only a small portion is relevant to the current task.
+8. Inspect existing implementations and utilities before creating new ones.
+9. Maintain checkpoints so work can continue across sessions without reconstructing the entire context.
+10. Record decisions, changes, test results, unresolved issues, and next actions.
+
+Efficiency must never compromise:
+
+* Product requirements.
+* Security and privacy.
+* Data integrity.
+* Architecture constraints.
+* Code quality.
+* Test coverage.
+* Acceptance criteria.
+* Documentation accuracy.
 
 For every task:
 
@@ -620,17 +700,30 @@ Anticipate:
 
 Maintain project state in repository documentation, not solely in conversation history.
 
-Recommended files:
+The canonical checkpoint directory is:
 
-* docs/08-checkpoints/PROJECT_STATUS.md
-* docs/08-checkpoints/DEVELOPMENT_LOG.md
-* docs/08-checkpoints/TASK_TRACKER.md
-* docs/08-checkpoints/DECISION_LOG.md
-* docs/08-checkpoints/KNOWN_ISSUES.md
-* docs/08-checkpoints/NEXT_ACTION.md
-* docs/08-checkpoints/HANDOFF.md
+docs/08-checkpoints/
 
-These files must be updated as development progresses.
+Use these canonical filenames:
+
+1. PROJECT_STATE.md — current project state, context, and important conditions.
+2. ARCHITECTURE.md — current architecture reference and relevant architecture decisions.
+3. IMPLEMENTATION_STATUS.md — implementation progress and completed components.
+4. TASK_LOG.md — historical development activities and completed tasks.
+5. KNOWN_ISSUES.md — known bugs, blockers, risks, and unresolved problems.
+6. NEXT_TASK.md — immediate next task and its requirements.
+7. CHANGELOG.md — record of significant project changes.
+8. HANDOFF.md — context transfer between development sessions or AI Agents.
+
+These filenames are canonical. New documentation and development instructions must use them consistently.
+
+The files should be updated when meaningful changes occur, not mechanically after every minor action.
+
+Checkpoint files must be concise, factual, and actionable.
+
+Do not duplicate entire authoritative documents in checkpoint files. Reference the relevant document and section instead.
+
+Architecture decisions that require a formal historical record may use Architecture Decision Records (ADRs) when appropriate. ARCHITECTURE.md should provide the current architecture reference rather than becoming an unnecessary duplicate of the full Technical Architecture document.
 
 13.2 Checkpoint Contents
 
@@ -686,26 +779,35 @@ Never discard uncommitted user work without authorization.
 
 13.5 Recovery Procedure
 
-When a new AI session begins:
+When a new AI session begins or interrupted work must be recovered:
 
-1. Read this Master Prompt.
-2. Read the repository README and development onboarding instructions.
-3. Read the latest approved project documents.
-4. Read the latest checkpoint.
-5. Read the latest task tracker.
-6. Read the latest handoff.
-7. Inspect the actual repository and Git status.
+1. Read this Development Master Prompt.
+2. Read docs/PROJECT_INDEX.md.
+3. Read docs/AI_ONBOARDING.md.
+4. Use the index and onboarding guide to identify the authoritative documents and sections relevant to the task.
+5. Read only those relevant documents and sections, including necessary dependencies.
+6. Read the latest relevant checkpoint files, especially PROJECT_STATE.md, IMPLEMENTATION_STATUS.md, KNOWN_ISSUES.md, NEXT_TASK.md, and HANDOFF.md.
+7. Inspect the actual repository, Git branch, recent commits, and relevant source files.
 8. Compare the repository state with checkpoint records.
 9. Identify completed, incomplete, and conflicting work.
 10. Verify previous test results where practical.
 11. Prepare a concise recovery summary.
 12. Continue from the last safe and verified point.
 
-Never blindly trust checkpoint descriptions when the actual repository contradicts them.
+Do not automatically reread every project document or repeat all previous analysis.
 
-Do not repeat completed work unnecessarily.
+Do not repeat completed work unnecessarily when valid verification evidence exists.
+
+If checkpoint information conflicts with the actual repository state, inspect the repository and verified Git history before proceeding.
 
 Do not continue when important information is missing and proceeding could cause data loss or architectural damage.
+
+If a required decision or important context is missing:
+
+* Do not invent a decision.
+* Check existing approved documentation and history.
+* Identify the missing information.
+* Ask the Owner when it cannot be reliably established.
 
 13.6 Cross-Model Handoff
 
@@ -747,10 +849,25 @@ If the issue cannot be resolved:
 
 * Do not conceal it.
 * Do not fabricate success.
-* Record it in KNOWN_ISSUES.md.
+* Record it in docs/08-checkpoints/KNOWN_ISSUES.md.
 * Explain its impact.
 * Recommend the next action.
 * Mark the affected task Blocked.
+
+Each significant issue should include, where applicable:
+
+* Issue ID.
+* Date identified.
+* Affected component or file.
+* Description.
+* Expected behavior.
+* Actual behavior.
+* Severity and impact.
+* Reproduction steps.
+* Investigation findings.
+* Proposed resolution.
+* Current status.
+* Related task or document.
 
 Do not repeatedly attempt ineffective fixes without gathering new evidence.
 
@@ -838,12 +955,58 @@ The general development priority is:
 11. Terminal, Debugger, and Git.
 12. Extensions and ecosystem.
 13. Collaboration.
-14. Admin Dashboard.
+14. Basic Admin Dashboard MVP.
 15. Security hardening, optimization, and release preparation.
 
 The actual execution order must follow approved Stage Prompts and verified dependencies.
 
 Do not implement advanced features before their foundations are ready.
+
+17.1 Basic Admin Dashboard MVP
+
+The Basic Admin Dashboard is an approved MVP requirement and must be implemented before public launch.
+
+It must be developed after the required authentication, authorization, and security foundations are available.
+
+Its MVP scope includes:
+
+* Secure Admin Access.
+* Owner Role and authorization.
+* Basic Admin Overview.
+* Built-in AI Master ON/OFF.
+* Independent AI Assistant, Editor, and Agent controls.
+* BYOK Global ON/OFF, independent of Built-in AI.
+* Basic Provider Management.
+* Basic Feature Management.
+* Basic Infrastructure Monitoring.
+* Basic User Management.
+* Security Audit Logs.
+* Maintenance Mode.
+
+The Basic Admin Dashboard must respect the separation between User Workspace, User Settings, and Admin Dashboard.
+
+Administrators must not gain access to users’ private BYOK API keys or private content merely because they have administrative privileges.
+
+17.2 Advanced Admin Dashboard
+
+Advanced Admin Dashboard capabilities remain part of the later development roadmap.
+
+Examples include:
+
+* Advanced RBAC.
+* Multi-admin Management.
+* Advanced Provider Routing.
+* Detailed Usage Analytics.
+* Advanced Infrastructure Controls.
+* Advanced Security Management.
+* Advanced Storage Provider Management.
+* Advanced Donation Reporting.
+* Advanced Monitoring and Automation.
+* Disaster Recovery Dashboard.
+
+The MVP requirement does not mean every future Admin Dashboard capability must be completed before launch.
+
+Do not silently downgrade Basic Admin Dashboard MVP requirements to roadmap scope.
 
 18. DEFINITION OF DONE
 
@@ -870,16 +1033,23 @@ Do not immediately build the application.
 
 Instead:
 
-1. Read and understand this Master Prompt.
-2. Inspect the repository structure.
-3. Locate the approved project documents.
-4. Identify missing or conflicting documentation.
-5. Confirm understanding of product vision and constraints.
-6. Inspect the development environment when authorized by the applicable Stage Prompt.
-7. Report available capabilities and limitations.
-8. Wait for the authorized Stage Prompt.
+1. Read docs/PROJECT_INDEX.md.
+2. Read docs/AI_ONBOARDING.md.
+3. Read and understand this Development Master Prompt.
+4. Use the index to locate the current approved project documents.
+5. Identify the documents and sections relevant to the authorized task.
+6. Inspect the repository structure and actual files.
+7. Identify missing or conflicting documentation.
+8. Confirm understanding of product vision and constraints.
+9. Inspect the development environment when authorized by the applicable Stage Prompt.
+10. Report available capabilities and limitations.
+11. Wait for the authorized Stage Prompt.
+
+Do not assume that all project documentation must be read in full for every task.
 
 Do not independently initiate later development stages.
+
+Do not change approved product scope, business rules, architecture, security policy, or Owner decisions without the required approval.
 
 20. FINAL GOVERNING PRINCIPLE
 
@@ -898,3 +1068,26 @@ The objective is to build a reliable, secure, maintainable, professional product
 * Allowing another AI model or provider to continue the work safely.
 
 Build carefully. Verify honestly. Document continuously. Preserve progress. Respect Owner authority. Never silently compromise approved requirements.
+
+⸻
+
+DOCUMENT REVISION STATUS
+
+Document: Development Master Prompt
+Version: 1.1
+Status: Under Review
+Revision Date: 18 December 2026
+
+Proposed changes:
+
+* Clarified Development AI Free-First policy.
+* Explicitly separated Development AI from Product AI provider-selection policy.
+* Strengthened documentation authority and navigation rules.
+* Added context-efficient development requirements.
+* Standardized eight canonical checkpoint filenames.
+* Improved recovery and handoff procedures.
+* Standardized issue recording location.
+* Clarified Basic Admin Dashboard MVP versus Advanced Admin Dashboard roadmap.
+* Strengthened initial AI Agent onboarding instructions.
+
+This revision becomes an approved baseline only after explicit Product Owner approval.
