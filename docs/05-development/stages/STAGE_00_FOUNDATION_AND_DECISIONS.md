@@ -22,7 +22,7 @@ PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX
 3. Petakan modul MVP, dependensi, blockers, dan risiko.
 4. Evaluasi infrastruktur pengembangan berdasarkan arsitektur portable/vendor-neutral dan target biaya Rp0 untuk Development AI serta development infrastructure; catat batas free tier dan seluruh catatannya. Biaya operasional produk dan Product AI harus dipisahkan dalam analisis dan tidak boleh diasumsikan wajib Rp0.
 5. Buat draft ADR untuk E2EE/key lifecycle, identity/device enrollment/recovery, sync/conflicts, provider adapters, metadata, dan batas plaintext AI.
-6. Bandingkan crypto libraries yang terpelihara, telah diaudit, dan sesuai dengan dukungan platform; jangan menciptakan algoritma atau menyetujui protokol sendiri. Dapatkan independent security review.
+6. Bandingkan crypto libraries yang terpelihara, telah diaudit, dan sesuai dengan dukungan platform; jangan menciptakan algoritma atau menyetujui protokol sendiri. Definisikan scope, kriteria, dan kebutuhan independent security review yang wajib diselesaikan sebelum E2EE dinyatakan diterima. Stage 00 hanya merencanakan dan mendokumentasikan review tersebut; jangan mengklaim review telah dilakukan atau menganggap AI self-review sebagai independent security review. Review aktual dilakukan pada tahap E2EE sesuai rencana dan tidak boleh menimbulkan biaya tanpa persetujuan Owner.
 7. Teliti kemampuan API dan prasyarat yang terdokumentasi untuk Google Drive, OneDrive, Dropbox, dan Nextcloud. Jangan mengklaim telah melakukan live test atau mendaftarkan aplikasi.
 8. Usulkan urutan implementasi berbasis bukti dan identifikasi keputusan yang memerlukan masukan Owner.
 
