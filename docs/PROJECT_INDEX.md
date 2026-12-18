@@ -43,16 +43,18 @@ PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status Current Baseline
 | Quality Assurance | docs/07-quality-assurance/ | Strategi QA, test matrix, security, acceptance | Maintained |
 | Checkpoints | docs/08-checkpoints/ | Kondisi proyek, kemajuan, risiko, handoff | Maintained |
 | Release Documentation | docs/09-release/ | Release, deployment, rollback, gates | Maintained |
-| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Ready; Stages 01–08 Prepared / Dependency-Gated |
+| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Reviewed; Stage 01 Ready for execution; Stages 02–08 Prepared / Dependency-Gated |
 | AI Onboarding | docs/AI_ONBOARDING.md | Onboarding dan workflow AI Agent | Operational reference |
 | Project Index | docs/PROJECT_INDEX.md | Indeks dokumentasi dan navigasi | Operational reference |
-| Final Cross-Document Audit | docs/10-audit/FINAL_CROSS_DOCUMENT_AUDIT.md | Temuan audit, perbaikan, risiko tersisa, dan batas verifikasi | Current
+| Final Cross-Document Audit | docs/10-audit/FINAL_CROSS_DOCUMENT_AUDIT.md | Temuan audit, perbaikan, risiko tersisa, dan batas verifikasi | Current |
+| Stage 00 Review Bundle | STAGE_00_REVIEW_BUNDLE.md | Arsip lengkap laporan Stage 00 dan checkpoint yang diserahkan untuk audit | Reviewed archival snapshot |
 
 5. DOKUMENTASI ROOT DAN NAVIGASI
 
 - README.md — pengantar repository.
 - docs/PROJECT_INDEX.md — indeks dokumentasi dan navigasi.
-- docs/AI_ONBOARDING.md — onboarding AI Agent dan alur kerja.
+- docs/AI_ONBOARDING.md — onboarding AI Agent.
+- STAGE_00_REVIEW_BUNDLE.md — arsip snapshot hasil Stage 00; bukan pengganti dokumen sumber kanonis bila artefak terpisah kemudian dipulihkan.
 
 AI Agent memeriksa Project Index dan AI Onboarding, kemudian membaca hanya dokumen/bagian relevan beserta dependency yang diperlukan.
 
@@ -104,8 +106,9 @@ Ikuti docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md: selective reading,
 
 12. STATUS WORKFLOW DAN STAGE
 
-Stage 00 — Prepared / Ready for Freebuff execution.
-Stages 01–08 — Prepared / Dependency-Gated; jalankan menggunakan prompt stage masing-masing setelah dependency dan acceptance gate sebelumnya terpenuhi.
+Stage 00 — Executed and reviewed (validation/planning only); no application source code was created.
+Stage 01 — Prepared and ready for execution using its dedicated prompt.
+Stages 02–08 — Prepared / Dependency-Gated; jalankan menggunakan prompt stage masing-masing setelah dependency dan acceptance gate sebelumnya terpenuhi.
 
 Owner menjalankan stage dengan memberikan prompt terkait kepada Freebuff. Tidak diperlukan persetujuan terpisah untuk setiap dokumen atau keputusan teknis rutin. Satu prompt hanya mencakup stage yang disebutkan dan tidak mengizinkan tindakan eksternal yang dikecualikan secara eksplisit.
 
@@ -115,4 +118,3 @@ Development: DEVELOPMENT_EFFICIENCY_STANDARD.md; stages/README.md; STAGE_00_FOUN
 AI Skills: AI_SKILLS_STANDARD.md; AI_SKILLS_TEMPLATE.md.
 QA: QA_STRATEGY.md; TEST_MATRIX.md; SECURITY_TEST_PLAN.md; ACCEPTANCE_CRITERIA.md.
 Checkpoints: PROJECT_STATE.md; ARCHITECTURE.md; IMPLEMENTATION_STATUS.md; TASK_LOG.md; KNOWN_ISSUES.md; NEXT_TASK.md; CHANGELOG.md; HANDOFF.md.
-Release: RELEASE_STRATEGY.md; RELEASE_CHECKLIST.md; DEPLOYMENT_GUIDE.md; ROLLBACK_PLAN.md; RELEASE_GATES.md.
