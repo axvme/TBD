@@ -47,6 +47,7 @@ Key principles:
 * No AI credit system.
 * No automatic paid usage or billing.
 * No automatic paid fallback.
+* Development AI and development infrastructure target Rp0; Product AI provider choice remains user-controlled and may be free or paid with explicit consent.
 * Local-First and offline-capable workflows.
 * Cloud-Ready and portable architecture.
 * User-owned data and privacy-conscious design.

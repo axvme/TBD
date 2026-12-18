@@ -35,7 +35,7 @@ Keberlanjutan operasional dapat didukung melalui donasi komunitas yang sepenuhny
 
 Strategi pengembangan dibagi menjadi dua tahap:
 
-* Build & Personal Use: pembangunan dan penggunaan pribadi dengan target biaya layanan Rp0.
+* Build & Private Use: pembangunan dan pengujian/penggunaan pribadi. Target Rp0 berlaku untuk Development AI dan infrastruktur pengembangan; Product AI serta biaya operasional produk diatur secara terpisah.
 * Public Launch: peluncuran publik dengan tetap mengutamakan akses gratis, efisiensi infrastruktur, BYOK, dan dukungan donasi komunitas apabila diperlukan.
 
 Produk dirancang sebagai aplikasi web responsif yang mendukung desktop, tablet, smartphone, dan Progressive Web App (PWA).
@@ -1994,7 +1994,7 @@ Produk harus dirancang agar tidak terkunci pada satu platform coding agent.
 
 14.2 Kebijakan Pengembangan Tanpa Biaya
 
-Selama pembangunan dan penggunaan pribadi, target biaya layanan adalah Rp0.
+Target biaya Rp0 berlaku untuk Development AI dan infrastruktur yang digunakan dalam proses pengembangan. Biaya Product AI dan operasional produk diatur terpisah sesuai persetujuan Owner serta persetujuan pengguna yang relevan; tidak ada layanan berbayar atau billing otomatis.
 
 Strategi:
 
@@ -2297,7 +2297,7 @@ MVP mencakup fondasi produk:
 * Testing.
 * Deployment.
 
-Selama pembangunan dan penggunaan pribadi, implementasi harus mengutamakan pendekatan Rp0.
+Selama pembangunan, pendekatan Rp0 diprioritaskan untuk Development AI dan infrastruktur pengembangan. Biaya Product AI dan operasional produk mengikuti kebijakan masing-masing serta tidak boleh diaktifkan secara berbayar tanpa persetujuan yang relevan.
 
 Fitur yang membutuhkan infrastruktur khusus harus memiliki desain keamanan dan kelayakan biaya sebelum implementasi.
 
@@ -2417,7 +2417,7 @@ Produk ini dibangun dengan komitmen:
 * Dapat berkembang tanpa harus membangun ulang seluruh sistem.
 * Memiliki standar kualitas dan pengujian yang nyata.
 * Tidak mengunci pengembangan pada satu AI coding agent, satu model, atau satu platform.
-* Dapat dibangun dan digunakan secara pribadi dengan target biaya Rp0.
+* Dapat dikembangkan dengan target biaya Rp0 untuk Development AI dan infrastruktur pengembangan; pemilihan Product AI serta biaya operasional produk diatur secara terpisah.
 * Mengutamakan fitur gratis bagi semua pengguna.
 * Tidak menggunakan iklan.
 * Tidak mewajibkan langganan atau pembayaran.

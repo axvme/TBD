@@ -107,7 +107,7 @@ Tidak ada kewajiban Owner untuk membiayai penggunaan AI pengguna. Tidak boleh ad
 
 3.5 Persetujuan Biaya
 
-Selama pembangunan dan penggunaan pribadi, target biaya adalah Rp0. Tidak boleh mengaktifkan layanan berbayar, upgrade paket, domain berbayar, API berbayar, atau resource berbayar tanpa persetujuan eksplisit Owner.
+Target biaya Rp0 berlaku untuk Development AI dan infrastruktur yang digunakan dalam proses pengembangan. Biaya operasional produk, termasuk hosting, storage, bandwidth, dan layanan pendukung, dinilai serta disetujui Owner secara terpisah. Penggunaan Product AI berbayar mengikuti pilihan dan persetujuan eksplisit pengguna atau konfigurasi Built-in AI yang dikendalikan Owner. Layanan pengembangan berbayar, upgrade, domain berbayar, API Development AI berbayar, atau resource pengembangan berbayar tidak boleh diaktifkan tanpa persetujuan eksplisit Owner. Tidak ada billing atau fallback berbayar otomatis.
 
 Jika batas layanan gratis tercapai, sistem harus mengoptimalkan penggunaan, mempertimbangkan alternatif gratis, menjaga data, dan membatasi layanan terdampak secara aman. Tidak boleh ada tagihan otomatis.
 
@@ -1480,7 +1480,7 @@ Cloudflare dan layanan sejenis merupakan kandidat evaluasi, bukan keputusan fina
 
 19.3 Pengendalian Biaya
 
-Target Rp0 untuk pembangunan dan penggunaan pribadi. Tidak ada layanan berbayar, upgrade, atau resource berbayar tanpa persetujuan eksplisit Owner.
+Target Rp0 berlaku untuk Development AI dan infrastruktur pengembangan. Biaya operasional produk dievaluasi dan disetujui Owner secara terpisah; penggunaan Product AI berbayar memerlukan persetujuan eksplisit pengguna atau konfigurasi Built-in AI oleh Owner. Tidak ada layanan berbayar, upgrade, atau resource pengembangan berbayar tanpa persetujuan eksplisit Owner maupun billing otomatis.
 
 Jika kuota gratis habis, sistem memberi peringatan, menjaga data, dan membatasi layanan terdampak secara aman. Tidak ada auto-billing.
 
@@ -1893,7 +1893,7 @@ Produk dan setiap rilis harus memenuhi prinsip berikut:
 6. BYOK bersifat per pengguna; API key tidak dibagikan dan tidak dapat diakses Owner/Admin.
 7. Global BYOK OFF tidak mengaktifkan Built-in AI dan tidak menghapus konfigurasi pengguna.
 8. Tidak ada paid fallback atau layanan berbayar otomatis.
-9. Target pembangunan dan penggunaan pribadi adalah Rp0.
+9. Target biaya Development AI dan infrastruktur pengembangan adalah Rp0; biaya operasional produk serta Product AI diatur melalui persetujuan terpisah.
 10. External Cloud Storage tersedia bagi semua pengguna tanpa tier restriction, sesuai kemampuan provider.
 11. Local-first/offline editing mempertahankan pekerjaan pengguna.
 12. Tidak ada silent overwrite atau silent data deletion.
