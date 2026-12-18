@@ -1,48 +1,52 @@
 # Prompt Tahapan Pengembangan
 
-## Tujuan dan kewenangan
+## Tujuan dan cara kerja
+Stage prompts membagi Development Master Prompt menjadi paket kerja yang berurutan dan dapat dieksekusi. Dokumen Product Vision, PRD, Technical Architecture, UI/UX Specification, Development Master Prompt, PROJECT_INDEX, dan AI_ONBOARDING tetap menjadi acuan utama.
 
-Stage prompts membagi Development Master Prompt menjadi paket pekerjaan dengan batasan yang jelas. Dokumen Product Vision, PRD, Technical Architecture, UI/UX Specification, Development Master Prompt, PROJECT_INDEX, dan AI_ONBOARDING yang telah disetujui tetap menjadi acuan utama.
+**Status workflow: Assistant-designed; prompts are prepared for execution.** Owner tidak perlu meninjau atau menyetujui ulang setiap dokumen, keputusan teknis rutin, atau langkah implementasi yang sudah berada dalam ruang lingkup produk. Owner menjalankan pekerjaan dengan memberikan prompt stage yang relevan kepada AI coding agent di Freebuff. Prompt yang diberikan menjadi instruksi operasional untuk stage tersebut.
 
-**Status: Draft — Menunggu Persetujuan Owner.** Setiap stage prompt di sini hanya merupakan usulan untuk ditinjau. Keberadaannya di GitHub atau dalam commit dokumentasi tidak memberikan kewenangan untuk memulai implementasi. Tidak ada stage yang boleh dimulai sebelum Owner secara eksplisit menyetujui stage tersebut beserta ruang lingkupnya.
+AI coding agent bertanggung jawab mengeksekusi instruksi, memeriksa repository, membuat perubahan yang diminta, menguji, memperbaiki, dan menyerahkan bukti. Assistant bertanggung jawab menjaga desain, arsitektur, urutan, dokumentasi, audit, dan kualitas keseluruhan berdasarkan hasil yang dibawa kembali Owner.
+
+## Batas kewenangan
+- Kerjakan satu stage pada satu waktu; jangan melompat melewati dependency atau acceptance gate.
+- Ambil keputusan teknis rutin secara mandiri dalam batas arsitektur dan persyaratan yang telah ditetapkan. Pilih opsi aman, portabel, maintainable, dan hemat sumber daya; dokumentasikan alasan.
+- Jangan meminta persetujuan Owner untuk revisi dokumentasi rutin, keputusan implementasi yang sudah ditentukan oleh dokumen, atau urutan kerja yang memang menjadi tanggung jawab teknis.
+- Eskalasi hanya keputusan yang benar-benar mengubah visi/ruang lingkup, kebijakan bisnis, persyaratan wajib, arsitektur fundamental, atau memerlukan kewenangan Owner.
+- Separate authorization tetap berlaku untuk penggunaan layanan berbayar/billing/upgrade, OAuth/app registration, akses eksternal yang berdampak, penghapusan data penting, commit/push jika belum diotorisasi, merge ke main, dan deployment.
+- Pemberian prompt stage oleh Owner merupakan instruksi menjalankan stage tersebut, bukan izin otomatis untuk stage berikutnya atau tindakan eksternal di luar prompt.
 
 ## Aturan pelaksanaan
+- Baca PROJECT_INDEX dan AI_ONBOARDING, lalu dokumen yang relevan dengan stage serta dependency-nya; jangan memuat semua dokumen tanpa kebutuhan.
+- Pertahankan seluruh persyaratan wajib MVP: E2EE beserta key lifecycle; encrypted real-time sync lintas perangkat; Basic Collaboration; empat external storage provider beserta kedua mode; explicit consent untuk AI plaintext access; Basic Admin Dashboard; QA/security/release gates.
+- Target Rp0 berlaku untuk Development AI dan development infrastructure. Product AI dan product operational infrastructure dinilai terpisah. Tidak ada paid fallback, billing, atau upgrade otomatis.
+- Jangan mengklaim implementasi, pengujian, kompatibilitas provider, keamanan, atau kesiapan rilis tanpa bukti.
+- Perbarui checkpoint/handoff dengan branch/commit, file, pengujian, hasil, risiko, dan tindakan berikutnya.
+- Stage berikutnya dimulai menggunakan promptnya sendiri setelah dependency dan acceptance gate tahap sebelumnya terpenuhi.
 
-- Kerjakan hanya satu stage yang telah diizinkan Owner pada satu waktu; jangan pernah melanjutkan ke stage berikutnya secara otomatis.
-- Baca hanya dokumen relevan dan dependensi yang ditunjukkan oleh PROJECT_INDEX; perluas konteks jika dibutuhkan untuk menjaga keamanan, ketepatan, atau mengatasi risiko lintas-modul.
-- Pertahankan seluruh persyaratan wajib MVP: E2EE beserta seluruh siklus key; Real-Time Sync lintas perangkat; Basic Collaboration; empat external storage provider beserta kedua mode; persetujuan eksplisit atas akses data AI; Basic Admin Dashboard; serta QA/security/release gates.
-- Prioritas gratis terlebih dahulu berlaku untuk Development AI dan infrastruktur pengembangan. Tidak boleh menggunakan layanan berbayar, billing, upgrade akun, atau menimbulkan biaya tanpa persetujuan terpisah.
-- Jangan mengubah ruang lingkup produk, arsitektur, keamanan, komitmen provider, data model, atau kebijakan bisnis tanpa persetujuan.
-- Cryptography, identity, authorization, sync, recovery, dan migration wajib melalui independent review serta pengujian berbasis risiko.
-- Jangan pernah menyatakan implementasi, pengujian, kompatibilitas provider, keamanan, atau kesiapan rilis telah tercapai tanpa bukti.
-- Perbarui checkpoints/handoff menggunakan informasi aktual: branch/commit, file, pengujian beserta hasilnya, risiko, persetujuan, dan tindakan berikutnya.
-- Persetujuan suatu stage tidak berarti persetujuan untuk commit, merge ke main, deployment, layanan berbayar, atau stage berikutnya, kecuali dinyatakan secara eksplisit.
+## Urutan implementasi
 
-## Urutan yang diusulkan
-
-| Stage | File | Hasil | Dependensi |
+| Stage | File | Hasil | Dependency/gate |
 |---|---|---|---|
-| 00 | STAGE_00_FOUNDATION_AND_DECISIONS.md | Validasi repository/lingkungan, draft ADR, kelayakan biaya/provider, dan rencana implementasi | Persetujuan Owner untuk Stage 00 |
-| 01 | STAGE_01_PLATFORM_FOUNDATION.md | App shell, fondasi auth, local-first persistence, dan batas modul; belum mengirim konten plaintext ke cloud | Keputusan Stage 00 disetujui |
-| 02 | STAGE_02_EDITORS.md | Notepad dan Code Editor core yang bekerja secara lokal, termasuk import/export dan recovery | Platform/local persistence |
-| 03 | STAGE_03_E2EE.md | Desain dan implementasi E2EE beserta seluruh key lifecycle, setelah independent security review | Crypto ADR, local data model, dan independent security review |
-| 04 | STAGE_04_REALTIME_SYNC.md | Encrypted cross-device sync, offline queue, conflict handling, dan recovery/version integrity | E2EE/key lifecycle yang diterima dan local data model |
-| 05 | STAGE_05_BASIC_COLLABORATION.md | Basic E2EE sharing, Owner/Editor/Viewer, invitations, revocation, dan key rotation | E2EE/key lifecycle dan sync contracts |
-| 06 | STAGE_06_EXTERNAL_STORAGE.md | Empat provider adapter, kedua storage mode, serta batasan yang diverifikasi | E2EE, adapter contracts, dan kelayakan provider |
-| 07 | STAGE_07_AI_WORKSPACE.md | AI Assistant/Editor/Agent, pemisahan Built-in AI/BYOK, dan consent untuk akses plaintext | E2EE dan AI data-access/trust-boundary contracts |
-| 08 | STAGE_08_ADMIN_QA_RELEASE.md | Basic Admin Dashboard MVP, QA/security terintegrasi, serta bukti kesiapan release/rollback | Alur inti MVP dan test environment |
+| 00 | STAGE_00_FOUNDATION_AND_DECISIONS.md | Validasi repository/lingkungan, draft ADR, kelayakan biaya/provider, rencana implementasi | Ready for Freebuff execution |
+| 01 | STAGE_01_PLATFORM_FOUNDATION.md | App shell, fondasi auth, local-first persistence, dan batas modul | Stage 00 evidence dan keputusan blocker yang relevan |
+| 02 | STAGE_02_EDITORS.md | Notepad dan Code Editor core lokal, import/export, recovery | Platform/local persistence |
+| 03 | STAGE_03_E2EE.md | E2EE dan key lifecycle setelah independent security review | Crypto ADR, local data model, independent review gate |
+| 04 | STAGE_04_REALTIME_SYNC.md | Encrypted cross-device sync, offline queue, conflict handling, recovery/version integrity | E2EE/key lifecycle diterima |
+| 05 | STAGE_05_BASIC_COLLABORATION.md | E2EE sharing, invitations, Viewer/Editor, revocation, key rotation | E2EE dan sync contracts |
+| 06 | STAGE_06_EXTERNAL_STORAGE.md | Empat provider adapter dan kedua storage modes | E2EE, adapter contracts, provider feasibility |
+| 07 | STAGE_07_AI_WORKSPACE.md | Assistant/Editor/Agent, Built-in AI/BYOK separation, explicit plaintext consent | E2EE dan AI trust-boundary contracts |
+| 08 | STAGE_08_ADMIN_QA_RELEASE.md | Basic Admin Dashboard, integrated QA/security, release/rollback evidence | Core MVP flows dan test environment |
 
-Urutan ini merupakan rancangan awal berdasarkan dependensi, bukan izin untuk memulai atau jaminan bahwa urutannya final. Stage 00 dapat merekomendasikan perubahan urutan; perubahan terhadap ruang lingkup atau arsitektur yang telah disetujui tetap memerlukan persetujuan Owner.
+Urutan ini adalah rencana dependency. Stage 00 dapat memperbaiki urutan berdasarkan bukti, tetapi tidak boleh mengurangi MVP. Perubahan terhadap visi, ruang lingkup, kebijakan, atau arsitektur fundamental harus dieskalasikan kepada Owner.
 
-## Konten wajib dalam setiap stage prompt
+## Konten wajib setiap stage prompt
+Setiap prompt memuat tujuan, prasyarat, dokumen relevan, ruang lingkup/pengecualian, urutan tugas, file/hasil yang diserahkan, acceptance criteria, pengujian/bukti, risiko security/privacy/data, batas biaya, kewenangan tindakan, checkpoint, dan kondisi penghentian.
 
-Status; tujuan; prasyarat; daftar dokumen acuan yang harus dibaca; ruang lingkup/pengecualian; urutan tugas; hasil/file yang harus diserahkan; acceptance criteria; pengujian/bukti; risiko security/privacy/data; batasan biaya; persetujuan yang diperlukan; pembaruan checkpoint; dan kondisi untuk menghentikan pekerjaan.
+Stage dinyatakan selesai hanya jika acceptance criteria didukung bukti, hasil pengujian aktual dicatat, checkpoint diperbarui, risiko/masalah yang belum selesai diungkapkan, dan handoff siap untuk stage berikutnya.
 
-Sebuah stage hanya dianggap selesai jika acceptance criteria didukung bukti, pengujian memiliki hasil aktual, checkpoints telah diperbarui, masalah yang belum terselesaikan telah diungkapkan, dan Owner menerima handoff.
-## Batas dependensi keamanan dan penyimpanan
-
-- Tahap local-first boleh membangun editor, local database, autosave, dan recovery sebelum E2EE.
-- Authentication/account foundation dapat disiapkan lebih awal, tetapi bukan pengganti E2EE.
-- Tidak boleh ada cloud persistence, cloud sync, atau upload Encrypted Workspace Storage yang membawa konten plaintext sebelum E2EE, key lifecycle, dan acceptance gate terkait disetujui serta diimplementasikan.
-- Stage 04, 05, dan 06 bergantung pada fondasi E2EE yang telah diterima; tidak boleh dipercepat dengan melewati tahap keamanan tersebut.
-- Stage 00 wajib memvalidasi dependency graph berdasarkan repository dan environment aktual. Perubahan urutan yang diusulkan harus disertai alasan dan bukti; perubahan terhadap ruang lingkup/keputusan yang disetujui memerlukan persetujuan Owner.
+## Batas keamanan dan penyimpanan
+- Local-first editor, local database, autosave, dan recovery dapat dibangun sebelum E2EE.
+- Authentication/account foundation tidak menggantikan E2EE.
+- Tidak boleh ada cloud persistence, cloud sync, atau upload Encrypted Workspace Storage dengan konten plaintext sebelum E2EE, key lifecycle, dan acceptance gate terkait terpenuhi.
+- Stage 04, 05, dan 06 bergantung pada fondasi E2EE yang diterima.
+- General External File Access dapat melibatkan file plaintext di provider sesuai pilihan pengguna; disclosure, scope, metadata, dan consent wajib transparan.

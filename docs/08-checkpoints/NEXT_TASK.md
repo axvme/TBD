@@ -1,24 +1,28 @@
 # Next Task
 
-## Immediate next action
-Prepare the Stage 00 prompt for Owner review and explicit stage authorization. Do not start implementation or execute Stage 00 while its prompt remains Draft — Pending Owner Approval.
+## Immediate action
+Run Stage 00 using the prepared prompt:
+`docs/05-development/stages/STAGE_00_FOUNDATION_AND_DECISIONS.md`.
 
-## Before Stage 00
-- Owner reviews the revised core documents recorded as Under Review in docs/PROJECT_INDEX.md.
-- Confirm the exact free AI coding environment (currently referred to as Freebuff) and its repository, terminal, filesystem, network, secret, and quota capabilities.
-- Use only the authorized working branch; do not modify main.
-- Confirm the Stage 00 scope remains validation and planning only.
+Owner operates Freebuff by pasting the prompt into the coding agent on the authorized working branch. No separate approval is needed for this prepared validation/planning stage or for routine technical/documentation decisions within its scope.
 
-## Stage 00 deliverables
-1. Verified repository/environment inventory with branch, HEAD, working-tree, source, package, tests, and CI evidence.
-2. Dependency map, blockers, and risk register.
-3. Draft ADRs and documented decisions/questions.
-4. Development AI and development-infrastructure Rp0 feasibility report, separate from Product AI and product operational costs.
-5. Provider capability research for Google Drive, OneDrive, Dropbox, and Nextcloud; no app registration or live-test claims.
-6. Updated canonical checkpoints and handoff.
-7. Explicit Stage 01 recommendation and Owner decision points.
+## Stage 00 scope
+Validation and planning only. Do not implement application source, change dependencies/runtime configuration/schema/user data, commit, push, create PR, merge, deploy, register OAuth apps, or use paid services.
+
+## Required evidence and deliverables
+1. Actual repository/branch/HEAD/working-tree and source/package/test/CI inventory.
+2. Freebuff capability and free-tier constraint report; mark unknowns explicitly.
+3. MVP dependency graph, blockers, and risk register.
+4. Draft ADRs for E2EE/key lifecycle, identity/device recovery, sync/conflicts, provider adapters/metadata, and AI plaintext boundary.
+5. Development AI/development infrastructure Rp0 feasibility analysis, separate from Product AI and product operational costs.
+6. Provider capability matrix for Google Drive, OneDrive, Dropbox, and Nextcloud, including both storage modes.
+7. Recommended implementation sequence and Stage 01 acceptance gates.
+8. Updated canonical checkpoints and handoff.
 
 ## Candidate implementation sequence
-Stage 01 platform/local-first foundation → Stage 02 Notepad and Code Editor core → Stage 03 E2EE/key lifecycle and independent review → Stage 04 encrypted cross-device sync → Stage 05 Basic Collaboration → Stage 06 four external providers/two modes → Stage 07 AI Workspace/consent → Stage 08 Basic Admin Dashboard and integrated QA/release readiness.
+Stage 01 platform/local-first foundation → Stage 02 Notepad and Code Editor core → Stage 03 E2EE/key lifecycle and independent review → Stage 04 encrypted cross-device sync → Stage 05 Basic Collaboration → Stage 06 four providers/two storage modes → Stage 07 AI Workspace/consent → Stage 08 Basic Admin Dashboard and integrated QA/release readiness.
 
-Advance one approved stage at a time. Stage 00 findings may recommend dependency adjustments with evidence; scope or approved architecture changes require Owner decision. No automatic stage progression, merge, deployment, or paid resource activation.
+Stage 00 may refine this order with evidence. Do not skip security/dependency gates or reduce mandatory MVP scope.
+
+## After Stage 00
+Return the full report, exact changed-file list, repository branch/HEAD, commands and test outcomes, Not Run items, risks, and unresolved Owner-level decisions. The assistant will review the evidence, correct gaps, update the documentation, and prepare the next stage prompt. Do not ask the Owner to repeat context already recorded here.

@@ -1,18 +1,11 @@
-# Project Changelog
+# Changelog
 
-Record meaningful project changes newest first. Do not mark an unmerged branch as released.
+Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
-## Entry template
-### Date — Version/milestone
-- Summary, added, changed, fixed:
-- Security/privacy impact:
-- Migration/compatibility:
-- Verification:
-- Related commit/PR:
-## 2026-12-19 — Documentation alignment audit
-- Clarified Rp0 target as Development AI and development infrastructure only; separated Product AI and product operational costs.
-- Aligned Code Editor core MVP with phased terminal/runtime, debugger, Git, extension, and advanced LSP capabilities.
-- Clarified AI onboarding context-efficient reading and Stage 00 non-implementation/planning-artifact boundaries.
-- Preserved mandatory MVP security, sync, collaboration, external storage, AI consent, Admin, and QA/release requirements.
-- Verification: documentation and GitHub tree/commit comparison only; no application build or source tests run.
-- Related branch: `docs/cross-document-audit-2026-12`.
+## 2026-12-19 — Role and execution workflow alignment
+- Clarified Owner / assistant / Freebuff coding-agent responsibilities.
+- Removed redundant approval gates for routine documents and in-scope technical decisions.
+- Reframed Stage 00 as a prepared prompt for Owner-operated Freebuff execution.
+- Preserved separate authorization boundaries for paid services, billing, OAuth/app registration, destructive actions, merge to main, and deployment.
+- Verification: documentation review only; no application source build/tests run.
+- Branch: docs/cross-document-audit-2026-12.

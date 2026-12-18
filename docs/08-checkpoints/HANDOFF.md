@@ -1,47 +1,51 @@
 # Handoff
 
 ## Task and status
-- Objective: Cross-document audit and alignment of the product/development documentation.
-- Status: Documentation alignment pass completed; Owner review and Stage 00 authorization remain pending.
+- Objective: Align product/development documentation and establish the operational handoff to Freebuff.
+- Status: Documentation alignment completed; Stage 00 prompt prepared for execution by Owner in Freebuff.
 
 ## Repository state
 - Repository: axvme/TBD
 - Branch: docs/cross-document-audit-2026-12
-- Base/current audited commit before this checkpoint update: 6df972e11efb130d1699fb55ec803f8b97dcdd32
-- Working tree: GitHub branch commits verified; no application source changes.
+- Previous verified HEAD: 486d11672e50b23dc25d9bce81bbeeaf60a736e1
+- No application source changes have been made by this documentation audit.
+- Current branch HEAD must be re-verified before any subsequent repository write.
 
-## Decisions and scope
-- Development AI and development infrastructure target Rp0; Product AI may use free or paid providers according to user preference and explicit consent. Product operational infrastructure costs are evaluated separately by Owner.
-- Product is web-first, responsive across desktop/tablet/mobile, and installable as PWA; native desktop app remains outside MVP.
-- Professional Notepad and Code Editor core are usable without AI.
-- Terminal/runtime sandbox, debugger, Git integration, extensions, and advanced LSP are staged capabilities, not baseline Stage 02 MVP acceptance.
-- Mandatory MVP remains E2EE/key lifecycle, encrypted cross-device sync, Basic Collaboration, Google Drive/OneDrive/Dropbox/Nextcloud with both storage modes, explicit AI plaintext consent, Basic Admin Dashboard, and integrated QA/security/release gates.
-- Stage 00 is validation/planning, not application implementation. It may update planning artifacts only; source/config/runtime/user data remain read-only.
+## Roles and workflow
+- Owner defines product vision, goals, and business requirements; operates Freebuff by pasting the prepared stage prompts and returns execution results.
+- Assistant owns product/technical design, architecture, documentation, sequencing, prompt preparation, cross-document consistency, review, QA/audit, and corrective instructions.
+- Freebuff AI coding agent executes the technical work described by the active stage prompt and reports evidence.
+- Routine documentation revisions and in-scope technical decisions do not require repeated Owner approval.
+- Escalate only genuine Owner-level decisions or actions with separate consequences (paid services/billing, OAuth/app registration, destructive data actions, merge to main, deployment, or material scope/policy/fundamental architecture changes).
 
-## Work
-- Corrected Rp0 scope across Product Vision, PRD, Development Master Prompt, AI Onboarding, Project Index, README, and Stage 00.
-- Aligned Code Editor MVP/roadmap in Product Vision, PRD, and UI/UX Specification.
-- Clarified selective reading of Development Master Prompt to preserve context efficiency.
-- Clarified Stage 00 planning-artifact write boundary and independent security review planning.
-- Updated Project Index versions/statuses.
+## Product constraints
+- Development AI and development infrastructure target Rp0; Product AI may use free or paid providers with transparent disclosure and explicit consent. Product operational infrastructure costs are evaluated separately.
+- Product is web-first, responsive across desktop/tablet/mobile, and installable as PWA; native desktop app is outside MVP.
+- Professional Notepad and Code Editor core remain useful without AI.
+- Terminal/runtime sandbox, debugger, Git integration, extensions, and advanced LSP are staged capabilities, not baseline Stage 02 acceptance.
+- Mandatory MVP: E2EE/key lifecycle, encrypted cross-device sync, Basic Collaboration, Google Drive/OneDrive/Dropbox/Nextcloud with both storage modes, explicit AI plaintext consent, Basic Admin Dashboard, integrated QA/security/release gates.
+- Stage 00 is validation/planning only; source code, dependencies, runtime configuration, schema, and user data remain read-only.
+
+## Work completed
+- Corrected Rp0 policy across Product Vision, PRD, Development Master Prompt, AI Onboarding, Project Index, README, and Stage 00.
+- Aligned Code Editor MVP/roadmap across Product Vision, PRD, and UI/UX.
+- Clarified context-efficient documentation reading and Stage 00 planning-only boundary.
+- Prepared Stage 00 as an actionable Freebuff prompt; removed redundant per-document/per-stage approval language while preserving genuine Owner-level boundaries.
 
 ## Verification
-- Repository tree and branch HEAD checked.
-- Cross-document comparison against Technical Architecture Appendix C and Stage Prompts completed.
-- QA acceptance, security test plan, test matrix, release gates, and stage prompts inspected.
-- GitHub compare confirms documentation-only changes from audit base.
-- Application build/tests: Not Run; no application source implementation was present in the inspected repository tree.
+- Repository tree and branch HEAD were checked at the previous checkpoint.
+- Cross-document comparison against Technical Architecture Appendix C and stage prompts was performed.
+- QA acceptance, security test plan, test matrix, release gates, and stage dependencies were inspected.
+- No application build or source tests were run; repository was documentation-first at last inspection.
+- Freebuff environment capabilities remain unverified until Stage 00 is run.
 
-## Risks/blockers
-- Product Vision v1.5, PRD v1.4, UI/UX Specification v1.3, and Development Master Prompt v1.2 are Under Review.
-- Stage Prompts 00–08 remain Draft — Pending Owner Approval.
-- Freebuff repository/terminal/runtime/network/quota capabilities must be verified in Stage 00.
-- Independent security review must be genuinely independent; AI self-review is not sufficient.
-
-## Approvals
-- Documentation audit/edit/create/commit on the working branch: authorized by Owner.
-- Stage 00 execution: pending explicit stage authorization.
-- Implementation stages, merge to main, deployment, paid services, OAuth app registration: not authorized by this handoff.
+## Remaining unknowns
+- Actual Freebuff repository/branch integration, terminal/runtime/network/filesystem access, secret handling, free-tier quotas, and available models.
+- Actual repository source/build/test state at the time Stage 00 runs.
+- Independent security review provider/process and feasibility; AI self-review is not independent.
 
 ## Next action
-Present the revised core documents and Stage 00 prompt for Owner review. After explicit Stage 00 authorization, run validation/planning only and return evidence plus the Stage 01 recommendation.
+Owner: paste `docs/05-development/stages/STAGE_00_FOUNDATION_AND_DECISIONS.md` into Freebuff on the authorized working branch. Bring the complete Stage 00 report and changed-file summary back to the assistant. The assistant will audit the evidence, resolve routine technical choices, update documentation/checkpoints, and prepare the next executable prompt.
+
+## Separate action boundaries
+No permission is inferred for paid services, billing/upgrade, OAuth/app registration, destructive external actions, merge to `main`, or deployment. Stage 00 itself must not commit, push, or modify `main`.

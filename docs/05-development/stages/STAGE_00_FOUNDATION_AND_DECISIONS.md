@@ -1,39 +1,141 @@
-# Stage 00 — Fondasi, Validasi Repository, dan Pengambilan Keputusan
+# Stage 00 — Fondasi, Validasi Repository, dan Keputusan Implementasi
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
+## Status dan tujuan
+**Status: Prepared — Ready for Freebuff execution.**
 
-## Tujuan dan prasyarat
+Stage 00 memvalidasi kondisi repository dan lingkungan pengembangan, menyusun keputusan teknis operasional yang berada dalam ruang lingkup arsitektur yang telah ditetapkan, serta menghasilkan rencana implementasi berbasis bukti. Ini adalah tahap perencanaan dan validasi, bukan implementasi aplikasi.
 
-Memverifikasi repository, development environment, dependensi arsitektur, batasan biaya, dan keputusan yang belum terselesaikan sebelum implementasi dimulai. Stage ini memerlukan persetujuan Owner untuk Stage 00 dan akses ke branch yang telah diizinkan. Tidak diperbolehkan menggunakan layanan berbayar, billing, public OAuth registration, atau deployment.
+Owner menjalankan stage dengan memberikan prompt ini kepada AI coding agent di Freebuff. Pemberian prompt stage merupakan instruksi untuk mengerjakan ruang lingkup stage tersebut; tidak diperlukan persetujuan tambahan untuk setiap dokumen, keputusan teknis rutin, atau langkah kerja yang sudah tercakup.
 
+## Batas kewenangan
+AI coding agent bertindak sebagai pelaksana teknis. Ikuti visi produk, persyaratan, arsitektur, dan batasan yang sudah ditetapkan. Ambil keputusan teknis rutin secara mandiri selama tidak mengubah visi, kebijakan bisnis, persyaratan wajib, atau arsitektur fundamental. Jika terdapat beberapa opsi, pilih opsi paling aman, portabel, hemat sumber daya, dan paling sesuai dengan dokumen; catat alasan serta alternatifnya.
 
-## Kondisi awal repository
+Hentikan hanya tindakan yang benar-benar memerlukan kewenangan Owner: penggunaan biaya/layanan berbayar, aktivasi billing/upgrade, pendaftaran OAuth atau aplikasi eksternal yang menimbulkan konsekuensi, perubahan kebijakan atau ruang lingkup produk, perubahan arsitektur fundamental yang tidak dapat diselesaikan dalam batas yang telah ditetapkan, penghapusan data penting, merge ke main, atau deployment. Untuk keputusan Owner yang belum tersedia, dokumentasikan pertanyaan dan rekomendasi; lanjutkan pekerjaan validasi lain yang tidak bergantung padanya.
 
-Proyek dimulai dari pembangunan aplikasi baru. Repository terutama berisi dokumentasi dan spesifikasi; kondisi source code, build, tests, serta implementasi fitur harus diverifikasi langsung. Dokumen atau konfigurasi pendukung tidak boleh dianggap sebagai bukti bahwa aplikasi telah dibangun.
+## Prasyarat dan konteks
+- Repository: `axvme/TBD`.
+- Branch kerja yang diizinkan: `docs/cross-document-audit-2026-12`.
+- Jangan mengubah branch `main`.
+- Verifikasi HEAD aktual sebelum bekerja; jangan mengasumsikan SHA dari prompt masih merupakan HEAD.
+- Repository diketahui bersifat documentation-first/greenfield pada audit terakhir. Verifikasi ulang; jangan menganggap source code, build, test, atau fitur telah tersedia.
+- Lingkungan yang digunakan Owner adalah Freebuff pada free tier. Jangan mengasumsikan kemampuan, kuota, integrasi Git, terminal, atau akses jaringan sebelum diperiksa.
 
-## Baca terlebih dahulu
+## Dokumen yang dibaca
+Mulai dari:
+1. `docs/PROJECT_INDEX.md`
+2. `docs/AI_ONBOARDING.md`
+3. `docs/05-development/DEVELOPMENT_MASTER_PROMPT.md` — baca bagian kewenangan, keamanan/privasi, biaya, alur kerja, dan governance yang relevan.
+4. Product Vision, PRD, Technical Architecture, dan UI/UX Specification pada bagian yang relevan.
+5. `docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md`
+6. QA, security, release, stage dependency, dan checkpoint documents yang relevan.
 
-PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX, Development Master Prompt, Development Efficiency Standard, serta dokumen QA/checkpoint/release yang relevan.
+Gunakan selective reading. Perluas konteks hanya jika diperlukan untuk menyelesaikan konflik atau risiko.
 
 ## Tugas
 
-1. Perlakukan proyek sebagai pembangunan aplikasi baru (greenfield). Repository saat ini terutama berisi dokumentasi dan spesifikasi; verifikasi branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Identifikasi dan catat komponen aplikasi yang belum tersedia; implementasi dilakukan pada stage berikutnya hanya setelah stage terkait disetujui Owner. Jangan menyimpulkan implementasi dari keberadaan dokumentasi, konfigurasi, folder, atau placeholder.
-2. Inventarisasi runtime/tooling, batas sumber daya lokal, dependencies, tests yang tersedia, serta status build.
-3. Petakan modul MVP, dependensi, blockers, dan risiko.
-4. Evaluasi infrastruktur pengembangan berdasarkan arsitektur portable/vendor-neutral dan target biaya Rp0 untuk Development AI serta development infrastructure; catat batas free tier dan seluruh catatannya. Biaya operasional produk dan Product AI harus dipisahkan dalam analisis dan tidak boleh diasumsikan wajib Rp0.
-5. Buat draft ADR untuk E2EE/key lifecycle, identity/device enrollment/recovery, sync/conflicts, provider adapters, metadata, dan batas plaintext AI.
-6. Bandingkan crypto libraries yang terpelihara, telah diaudit, dan sesuai dengan dukungan platform; jangan menciptakan algoritma atau menyetujui protokol sendiri. Definisikan scope, kriteria, dan kebutuhan independent security review yang wajib diselesaikan sebelum E2EE dinyatakan diterima. Stage 00 hanya merencanakan dan mendokumentasikan review tersebut; jangan mengklaim review telah dilakukan atau menganggap AI self-review sebagai independent security review. Review aktual dilakukan pada tahap E2EE sesuai rencana dan tidak boleh menimbulkan biaya tanpa persetujuan Owner.
-7. Teliti kemampuan API dan prasyarat yang terdokumentasi untuk Google Drive, OneDrive, Dropbox, dan Nextcloud. Jangan mengklaim telah melakukan live test atau mendaftarkan aplikasi.
-8. Usulkan urutan implementasi berbasis bukti dan identifikasi keputusan yang memerlukan masukan Owner.
+### 1. Verifikasi repository dan Git
+Catat bukti aktual untuk:
+- Repository, branch, HEAD commit, remote, dan working tree.
+- Tree/folder/file aktual; bedakan source code dari dokumentasi dan placeholder.
+- Package manifests, lockfiles, scripts, dependencies, environment templates, dan konfigurasi.
+- Test suites, test commands, CI workflows, lint/typecheck/build commands, serta status yang benar-benar dijalankan.
+- Perubahan yang belum di-commit dan file yang tidak boleh ditimpa.
 
-## Hasil kerja dan kriteria penerimaan
+Jangan membocorkan secret. Catat keberadaan nama variabel atau mekanisme secret secara aman, bukan nilainya.
 
-Laporan repository/environment dengan commit yang tepat; dependency/risk register; draft ADR yang mencantumkan alternatif dan pertanyaan yang belum terjawab; catatan kelayakan biaya/provider; serta checkpoints dan handoff yang diperbarui. Setiap klaim faktual wajib memiliki bukti. Hal yang belum diketahui harus tetap dinyatakan belum diketahui. Tidak boleh menggunakan paid resource, melakukan app registration, merge, atau deployment.
+### 2. Verifikasi kemampuan Freebuff
+Identifikasi berdasarkan bukti yang dapat diamati:
+- Akses repository dan kemampuan memilih/mempertahankan branch.
+- File read/write dan diff review.
+- Terminal/runtime dan batas eksekusinya.
+- Akses internet/network dan pembatasan domain.
+- Environment variables/secrets handling.
+- Batas kuota free tier, model yang tersedia, ukuran konteks, dan batas waktu.
+- Kemampuan menjalankan test/build dan menyimpan hasil.
+- Kemampuan membuat commit atau pull request; jangan melakukan commit atau PR dalam Stage 00.
 
-## Pengujian dan kondisi penghentian
+Jika suatu kemampuan tidak dapat diverifikasi, tandai **Unknown / Not Verified**. Jangan mengarang kemampuan Freebuff atau menyarankan upgrade berbayar.
 
-Lakukan pemeriksaan source code, package manifests, application configuration, runtime state, dan data pengguna secara read-only serta inventarisasi tests yang sudah ada. Stage 00 adalah tahap validasi/perencanaan, bukan tahap implementasi aplikasi. Stage 00 boleh membuat atau memperbarui artefak perencanaan saja—laporan validasi, dependency/risk register, draft ADR, catatan kelayakan provider/biaya, dan checkpoint/handoff—tanpa mengubah source code, dependensi aplikasi, konfigurasi runtime, schema, atau data pengguna. Catat perintah dan hasil secara tepat jika dijalankan; jika tidak dijalankan, tulis Not Run. Setiap perubahan dokumentasi perencanaan harus berada dalam branch yang diizinkan; commit tetap memerlukan persetujuan terpisah. Hentikan pekerjaan jika kondisi repository tidak konsisten, terdapat keputusan berdampak tinggi yang belum terselesaikan, ada biaya yang diperlukan, atau terdapat kekurangan dalam desain keamanan.
+### 3. Audit baseline produk dan dependency graph
+Petakan modul MVP, urutan dependency, blocker, dan risiko. Pertahankan baseline wajib:
+- Notepad dan Code Editor core tetap berguna tanpa AI.
+- E2EE untuk seluruh konten workspace dan key lifecycle lengkap.
+- Encrypted cross-device sync, offline queue, conflict detection/recovery, dan no silent overwrite.
+- Basic E2EE collaboration, invitations, Viewer/Editor, revocation, dan key rotation.
+- Google Drive, OneDrive, Dropbox, Nextcloud dengan Encrypted Workspace Storage dan General External File Access.
+- Explicit user authorization sebelum plaintext E2EE content diberikan ke AI provider.
+- Basic Admin Dashboard dengan pemisahan Built-in AI dan BYOK.
+- QA, independent security review, dan release gates.
 
-## Persetujuan
+Jangan mempromosikan terminal/runtime sandbox, debugger, Git integration, extension framework/marketplace, atau advanced LSP menjadi acceptance baseline Stage 02. Itu tetap staged capabilities kecuali Owner mengubah ruang lingkup.
 
-Persetujuan Owner diperlukan untuk memulai. Persetujuan terpisah diperlukan untuk keputusan arsitektur, paid infrastructure, OAuth registration, commit, merge, dan deployment. Handoff Stage 00 harus diterima sebelum Stage 01 dimulai.
+### 4. Evaluasi biaya dan kelayakan lingkungan
+Pisahkan tiga kategori:
+- Development AI dan development infrastructure: target Rp0; prioritaskan opsi gratis yang layak.
+- Product AI: pilihan provider/model oleh pengguna atau kontrol Built-in AI Owner; dapat gratis atau berbayar dengan transparansi dan persetujuan yang sesuai.
+- Product operational infrastructure: evaluasi terpisah, bukan otomatis harus Rp0.
+
+Catat kuota, batas, privasi, reliability, lock-in, dan risiko operasional. Jangan aktifkan paid resource, billing, upgrade, atau paid fallback.
+
+### 5. Rencana keamanan dan arsitektur
+Buat draft ADR/technical decision records untuk:
+- E2EE protocol boundary, crypto library evaluation, key lifecycle, device enrollment, recovery, revocation, rotation.
+- Identity/authentication dan account/device recovery.
+- Local-first data model, sync protocol, idempotency, versioning, conflict resolution.
+- Provider adapter contracts, OAuth scopes, metadata exposure, API limits, dan dua storage modes.
+- AI plaintext boundary, per-request consent, data minimization, logging/retry restrictions.
+- Independent security review scope, independence criteria, evidence, timing, dan acceptance gate.
+
+Jangan merancang algoritma kriptografi sendiri atau menyatakan desain E2EE telah aman. Bandingkan library yang terpelihara dan relevan, tetapi tandai keputusan yang memerlukan review spesialis. AI self-review bukan independent security review.
+
+### 6. Riset kemampuan provider
+Untuk Google Drive, OneDrive, Dropbox, dan Nextcloud, dokumentasikan API resmi, OAuth prerequisites/scopes, file operations, metadata exposure, rate limits, sync semantics, file-size/format limits, web/PWA constraints, serta perbedaan kedua storage modes.
+- Jangan mendaftarkan aplikasi OAuth.
+- Jangan mengklaim live integration test.
+- Pisahkan fakta dokumentasi, inferensi, dan hal yang belum diverifikasi.
+- Jangan meminta atau menampilkan credential pengguna.
+
+### 7. Tentukan rencana implementasi
+Susun urutan kerja berbasis dependency aktual. Baseline kandidat:
+Stage 01 platform/local-first foundation → Stage 02 Notepad + Code Editor core → Stage 03 E2EE/key lifecycle → Stage 04 encrypted real-time sync → Stage 05 Basic Collaboration → Stage 06 external storage → Stage 07 AI Workspace → Stage 08 Admin Dashboard + integrated QA/release.
+Ubah urutan hanya jika bukti teknis kuat mendukungnya; jelaskan dampak dan risiko. Jangan mengurangi persyaratan wajib.
+
+## Hasil yang wajib diserahkan
+Buat atau perbarui artefak perencanaan kanonis yang diperlukan:
+1. Repository/environment validation report.
+2. Dependency map dan risk/blocker register.
+3. Draft ADR/technical decision records beserta opsi, rekomendasi, asumsi, dan pertanyaan Owner.
+4. Development AI/free-tier feasibility report.
+5. Provider capability matrix untuk keempat provider dan kedua mode.
+6. Stage implementation plan dengan dependency, acceptance gates, dan verification strategy.
+7. PROJECT_STATE, NEXT_TASK, TASK_LOG, CHANGELOG, dan HANDOFF yang diperbarui berdasarkan bukti.
+
+Hasil harus ringkas, dapat ditindaklanjuti, memiliki sumber/bukti, dan tidak mengulang isi dokumen otoritatif secara penuh.
+
+## Batas perubahan dan biaya
+- Stage 00 hanya boleh membaca source/config/runtime/user data; tidak mengubah source code, package dependencies, runtime configuration, database schema, atau data pengguna.
+- Boleh membuat/memperbarui artefak perencanaan dan dokumentasi yang diperlukan.
+- Jangan melakukan commit, push, pull request, merge, atau deployment.
+- Jangan menyentuh `main`.
+- Jangan menggunakan paid service, paid model/API, billing, upgrade, atau resource yang menimbulkan biaya.
+- Jangan melakukan OAuth/app registration atau tindakan eksternal yang mengubah akun/akses.
+- Jangan menyalin secrets ke laporan, chat, atau repository.
+
+## Verifikasi dan format laporan
+Untuk setiap perintah, catat command, alasan, dan hasil. Jika tidak dijalankan, tulis **Not Run** beserta alasannya. Bedakan:
+- Verified — didukung bukti langsung.
+- Observed — terlihat tetapi belum diuji penuh.
+- Inferred — kesimpulan dari bukti yang tersedia.
+- Unknown / Not Verified — belum dapat dipastikan.
+- Blocked — terhalang kondisi tertentu.
+
+Akhiri dengan:
+1. Ringkasan kondisi repository dan Freebuff.
+2. Artefak yang dibuat/diubah.
+3. Hasil pemeriksaan dan pengujian (termasuk Not Run).
+4. Dependency graph dan rekomendasi Stage 01.
+5. Keputusan Owner yang benar-benar diperlukan, dengan opsi dan rekomendasi singkat.
+6. Risiko, blocker, dan hal yang belum diverifikasi.
+7. Checkpoint/handoff agar pekerjaan dapat dilanjutkan tanpa mengulang analisis.
+
+Jangan memulai Stage 01 secara otomatis. Stage 00 selesai ketika deliverables dan bukti di atas tersedia; pekerjaan teknis berikutnya menggunakan prompt Stage 01 tersendiri.

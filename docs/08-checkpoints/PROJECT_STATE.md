@@ -1,22 +1,35 @@
 # Project State
 
-## Verified project identity
-- Repository: axvme/TBD; default branch main.
-- Product name/branding: undecided; do not rename.
-- Positioning: A Unified Workspace for Writing, Coding, and AI-Powered Work.
-- Direction: Modular Monolith, Service Abstraction/Adapter, Local-First, Cloud-Ready, portable/vendor-neutral.
+## Repository
+- Repository: axvme/TBD
+- Working branch: docs/cross-document-audit-2026-12
+- Last verified HEAD before this documentation update: 486d11672e50b23dc25d9bce81bbeeaf60a736e1
+- Repository is documentation-first/greenfield at last inspection; no application source implementation, build, or source test execution has been verified.
 
-## Approved constraints
-- Free First, BYOK Enabled, Community Supported; no subscriptions, ads, credits, paywall, or automatic billing.
-- Development AI and development infrastructure target Rp0. Product AI may use free/paid providers with transparent cost disclosure and explicit user consent; product operational infrastructure costs are evaluated and approved separately by Owner.
-- Built-in AI, BYOK, Development AI remain separate.
-- Mandatory MVP: E2EE, same-account cross-device sync, Basic Collaboration, Google Drive/OneDrive/Dropbox/Nextcloud with both storage modes.
+## Product baseline
+- Web application, responsive desktop/tablet/mobile, installable PWA; native desktop app is outside MVP.
+- Professional Notepad and Code Editor core work independently of AI.
+- Mandatory MVP: E2EE/key lifecycle, encrypted cross-device sync, Basic Collaboration, four external storage providers/two modes, explicit AI plaintext consent, Basic Admin Dashboard, integrated QA/security/release gates.
+- Terminal/runtime sandbox, debugger, Git, extensions, and advanced LSP are staged capabilities, not baseline Stage 02 acceptance.
+- Development AI/development infrastructure target Rp0. Product AI may be free or paid with transparency/consent; product operational infrastructure is evaluated separately.
 
-## Current state
-- Documentation audit branch: `docs/cross-document-audit-2026-12`.
-- Last audited HEAD before checkpoint update: `6df972e11efb130d1699fb55ec803f8b97dcdd32`.
-- Repository remains documentation-first/greenfield; no application source implementation, build, or test execution has been verified.
-- Product Vision v1.5, PRD v1.4, UI/UX Specification v1.3, and Development Master Prompt v1.2 are Under Review in PROJECT_INDEX pending Owner review of the revised wording.
-- Stage Prompts 00–08 remain Draft — Pending Owner Approval; no implementation stage is authorized by this audit.
+## Roles and execution workflow
+- Owner sets product vision/business requirements and operates Freebuff by pasting stage prompts.
+- Assistant owns design, architecture, documentation, sequencing, prompt preparation, consistency, QA/audit, and corrective instructions.
+- Freebuff coding agent executes the prompt and returns evidence.
+- Routine documentation and in-scope technical decisions do not require repeated Owner approval.
+- Owner-level scope/policy/fundamental architecture decisions and separate external actions remain gated.
 
-Update only from verified repository/implementation/test evidence. Record branch, commit, and timestamp.
+## Current documentation work
+- Cross-document audit and role/workflow alignment are being maintained on the working branch.
+- Stage 00 prompt is prepared for Freebuff execution; its scope is validation/planning only.
+- Stage 00 must verify Freebuff capabilities and actual repository state; unknowns remain explicitly unknown.
+- No application source files have been intentionally changed by this documentation work.
+
+## Verification status
+- Documentation/repository checks only.
+- Application build/tests: Not Run.
+- Freebuff environment: Not Yet Verified.
+- Independent security review: Not Performed; required before E2EE acceptance.
+
+Update only from verified repository, implementation, and test evidence.
