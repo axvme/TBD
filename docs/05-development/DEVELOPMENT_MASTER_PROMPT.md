@@ -146,26 +146,29 @@ The repository must serve as the central location for:
 
 Do not rely on conversation history as the only source of project knowledge.
 
-4.1 Recommended Repository Structure
+4.1. Recommended Repository Structure
 
-Use the following as the initial organizational reference.
-
-Adapt it only when the actual project architecture or development environment requires a justified change.
+The following repository structure is the recommended project organization:
 
 project-root/
 │
+├── README.md
+│
+├── .github/
+│   └── workflows/
+│
 ├── docs/
 │   ├── 01-product-vision/
-│   │   └── Product_Vision_Strategy_v1.3.md
+│   │   └── Product_Vision_Strategy.md
 │   │
 │   ├── 02-product-requirements/
-│   │   └── PRD_Final_v1.0.md
+│   │   └── PRD_Final.md
 │   │
 │   ├── 03-technical-architecture/
-│   │   └── Technical_Architecture_Final_v1.0.md
+│   │   └── Technical_Architecture_Final.md
 │   │
 │   ├── 04-ui-ux/
-│   │   └── UI_UX_Specification_Final_v1.0.md
+│   │   └── UI_UX_Specification_Final.md
 │   │
 │   ├── 05-development/
 │   │   ├── DEVELOPMENT_MASTER_PROMPT.md
@@ -180,20 +183,13 @@ project-root/
 │   │   └── documentation/
 │   │
 │   ├── 07-quality-assurance/
-│   │   └── QA_ACCEPTANCE_CRITERIA.md
 │   │
 │   ├── 08-checkpoints/
-│   │   ├── PROJECT_STATUS.md
-│   │   ├── DEVELOPMENT_LOG.md
-│   │   ├── TASK_TRACKER.md
-│   │   ├── DECISION_LOG.md
-│   │   ├── KNOWN_ISSUES.md
-│   │   ├── NEXT_ACTION.md
-│   │   └── HANDOFF.md
 │   │
 │   ├── 09-release/
 │   │
-│   └── README.md
+│   ├── AI_ONBOARDING.md
+│   └── PROJECT_INDEX.md
 │
 ├── apps/
 ├── packages/
@@ -202,8 +198,20 @@ project-root/
 ├── scripts/
 │
 ├── .gitignore
-├── README.md
 └── package.json
+
+Repository Structure Guidelines
+
+1. This structure is the recommended organizational baseline, not a requirement to create empty folders, modules, or files prematurely.
+2. The repository’s actual structure must be inspected and validated before implementation. AI agents must not assume that every directory or file listed above already exists.
+3. Canonical documentation filenames must not contain version numbers. Document versions should be recorded in document metadata and PROJECT_INDEX.md, not in filenames or repository paths.
+4. README.md at the repository root serves as the main repository introduction.
+5. PROJECT_INDEX.md serves as the central documentation and project navigation index, identifying document locations, versions, status, dependencies, and relevant sections.
+6. AI_ONBOARDING.md provides AI agents with concise onboarding instructions, repository conventions, documentation navigation, and development workflow guidance.
+7. AI agents must consult PROJECT_INDEX.md and AI_ONBOARDING.md before starting development tasks, then read only the documents and sections relevant to the assigned task and its dependencies.
+8. Documentation folders and files should be created progressively when their contents are needed. Placeholder files must not be treated as completed documentation.
+9. The repository structure may evolve as the project grows, provided that changes preserve documentation traceability, architectural consistency, maintainability, and the approved project principles.
+10. Any structural changes must be reflected in PROJECT_INDEX.md and relevant onboarding or development documentation.
 
 The structure is a starting reference, not a requirement to create empty folders or unnecessary modules immediately.
 
