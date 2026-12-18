@@ -1,57 +1,46 @@
 PRODUCT VISION & STRATEGY
 
-Final 1.3
-
-Status: Approved / Disetujui
-Tanggal Persetujuan: 18 Desember 2026
-
-Jenis Dokumen: Product Strategy
-Tahap: Product Vision & Strategy
-Versi: 1.3
-Tujuan: Menjadi landasan resmi bagi Product Requirements Document (PRD), Technical Architecture, UI/UX Specification, Development Master Prompt, dan seluruh tahapan pengembangan produk.
-
-⸻
-
-1. EXECUTIVE SUMMARY
+1. RINGKASAN EKSEKUTIF
 
 Produk ini dirancang sebagai workspace profesional terpadu yang menggabungkan kemampuan menulis, mengelola dokumen, pemrograman, pengembangan proyek, dan kecerdasan buatan dalam satu lingkungan kerja.
 
 Produk memiliki dua alat utama:
 
-1. Professional Notepad — aplikasi pencatatan dan pengolahan dokumen profesional dengan Rich Text, Markdown, dan Plain Text.
-2. Professional Code Editor — lingkungan pengembangan kode dengan kemampuan IDE profesional.
+1. Professional Notepad — aplikasi pencatatan dan pengolahan dokumen profesional dengan dukungan Rich Text, Markdown, dan Plain Text.
+2. Professional Code Editor — lingkungan pengembangan kode dengan kemampuan setara IDE profesional.
 
-Keduanya didukung oleh satu lingkungan AI terpadu dengan tiga tingkatan kemampuan:
+Kedua alat tersebut didukung oleh satu lingkungan AI terpadu yang memiliki tiga tingkatan kemampuan:
 
-* AI Assistant.
-* AI Editor.
-* AI Agent.
+* AI Assistant — membantu pengguna memperoleh informasi, memahami konten, dan menyelesaikan masalah.
+* AI Editor — membantu membuat, mengedit, memperbaiki, dan mengoptimalkan dokumen maupun kode.
+* AI Agent — membantu menjalankan pekerjaan bertahap, mengelola file, menjalankan perintah, dan melakukan pengujian sesuai izin pengguna.
 
-Produk menggunakan pendekatan AI-First Workspace, tetapi seluruh fungsi inti Notepad dan Code Editor tetap dapat digunakan tanpa AI.
+Produk menerapkan filosofi AI-First Workspace, Professional Editor. AI menjadi lapisan kecerdasan yang membantu pekerjaan, tetapi Notepad dan Code Editor tetap menjadi alat profesional yang dapat digunakan secara mandiri tanpa AI.
 
-Arsitektur AI memisahkan dua sistem:
+Arsitektur AI memisahkan tiga lingkungan:
 
-1. Built-in AI: layanan AI bawaan produk yang konfigurasi, aktivasi, dan operasionalnya dikendalikan pemilik melalui Admin Dashboard.
-2. BYOK (Bring Your Own Key): sistem yang memungkinkan pengguna menghubungkan dan mengelola API key serta provider AI milik mereka sendiri.
+1. Built-in AI — layanan AI bawaan produk yang konfigurasi, aktivasi, dan operasionalnya dikendalikan pemilik melalui Admin Dashboard.
+2. BYOK (Bring Your Own Key) — sistem yang memungkinkan setiap pengguna menghubungkan dan mengelola API key serta provider AI miliknya sendiri.
+3. Development AI — layanan AI yang digunakan untuk membangun, menguji, dan memelihara produk.
 
-Kedua sistem harus terpisah secara menyeluruh. Pengaktifan atau penonaktifan salah satunya tidak boleh secara otomatis mengubah sistem lainnya.
+Ketiga lingkungan tersebut harus memiliki pemisahan konfigurasi, kredensial, penggunaan, hak akses, dan pengelolaan biaya.
 
 Strategi produk menggunakan prinsip:
 
 Free First, BYOK Enabled, Community Supported.
 
-Seluruh fitur produk ditujukan untuk tersedia secara gratis bagi semua pengguna. Tidak ada sistem Freemium/Premium, langganan berbayar, iklan, atau penguncian fitur berdasarkan paket dalam strategi aktif.
+Seluruh fitur produk ditujukan tersedia secara gratis bagi semua pengguna. Strategi aktif tidak mencakup Freemium/Premium, langganan berbayar, iklan, AI Credits, maupun penguncian fitur berdasarkan paket.
 
-Keberlanjutan operasional dapat didukung melalui donasi komunitas yang sepenuhnya sukarela.
+Keberlanjutan operasional dapat didukung melalui donasi komunitas yang sepenuhnya sukarela dan transparan.
 
-Strategi pengembangan dibagi menjadi dua tahap ekonomi:
+Strategi pengembangan dibagi menjadi dua tahap:
 
 * Build & Personal Use: pembangunan dan penggunaan pribadi dengan target biaya layanan Rp0.
 * Public Launch: peluncuran publik dengan tetap mengutamakan akses gratis, efisiensi infrastruktur, BYOK, dan dukungan donasi komunitas apabila diperlukan.
 
-Produk dirancang sebagai aplikasi web responsif, mendukung desktop, tablet, smartphone, dan Progressive Web App (PWA).
+Produk dirancang sebagai aplikasi web responsif yang mendukung desktop, tablet, smartphone, dan Progressive Web App (PWA).
 
-Produk juga memiliki tiga lingkungan pengelolaan yang berbeda:
+Produk memiliki tiga lingkungan pengelolaan yang terpisah:
 
 1. User Workspace.
 2. User Settings.
@@ -59,13 +48,15 @@ Produk juga memiliki tiga lingkungan pengelolaan yang berbeda:
 
 Admin Dashboard menjadi pusat kendali pemilik untuk mengelola layanan, aktivasi fitur, Built-in AI, akses BYOK secara global, infrastruktur, keamanan, pengguna, integrasi, dan operasional produk.
 
-2. PRODUCT VISION
+⸻
+
+2. VISI PRODUK
 
 2.1 Visi
 
 Membangun satu workspace profesional yang menyatukan penulisan, pengolahan dokumen, pemrograman, pengembangan proyek, dan kecerdasan buatan dalam lingkungan kerja yang terintegrasi, aman, fleksibel, gratis, dan mudah digunakan.
 
-2.2 Product Positioning
+2.2 Posisi Produk
 
 A Unified Workspace for Writing, Coding, and AI-Powered Work.
 
@@ -80,12 +71,12 @@ AI menjadi lapisan kecerdasan utama yang membantu pekerjaan pengguna, sedangkan 
 Prinsip utama:
 
 * AI membantu, bukan mengambil alih kendali pengguna.
-* Pengguna memiliki kendali atas dokumen, kode, dan data.
+* Pengguna memiliki kendali atas dokumen, kode, dan data miliknya.
 * Fitur inti tetap berfungsi tanpa AI.
-* Built-in AI dan BYOK merupakan sistem yang terpisah.
-* Pengalaman sederhana bagi pemula dan mendalam bagi profesional.
-* Tidak mengorbankan kualitas demi banyaknya fitur.
-* Fitur utama tidak sengaja dibatasi untuk mendorong pembayaran.
+* Built-in AI, BYOK, dan Development AI merupakan lingkungan yang terpisah.
+* Pengalaman harus sederhana bagi pemula sekaligus mendalam bagi profesional.
+* Kualitas tidak boleh dikorbankan demi banyaknya fitur.
+* Fitur utama tidak boleh sengaja dibatasi untuk mendorong pembayaran.
 * Pengguna tetap dapat mengakses dan mengekspor data miliknya.
 
 2.4 Target Pengguna
@@ -107,7 +98,9 @@ Nama produk belum ditetapkan.
 
 Nama, identitas visual, logo, domain, dan elemen branding akan ditentukan pada tahap berikutnya tanpa mengubah visi dan prinsip dasar produk.
 
-3. PRODUCT COMPONENTS
+⸻
+
+3. KOMPONEN UTAMA PRODUK
 
 3.1 Professional Notepad
 
@@ -146,7 +139,7 @@ Code Editor harus tetap dapat digunakan tanpa AI.
 
 3.3 AI Workspace
 
-Satu lingkungan AI terpadu yang terdiri dari tiga tingkatan.
+Satu lingkungan AI terpadu yang terdiri dari tiga tingkatan kemampuan.
 
 AI Assistant
 
@@ -189,7 +182,7 @@ Membantu menjalankan pekerjaan bertahap:
 * Memperbaiki masalah sesuai izin.
 * Melaporkan hasil pekerjaan.
 
-AI Agent harus bekerja dalam lingkungan eksekusi terisolasi dengan batas:
+AI Agent harus bekerja dalam lingkungan eksekusi terisolasi dengan pembatasan:
 
 * Akses filesystem.
 * Akses jaringan.
@@ -200,7 +193,7 @@ AI Agent harus bekerja dalam lingkungan eksekusi terisolasi dengan batas:
 
 Tindakan berisiko harus memerlukan persetujuan pengguna.
 
-3.4 Project & File Management
+3.4 Pengelolaan Proyek dan File
 
 Menyediakan pengelolaan terpadu untuk:
 
@@ -234,7 +227,7 @@ Seluruh komponen dikembangkan sebagai bagian dari satu workspace.
 
 3.6 User Workspace
 
-User Workspace adalah lingkungan utama tempat pengguna bekerja.
+User Workspace merupakan lingkungan utama tempat pengguna bekerja.
 
 Mencakup:
 
@@ -288,9 +281,11 @@ Fungsinya mengelola operasional produk secara global, termasuk:
 * System Maintenance.
 * Monitoring dan Audit.
 
-Admin Dashboard terpisah dari User Workspace dan User Settings.
+Admin Dashboard harus terpisah dari User Workspace dan User Settings.
 
-4. PRODUCT EXPERIENCE
+⸻
+
+4. PENGALAMAN PRODUK
 
 4.1 Platform
 
@@ -303,15 +298,15 @@ MVP berbasis web dan mendukung:
 
 Aplikasi native desktop bukan prioritas MVP.
 
-4.2 Responsive Experience
+4.2 Pengalaman Responsif
 
-Menggunakan pendekatan Progressive Compatibility.
+Produk menggunakan pendekatan Progressive Compatibility.
 
-Desktop, tablet, dan smartphone harus mendapatkan pengalaman yang dirancang sesuai karakteristik perangkatnya.
+Desktop, tablet, dan smartphone harus mendapatkan pengalaman yang dirancang sesuai karakteristik perangkat masing-masing.
 
 Smartphone tidak boleh hanya menjadi versi desktop yang diperkecil.
 
-4.3 Visual Direction
+4.3 Arah Visual
 
 Arah visual:
 
@@ -326,25 +321,25 @@ Karakteristik:
 * Tidak terlalu banyak kartu.
 * Penggunaan warna dan animasi terkendali.
 * Fokus pada kenyamanan dan produktivitas.
-* Tidak mengganggu ruang kerja dengan elemen dekoratif yang berlebihan.
+* Tidak mengganggu ruang kerja dengan elemen dekoratif berlebihan.
 
 Referensi inspirasi:
 
 * Linear: detail visual dan konsistensi antarmuka.
-* Raycast: interaksi dan command experience.
+* Raycast: interaksi dan pengalaman penggunaan perintah.
 * Zed: pengalaman editor.
 
-Referensi merupakan inspirasi, bukan untuk disalin.
+Referensi tersebut merupakan inspirasi, bukan untuk disalin.
 
-4.4 Theme
+4.4 Tema
 
-* Dark Theme sebagai default.
+* Dark Theme sebagai tema bawaan.
 * Light Theme sebagai alternatif.
 * System Theme sebagai pilihan tambahan.
 * Preferensi tema tersimpan.
 * Perubahan tema tidak boleh menyebabkan tampilan berkedip atau kehilangan preferensi.
 
-4.5 Language
+4.5 Bahasa
 
 Bahasa Indonesia dan Inggris tersedia sejak MVP.
 
@@ -352,7 +347,7 @@ Struktur aplikasi harus mendukung penambahan bahasa lain tanpa membangun ulang s
 
 Bahasa antarmuka tidak mengubah bahasa dokumen, kode, maupun instruksi AI.
 
-4.6 Home & Navigation
+4.6 Home dan Navigasi
 
 Home menggunakan pendekatan hybrid yang menggabungkan:
 
@@ -377,7 +372,7 @@ Navigasi utama:
 * AI Workspace.
 * Settings.
 
-4.7 Global AI Interaction
+4.7 Interaksi AI Global
 
 AI dapat diakses melalui:
 
@@ -389,7 +384,7 @@ Konteks AI mengikuti workspace, proyek, dokumen, atau file yang sedang dikerjaka
 
 AI dapat memberikan saran secara proaktif, tetapi tidak boleh mengubah konten secara diam-diam.
 
-Pengguna harus dapat mengatur konteks dan ruang lingkup data yang dikirim ke AI.
+Pengguna harus dapat mengatur konteks dan ruang lingkup data yang dikirim kepada AI.
 
 4.8 AI Activity Center
 
@@ -406,7 +401,7 @@ Menyediakan informasi aktivitas AI:
 
 Informasi penggunaan dan biaya ditampilkan sejauh didukung oleh provider.
 
-4.9 Progressive Compatibility
+4.9 Kompatibilitas Perangkat
 
 Pengalaman penggunaan harus mempertimbangkan:
 
@@ -421,11 +416,13 @@ Pengalaman penggunaan harus mempertimbangkan:
 
 Fitur yang membutuhkan kemampuan khusus boleh memiliki ketersediaan berbeda menurut perangkat, tetapi keterbatasannya harus dijelaskan secara transparan.
 
-5. AI STRATEGY
+⸻
 
-5.1 Separate AI Systems Architecture
+5. STRATEGI KECERDASAN BUATAN
 
-Produk menggunakan dua sistem AI yang sepenuhnya terpisah.
+5.1 Pemisahan Arsitektur Sistem AI
+
+Produk memiliki tiga lingkungan AI yang harus dipisahkan secara menyeluruh.
 
 Built-in AI
 
@@ -438,14 +435,18 @@ Built-in AI
 
 BYOK (Bring Your Own Key)
 
-* Disediakan melalui mekanisme integrasi API key milik pengguna.
+* Disediakan melalui integrasi API key milik pengguna.
 * Pengguna memilih provider.
 * Pengguna memilih model.
 * Pengguna mengatur prioritas dan routing.
 * Pengguna mengatur fallback sesuai konfigurasi.
 * Pengguna bertanggung jawab terhadap biaya provider masing-masing.
 
-Kedua sistem tidak boleh dicampur.
+Development AI
+
+Digunakan untuk membangun, menguji, mengembangkan, dan memelihara produk melalui AI coding agent maupun layanan AI pengembangan lainnya.
+
+Ketiga lingkungan tersebut tidak boleh dicampur.
 
 Pemisahan harus berlaku pada:
 
@@ -460,10 +461,11 @@ Pemisahan harus berlaku pada:
 * Error Handling.
 * Logging.
 * Data Access.
+* Pengelolaan biaya.
 
-Tidak boleh ada perpindahan otomatis dari Built-in AI ke BYOK atau sebaliknya tanpa persetujuan pengguna.
+Tidak boleh ada perpindahan otomatis antarlingkungan AI tanpa aturan dan persetujuan yang sesuai.
 
-5.2 Built-in AI Management
+5.2 Pengelolaan Built-in AI
 
 Built-in AI merupakan layanan opsional yang dikendalikan pemilik.
 
@@ -492,7 +494,7 @@ Jika Master Built-in AI OFF:
 
 Emergency Kill Switch harus dapat menghentikan layanan Built-in AI ketika terjadi masalah biaya, keamanan, penyalahgunaan, atau gangguan provider.
 
-5.3 BYOK Management
+5.3 Pengelolaan BYOK
 
 BYOK tersedia bagi semua pengguna tanpa pembatasan paket atau kewajiban berlangganan.
 
@@ -512,7 +514,7 @@ Pengguna dapat:
 
 Pengguna bertanggung jawab terhadap biaya penggunaan API berdasarkan ketentuan provider masing-masing.
 
-Global BYOK Control
+Kontrol BYOK Global
 
 Admin Dashboard memiliki saklar global BYOK.
 
@@ -533,7 +535,7 @@ Kontrol global ini tidak boleh memberikan akses kepada pemilik untuk melihat, me
 
 BYOK OFF tidak boleh otomatis mengaktifkan Built-in AI.
 
-5.4 Multi-Provider Architecture
+5.4 Arsitektur Multi-Provider
 
 Arsitektur harus mendukung beberapa provider dan model melalui lapisan adapter.
 
@@ -543,7 +545,7 @@ Provider yang dapat dipertimbangkan:
 * Gemini.
 * Claude.
 * OpenRouter.
-* Provider kompatibel dengan API standar.
+* Provider yang kompatibel dengan API standar.
 * Provider lain yang memenuhi persyaratan.
 
 Pemilihan aktual harus mempertimbangkan:
@@ -562,9 +564,7 @@ Pemilihan aktual harus mempertimbangkan:
 
 Tidak boleh mengasumsikan semua provider menyediakan layanan gratis atau memiliki ketentuan penggunaan yang sama.
 
-5.5 Development AI dan Product AI
-
-Dua kategori AI harus dipisahkan.
+5.5 Pemisahan Development AI dan Product AI
 
 Development AI
 
@@ -572,9 +572,9 @@ Digunakan oleh AI coding agent untuk membangun dan memelihara produk.
 
 Product AI
 
-Digunakan pengguna akhir melalui Built-in AI atau BYOK.
+Digunakan oleh pengguna akhir melalui Built-in AI atau BYOK.
 
-Keduanya tidak boleh dicampur dalam:
+Keduanya harus terpisah dalam:
 
 * Credential.
 * Configuration.
@@ -584,11 +584,11 @@ Keduanya tidak boleh dicampur dalam:
 * Documentation.
 * Permission.
 
-5.6 Context-Efficient Multi-AI Development Workflow
+5.6 Alur Pengembangan Multi-AI yang Efisien
 
 Pengembangan menggunakan beberapa model dan AI coding agent dengan pendekatan efisiensi konteks.
 
-Tujuan:
+Tujuannya:
 
 * Mengurangi konsumsi token yang tidak perlu.
 * Menghindari percakapan terlalu panjang.
@@ -597,7 +597,9 @@ Tujuan:
 * Memungkinkan pekerjaan dilanjutkan setelah batas kuota tercapai.
 * Menghindari pengulangan pekerjaan yang sudah terverifikasi.
 
-5.7 Capability-Based Model Routing
+Dokumentasi dan checkpoint harus membantu AI coding agent melanjutkan pekerjaan tanpa perlu membaca seluruh dokumentasi atau mengulang seluruh proses dari awal.
+
+5.7 Pemilihan Model Berdasarkan Kemampuan
 
 Model dipilih berdasarkan kecocokan kemampuan terhadap tugas.
 
@@ -612,14 +614,14 @@ Contoh:
 
 Routing harus mempertimbangkan kemampuan model, kompatibilitas, ketersediaan, prioritas, dan batas provider.
 
-5.8 Automatic API Switching & Failover
+5.8 Pergantian API dan Failover Otomatis
 
-Sistem routing harus mendukung pergantian provider sebisa mungkin.
+Sistem routing harus mendukung pergantian provider sejauh memungkinkan.
 
-Ketika API utama mencapai limit:
+Ketika API utama mencapai batas penggunaan:
 
 1. Sistem membaca respons provider.
-2. Sistem memeriksa jenis limit dan waktu tunggu.
+2. Sistem memeriksa jenis batas penggunaan dan waktu tunggu.
 3. Sistem melakukan cooldown dan retry jika sesuai.
 4. Sistem memeriksa provider alternatif yang telah dikonfigurasi.
 5. Sistem memastikan alternatif kompatibel dengan tugas.
@@ -636,9 +638,9 @@ Aturan:
 
 Tidak ada jaminan bahwa seluruh provider mendukung failover otomatis.
 
-5.9 Model Benchmark & Qualification
+5.9 Pengujian dan Kualifikasi Model
 
-Model baru harus diuji sebelum dimasukkan ke daftar model otomatis.
+Model baru harus diuji sebelum dimasukkan ke daftar model yang dapat digunakan secara otomatis.
 
 Pengujian mencakup:
 
@@ -654,26 +656,37 @@ Pengujian mencakup:
 * Privacy.
 * Terms of Use.
 
-Model yang belum memenuhi kriteria tidak boleh digunakan otomatis untuk tugas penting.
+Model yang belum memenuhi kriteria tidak boleh digunakan secara otomatis untuk tugas penting.
 
-5.10 Free API Priority During Development
+5.10 Prioritas API Gratis untuk Pengembangan
 
-The project follows a Free-First approach during development and personal development use to minimize development costs and maintain the Rp0 development-cost target.
+Pengembangan mengikuti pendekatan Free-First untuk meminimalkan biaya dan mempertahankan target biaya pengembangan Rp0.
 
-This priority applies specifically to Development AI: AI services, APIs, and models used to build, test, maintain, and improve the product.
+Prioritas ini berlaku khusus untuk Development AI, yaitu layanan AI, API, dan model yang digunakan untuk membangun, menguji, memelihara, serta meningkatkan produk.
 
-Development AI should prioritize suitable free services while considering quality, compatibility, quotas, rate limits, terms of service, privacy, and reliability.
+Development AI harus memprioritaskan layanan gratis yang sesuai dengan kebutuhan, dengan tetap mempertimbangkan:
 
-Paid Development AI services and other paid development resources require explicit Owner approval. No automatic paid fallback, subscription, upgrade, or billing is permitted.
+* Kualitas.
+* Kompatibilitas.
+* Kuota.
+* Rate Limit.
+* Ketentuan penggunaan.
+* Privasi.
+* Keandalan.
 
-This policy does not impose a global Free-First restriction on Product AI.
+Penggunaan layanan Development AI berbayar dan sumber daya pengembangan berbayar lainnya harus mendapatkan persetujuan eksplisit pemilik.
 
-Product AI consists of Built-in AI and BYOK. Its provider and model selection follows approved product requirements, user preferences, provider availability, transparent cost information, explicit consent, and applicable Owner-controlled settings.
+Tidak boleh ada fallback berbayar, langganan, peningkatan paket, atau penagihan otomatis.
 
-Users may choose free or paid Product AI providers and models according to their preferences and the applicable system controls.
+Kebijakan Free-First ini tidak berlaku sebagai pembatasan global bagi Product AI.
 
-Development AI and Product AI must remain separate in credentials, configuration, usage, access control, and cost management.
-5.11 AI Data Privacy
+Product AI terdiri dari Built-in AI dan BYOK. Pemilihan provider dan model mengikuti kebutuhan produk, preferensi pengguna, ketersediaan provider, transparansi biaya, persetujuan pengguna, dan pengaturan yang dikendalikan pemilik.
+
+Pengguna bebas memilih provider dan model Product AI gratis maupun berbayar sesuai preferensi dan persetujuan mereka.
+
+Development AI dan Product AI harus tetap terpisah dalam kredensial, konfigurasi, penggunaan, hak akses, dan pengelolaan biaya.
+
+5.11 Privasi Data AI
 
 * Dokumen tidak dikirim seluruhnya secara otomatis.
 * Pengguna mengontrol ruang lingkup data yang dibagikan.
@@ -685,13 +698,15 @@ Development AI and Product AI must remain separate in credentials, configuration
 * Pengguna dapat mencabut koneksi provider.
 * Data sensitif harus ditangani dengan perlindungan yang memadai.
 
-6. NOTEPAD STRATEGY
+⸻
+
+6. STRATEGI NOTEPAD
 
 Ketiga mode Notepad merupakan bagian dari MVP.
 
 6.1 Rich Text — MVP
 
-Formatting
+Pemformatan
 
 * Bold.
 * Italic.
@@ -711,7 +726,7 @@ Formatting
 * Paragraph Spacing.
 * Undo dan Redo.
 
-Document Tools
+Peralatan Dokumen
 
 * Tabel dengan pengelolaan baris dan kolom.
 * Hyperlink.
@@ -723,13 +738,13 @@ Document Tools
 * Reading Time.
 * Focus Mode.
 
-Reliability
+Keandalan
 
 * Autosave.
 * Crash Recovery.
 * Version History.
 
-Export
+Ekspor
 
 * PDF.
 * HTML.
@@ -741,15 +756,15 @@ Penyisipan gambar dalam Rich Text masuk Roadmap.
 
 6.2 Markdown — MVP
 
-Editing Modes
+Mode Pengeditan
 
 * Editor Mode.
 * Live Preview.
 * Split View.
 
-Markdown Support
+Dukungan Markdown
 
-CommonMark dan ekstensi GFM sebagai baseline.
+CommonMark dan ekstensi GFM menjadi standar dasar.
 
 Mendukung:
 
@@ -767,7 +782,7 @@ Mendukung:
 * Autolink URL.
 * Syntax Highlighting.
 
-Productivity
+Produktivitas
 
 * Toolbar.
 * Keyboard Shortcuts.
@@ -777,7 +792,7 @@ Productivity
 * Undo.
 * Redo.
 
-Export
+Ekspor
 
 * Markdown.
 * HTML.
@@ -791,7 +806,7 @@ Penyisipan gambar masuk Roadmap.
 
 Mendukung:
 
-* Pure Text tanpa rich formatting.
+* Teks murni tanpa pemformatan Rich Text.
 * Find & Replace.
 * Word Count.
 * Character Count.
@@ -809,7 +824,7 @@ Mendukung:
 * Tab Size.
 * Pengaturan tampilan teks.
 
-6.4 Future Notepad Capabilities
+6.4 Pengembangan Notepad Selanjutnya
 
 Roadmap:
 
@@ -824,9 +839,11 @@ Roadmap:
 * Data Viewer.
 * Advanced Document Import dan Export.
 
-7. CODE EDITOR STRATEGY
+⸻
 
-7.1 Language Support — Target MVP
+7. STRATEGI CODE EDITOR
+
+7.1 Dukungan Bahasa Pemrograman — Target MVP
 
 Bahasa yang ditargetkan:
 
@@ -834,7 +851,7 @@ HTML, CSS, JavaScript, TypeScript, Python, PHP, Java, Go, C#, Rust, C, C++, Asse
 
 Dukungan aktual bergantung pada parser, language server, runtime, formatter, debugger, dan tooling.
 
-7.2 Editing Capabilities
+7.2 Kemampuan Pengeditan
 
 * Syntax Highlighting.
 * Auto Language Detection.
@@ -867,7 +884,7 @@ Target kemampuan:
 
 Kemampuan aktual bergantung pada language server dan tooling.
 
-7.4 Code Navigation
+7.4 Navigasi Kode
 
 * Go to Definition.
 * Go to Declaration.
@@ -930,7 +947,7 @@ Selama pembangunan dan penggunaan pribadi, terminal harus mengutamakan solusi lo
 
 Terminal hosted tidak boleh menimbulkan tagihan tanpa persetujuan.
 
-7.7 Git Integration
+7.7 Integrasi Git
 
 Target kemampuan:
 
@@ -953,9 +970,11 @@ Target kemampuan:
 * HTTPS Authentication.
 * .gitignore Editor.
 
-Tindakan berisiko harus memerlukan konfirmasi.
+Tindakan berisiko harus memerlukan konfirmasi pengguna.
 
 7.8 Project Explorer
+
+Mendukung:
 
 * File and Folder Hierarchy.
 * Create.
@@ -974,7 +993,7 @@ Tindakan berisiko harus memerlukan konfirmasi.
 * Restore Tabs.
 * Unsaved Changes Protection.
 
-7.9 Extensions & Plugins
+7.9 Extensions dan Plugins
 
 Target kemampuan:
 
@@ -1004,7 +1023,7 @@ Extension System harus memperhatikan:
 
 Extension tidak boleh mendapatkan akses berlebihan tanpa izin yang sesuai.
 
-7.10 Productivity & Layout
+7.10 Produktivitas dan Tata Letak
 
 * Split Editor.
 * Multipanel.
@@ -1018,7 +1037,7 @@ Extension tidak boleh mendapatkan akses berlebihan tanpa izin yang sesuai.
 * Zen / Focus Mode.
 * Persistent Layout Preferences.
 
-7.11 Mobile Code Editor
+7.11 Code Editor Mobile
 
 Pengalaman mobile dirancang secara khusus.
 
@@ -1041,9 +1060,9 @@ Target kemampuan:
 
 Panel dan fitur kompleks dapat menggunakan layar khusus atau bottom sheet agar nyaman pada perangkat kecil.
 
-7.12 Real-Time Collaboration
+7.12 Kolaborasi Real-Time
 
-Masuk Roadmap.
+Kolaborasi masuk Roadmap.
 
 Arsitektur harus dapat diperluas untuk mendukung:
 
@@ -1054,9 +1073,11 @@ Arsitektur harus dapat diperluas untuk mendukung:
 * Collaborative Editing.
 * Permission Management.
 
-8. STORAGE & DATA STRATEGY
+⸻
 
-8.1 Core Philosophy
+8. STRATEGI PENYIMPANAN DAN DATA
+
+8.1 Filosofi Utama
 
 Produk menggunakan pendekatan:
 
@@ -1099,13 +1120,13 @@ Provider yang dapat dipertimbangkan:
 * OneDrive.
 * Dropbox.
 * Nextcloud.
-* Provider lain yang memenuhi syarat integrasi.
+* Provider lain yang memenuhi persyaratan integrasi.
 
 External Cloud Storage tersedia bagi semua pengguna tanpa pembatasan paket atau langganan.
 
 Pengguna dapat menghubungkan beberapa provider dan memilih lokasi penyimpanan untuk dokumen atau proyek jika integrasi mendukung.
 
-8.2 External Cloud Storage Capabilities
+8.2 Kemampuan External Cloud Storage
 
 Target kemampuan:
 
@@ -1130,7 +1151,7 @@ Produk tidak boleh mengklaim bahwa penyimpanan eksternal tidak terbatas atau sel
 
 External Cloud Storage mengurangi ketergantungan pada kapasitas penyimpanan internal produk, tetapi tidak menggantikan kebutuhan hosting, database, autentikasi, atau layanan backend.
 
-8.3 Offline-First Editing
+8.3 Pengeditan Offline
 
 Prinsip:
 
@@ -1142,7 +1163,7 @@ Prinsip:
 * Tidak boleh ada silent overwrite.
 * Status sinkronisasi harus transparan.
 
-8.4 Conflict Management
+8.4 Pengelolaan Konflik
 
 Sistem harus menangani:
 
@@ -1156,7 +1177,7 @@ Pengguna harus mendapat informasi dan pilihan penyelesaian konflik.
 
 Sistem tidak boleh diam-diam menimpa versi yang lebih baru.
 
-8.5 Built-in Cloud Quota Management
+8.5 Pengelolaan Kuota Built-in Cloud
 
 Jika kapasitas cloud internal mencapai batas:
 
@@ -1168,7 +1189,7 @@ Jika kapasitas cloud internal mencapai batas:
 * External Cloud Storage dapat ditawarkan sebagai alternatif.
 * Sinkronisasi yang terdampak dapat ditunda secara aman.
 
-8.6 Data Portability
+8.6 Portabilitas Data
 
 Pengguna harus dapat:
 
@@ -1182,7 +1203,7 @@ Pengguna harus dapat:
 
 Tidak boleh ada data lock-in.
 
-8.7 Build & Personal Use
+8.7 Pembangunan dan Penggunaan Pribadi
 
 Selama pembangunan dan penggunaan pribadi:
 
@@ -1192,7 +1213,7 @@ Selama pembangunan dan penggunaan pribadi:
 * Tidak mengaktifkan billing otomatis.
 * Jika kuota gratis habis, data lokal tetap tersedia dan sinkronisasi dapat ditunda.
 
-8.8 Hosting & Infrastructure Strategy
+8.8 Strategi Hosting dan Infrastruktur
 
 Cloudflare merupakan kandidat infrastruktur yang dapat dievaluasi karena ketersediaan layanan free tier.
 
@@ -1225,9 +1246,11 @@ Prinsip portabilitas:
 
 Tidak ada infrastruktur berbayar atau domain berbayar yang boleh diaktifkan tanpa persetujuan eksplisit pemilik.
 
-9. SECURITY & PRIVACY
+⸻
 
-Keamanan dan privasi merupakan persyaratan inti.
+9. KEAMANAN DAN PRIVASI
+
+Keamanan dan privasi merupakan persyaratan inti produk.
 
 Mencakup:
 
@@ -1252,16 +1275,16 @@ Persetujuan pengguna tidak menggantikan kebutuhan isolasi teknis.
 
 Keamanan harus diperhitungkan sejak tahap pembangunan.
 
-9.1 Credential Protection
+9.1 Perlindungan Kredensial
 
 * API key harus dilindungi.
-* Tidak boleh ditampilkan kepada pihak yang tidak berwenang.
-* Tidak boleh disimpan sebagai teks biasa.
-* Tidak boleh masuk ke log atau error report.
-* Tidak boleh ikut masuk ke repository.
+* API key tidak boleh ditampilkan kepada pihak yang tidak berwenang.
+* API key tidak boleh disimpan sebagai teks biasa.
+* API key tidak boleh masuk ke log atau error report.
+* API key tidak boleh masuk ke repository.
 * Penghapusan atau pencabutan koneksi harus ditangani dengan aman.
 
-9.2 Execution Security
+9.2 Keamanan Eksekusi
 
 Kode pengguna, terminal, extension, dan AI Agent harus berjalan dalam batas isolasi yang sesuai.
 
@@ -1275,7 +1298,7 @@ Pengamanan mencakup:
 * Process isolation.
 * Secret protection.
 
-9.3 Admin Security
+9.3 Keamanan Admin
 
 Admin Dashboard harus menggunakan:
 
@@ -1289,9 +1312,11 @@ Admin Dashboard harus menggunakan:
 
 Pemilik tidak otomatis memiliki hak untuk membaca data pribadi atau API key pengguna.
 
-10. ACCOUNT & ONBOARDING
+⸻
 
-10.1 Authentication — Target MVP
+10. AKUN DAN ONBOARDING
+
+10.1 Autentikasi — Target MVP
 
 * Email Registration.
 * Login.
@@ -1317,6 +1342,8 @@ Data Guest harus dapat dipindahkan ke akun tanpa kehilangan data.
 
 10.3 Onboarding
 
+Proses onboarding mencakup:
+
 * Welcome.
 * Pilihan Notepad, Code Editor, atau keduanya.
 * Pengenalan fitur.
@@ -1330,7 +1357,9 @@ Data Guest harus dapat dipindahkan ke akun tanpa kehilangan data.
 
 Onboarding dapat dilewati dan dibuka kembali.
 
-11. GLOBAL PRODUCT FEATURES
+⸻
+
+11. FITUR GLOBAL PRODUK
 
 11.1 Global Search
 
@@ -1360,7 +1389,7 @@ Mencakup:
 * System Announcements.
 * Provider Connection Status.
 
-11.3 Backup & Version History
+11.3 Backup dan Version History
 
 * Autosave.
 * Document History.
@@ -1374,7 +1403,7 @@ Mencakup:
 
 Restore harus menampilkan preview dan tidak boleh diam-diam menghancurkan pekerjaan terbaru.
 
-11.4 Settings & Personalization
+11.4 Settings dan Personalisasi
 
 * Theme.
 * Language.
@@ -1393,7 +1422,7 @@ Restore harus menampilkan preview dan tidak boleh diam-diam menghancurkan pekerj
 * Import Configuration.
 * Export Configuration.
 
-11.5 Accessibility
+11.5 Aksesibilitas
 
 Target standar WCAG 2.2 AA.
 
@@ -1411,7 +1440,9 @@ Mencakup:
 
 11.6 Help Center
 
-Dokumentasi pengguna lengkap masuk Roadmap dan dikembangkan bertahap.
+Dokumentasi pengguna lengkap masuk Roadmap dan dikembangkan secara bertahap.
+
+⸻
 
 12. ADMIN DASHBOARD / OWNER CONTROL CENTER
 
@@ -1425,7 +1456,7 @@ Admin Dashboard harus modular dan extensible agar fitur pengelolaan masa depan d
 
 Admin Dashboard bukan bagian dari User Workspace dan tidak boleh dapat diakses oleh pengguna biasa.
 
-12.2 Access Control
+12.2 Kontrol Akses
 
 Akses dibatasi untuk pemilik dan administrator yang diberi wewenang.
 
@@ -1445,7 +1476,7 @@ Hak administrator harus dapat dibatasi berdasarkan tanggung jawab.
 
 Tindakan sensitif harus tercatat.
 
-12.3 Admin Dashboard Overview
+12.3 Ringkasan Admin Dashboard
 
 Halaman utama menampilkan ringkasan:
 
@@ -1465,9 +1496,9 @@ Halaman utama menampilkan ringkasan:
 
 Informasi harus berasal dari data sistem aktual, bukan angka simulasi.
 
-12.4 AI Management
+12.4 Pengelolaan AI
 
-Built-in AI Controls
+Kontrol Built-in AI
 
 * Master Built-in AI ON/OFF.
 * AI Assistant ON/OFF.
@@ -1485,7 +1516,7 @@ Built-in AI Controls
 
 Jika Built-in AI dinonaktifkan, BYOK tidak boleh ikut dinonaktifkan.
 
-BYOK Global Controls
+Kontrol BYOK Global
 
 Admin Dashboard memiliki saklar global BYOK ON/OFF.
 
@@ -1540,7 +1571,7 @@ AI Monitoring
 
 Informasi penggunaan BYOK tidak boleh memberikan akses kepada pemilik terhadap isi API key atau data pribadi yang tidak diperlukan untuk operasional.
 
-12.5 Feature Management
+12.5 Pengelolaan Fitur
 
 Admin dapat mengelola ketersediaan fitur produk secara global.
 
@@ -1585,8 +1616,6 @@ Workspace Features
 * Collaboration.
 * Mobile Features.
 
-Feature Controls
-
 Setiap fitur dapat memiliki:
 
 * Master Switch.
@@ -1599,7 +1628,7 @@ Setiap fitur dapat memiliki:
 
 Penonaktifan fitur harus mempertimbangkan keselamatan data pengguna dan tidak boleh menghapus data atau pekerjaan yang sudah ada.
 
-12.6 Storage & Cloud Management
+12.6 Pengelolaan Storage dan Cloud
 
 Mengelola:
 
@@ -1619,7 +1648,7 @@ Mengelola:
 
 Kontrol global terhadap integrasi eksternal tidak boleh mengambil alih akun atau kredensial pribadi pengguna.
 
-12.7 Infrastructure Management
+12.7 Pengelolaan Infrastruktur
 
 Mengelola dan memantau:
 
@@ -1640,7 +1669,7 @@ Admin harus mendapat peringatan ketika penggunaan mendekati batas layanan gratis
 
 Tidak boleh mengaktifkan layanan berbayar secara otomatis.
 
-12.8 User Management
+12.8 Pengelolaan Pengguna
 
 Kemampuan yang direncanakan:
 
@@ -1659,7 +1688,7 @@ Pengelolaan pengguna harus mengikuti kebijakan privasi dan perlindungan data.
 
 Administrator tidak boleh memiliki akses bebas terhadap isi dokumen, kode, atau API key pribadi pengguna hanya karena memiliki akses Admin Dashboard.
 
-12.9 Security Management
+12.9 Pengelolaan Keamanan
 
 * Authentication Policy.
 * Access Control.
@@ -1673,7 +1702,7 @@ Administrator tidak boleh memiliki akses bebas terhadap isi dokumen, kode, atau 
 * Data Retention Policy.
 * Security Configuration.
 
-12.10 Integration Management
+12.10 Pengelolaan Integrasi
 
 Mengelola integrasi eksternal:
 
@@ -1688,7 +1717,7 @@ Mengelola integrasi eksternal:
 
 Setiap integrasi harus memiliki status, konfigurasi, batas, dan informasi keamanan yang jelas.
 
-12.11 System & Maintenance Management
+12.11 Pengelolaan Sistem dan Pemeliharaan
 
 * Maintenance Mode.
 * Global Service Status.
@@ -1703,7 +1732,7 @@ Setiap integrasi harus memiliki status, konfigurasi, batas, dan informasi keaman
 * System Announcements.
 * Maintenance Notifications.
 
-12.12 Community & Donation Management
+12.12 Pengelolaan Komunitas dan Donasi
 
 Admin dapat mengelola transparansi dukungan komunitas.
 
@@ -1722,7 +1751,7 @@ Donasi bersifat sukarela.
 
 Donasi tidak memberikan hak istimewa, kuota tambahan, fitur eksklusif, atau akses khusus.
 
-12.13 Analytics & Reporting
+12.13 Analitik dan Pelaporan
 
 Kemampuan masa depan:
 
@@ -1738,7 +1767,7 @@ Kemampuan masa depan:
 
 Pengumpulan data harus memperhatikan privasi dan prinsip data minimization.
 
-12.14 Future Admin Capabilities
+12.14 Kemampuan Admin Masa Depan
 
 Admin Dashboard dirancang agar dapat diperluas dengan:
 
@@ -1761,7 +1790,7 @@ Admin Dashboard dirancang agar dapat diperluas dengan:
 
 Fitur masa depan tidak otomatis menjadi bagian MVP.
 
-12.15 Admin Control Principles
+12.15 Prinsip Pengendalian Admin
 
 Setiap kontrol harus mengikuti prinsip:
 
@@ -1773,9 +1802,9 @@ Setiap kontrol harus mengikuti prinsip:
 6. No Automatic Billing: tidak ada aktivasi layanan berbayar tanpa persetujuan pemilik.
 7. Extensibility: struktur dapat dikembangkan untuk kebutuhan masa depan.
 
-12.16 Admin Dashboard Implementation Classification
+12.16 Klasifikasi Implementasi Admin Dashboard
 
-MVP:
+MVP
 
 * Secure Admin Access.
 * Owner Role.
@@ -1790,7 +1819,7 @@ MVP:
 * Security Audit Logs.
 * Maintenance Mode.
 
-Future-Ready:
+Future-Ready
 
 * RBAC.
 * Advanced Provider Routing.
@@ -1800,7 +1829,7 @@ Future-Ready:
 * Advanced Security Controls.
 * Donation Reporting.
 
-Roadmap:
+Roadmap
 
 * Multi-admin Management.
 * Advanced Analytics.
@@ -1811,9 +1840,11 @@ Roadmap:
 * Advanced Automation.
 * Advanced System Policies.
 
-13. BUSINESS & SUSTAINABILITY STRATEGY
+⸻
 
-13.1 Core Business Philosophy
+13. STRATEGI BISNIS DAN KEBERLANJUTAN
+
+13.1 Filosofi Bisnis Utama
 
 Produk menggunakan prinsip:
 
@@ -1823,7 +1854,7 @@ Tujuannya menyediakan workspace profesional yang dapat digunakan semua orang tan
 
 Produk tidak menggunakan model Freemium/Premium sebagai strategi aktif.
 
-13.2 No Subscription & No Feature Gating
+13.2 Tanpa Langganan dan Penguncian Fitur
 
 Strategi aktif tidak mencakup:
 
@@ -1855,7 +1886,7 @@ Termasuk:
 
 Ketersediaan teknis dapat bergantung pada dukungan runtime, provider eksternal, kapasitas infrastruktur, dan ketentuan layanan, tetapi tidak boleh dibatasi secara sengaja untuk memaksa pembayaran.
 
-13.3 Built-in AI Sustainability
+13.3 Keberlanjutan Built-in AI
 
 Built-in AI merupakan kemampuan opsional yang penyediaan dan aktivasi layanannya ditentukan pemilik.
 
@@ -1870,7 +1901,7 @@ Ketentuan:
 
 BYOK tetap tersedia secara independen sesuai status globalnya.
 
-13.4 BYOK Cost Responsibility
+13.4 Tanggung Jawab Biaya BYOK
 
 Pengguna menggunakan API key miliknya sendiri.
 
@@ -1880,7 +1911,7 @@ Produk harus menjelaskan hal ini sebelum pengguna mengaktifkan koneksi provider.
 
 Tidak ada kewajiban menggunakan Built-in AI.
 
-13.5 Community Donations
+13.5 Donasi Komunitas
 
 Keberlanjutan produk dapat didukung melalui donasi komunitas.
 
@@ -1907,7 +1938,7 @@ Donasi dapat digunakan untuk:
 * Operasional.
 * Pemeliharaan.
 
-13.6 Donation Transparency
+13.6 Transparansi Donasi
 
 Produk dapat menyediakan informasi:
 
@@ -1920,7 +1951,7 @@ Produk dapat menyediakan informasi:
 
 Informasi harus akurat dan tidak boleh menggunakan angka simulasi seolah-olah merupakan transaksi nyata.
 
-13.7 Cost Management Principles
+13.7 Prinsip Pengelolaan Biaya
 
 Jika biaya operasional muncul:
 
@@ -1940,7 +1971,7 @@ Tidak boleh ada:
 * Aktivasi layanan berbayar tanpa izin.
 * Penguncian data akibat tidak berlangganan.
 
-13.8 Future Business Flexibility
+13.8 Fleksibilitas Bisnis Masa Depan
 
 Arsitektur dapat disiapkan agar perubahan strategi di masa depan tidak membutuhkan pembangunan ulang seluruh sistem.
 
@@ -1948,9 +1979,11 @@ Namun, sistem pembayaran, langganan, monetisasi, dan pembatasan paket tidak menj
 
 Perubahan strategi bisnis harus memerlukan keputusan dan persetujuan baru.
 
-14. DEVELOPMENT STRATEGY
+⸻
 
-14.1 Primary Development Environment
+14. STRATEGI PENGEMBANGAN
+
+14.1 Lingkungan Pengembangan Utama
 
 Freebuff menjadi lingkungan pengembangan utama.
 
@@ -1958,7 +1991,7 @@ OpenHands menjadi alternatif platform pengembangan.
 
 Produk harus dirancang agar tidak terkunci pada satu platform coding agent.
 
-14.2 Zero-Cost Development Policy
+14.2 Kebijakan Pengembangan Tanpa Biaya
 
 Selama pembangunan dan penggunaan pribadi, target biaya layanan adalah Rp0.
 
@@ -1974,13 +2007,15 @@ Strategi:
 
 Tidak boleh mengasumsikan bahwa free tier selalu tersedia, tidak terbatas, atau cocok untuk penggunaan publik.
 
-14.3 Git & Project Documentation
+14.3 Git dan Dokumentasi Proyek
 
 Git dan dokumentasi proyek terstruktur wajib digunakan sejak hari pertama.
 
 Git menjadi sumber kebenaran kode.
 
-Dokumentasi repository menjadi sumber kebenaran keputusan, spesifikasi, dan progres.
+Dokumentasi repository menjadi sumber kebenaran keputusan, spesifikasi, dan progres proyek.
+
+Dokumentasi harus mudah dipahami, terstruktur, dan dapat digunakan lintas AI coding agent.
 
 14.4 AI Development Skills
 
@@ -2010,18 +2045,18 @@ Dokumentasi checkpoint minimal:
 
 Dokumentasi dapat diperluas sesuai kebutuhan.
 
-14.6 Handoff & Recovery
+14.6 Handoff dan Recovery
 
 Ketika berpindah model, agent, platform, atau melanjutkan setelah jeda:
 
-1. Agent membaca dokumentasi.
+1. Agent membaca dokumentasi yang relevan.
 2. Agent memeriksa repository aktual.
 3. Agent mencocokkan dokumentasi dengan kode.
 4. Agent mengidentifikasi pekerjaan yang selesai dan belum selesai.
 5. Agent mengidentifikasi masalah yang belum terselesaikan.
 6. Agent melanjutkan tanpa mengulang pekerjaan yang sudah terverifikasi.
 
-14.7 Incremental Development
+14.7 Pengembangan Bertahap
 
 Produk dikembangkan secara bertahap.
 
@@ -2036,7 +2071,7 @@ Setiap fase wajib:
 * Memiliki checkpoint.
 * Mendapat persetujuan sebelum fase berikutnya.
 
-14.8 Quality-First Development
+14.8 Pengembangan Berorientasi Kualitas
 
 Tidak ada fitur yang dinyatakan selesai hanya karena kode berhasil dibuat.
 
@@ -2052,7 +2087,7 @@ Pengujian mencakup:
 * Compatibility Testing.
 * User Acceptance Testing.
 
-14.9 Scope & Change Management
+14.9 Pengelolaan Ruang Lingkup dan Perubahan
 
 * Setiap fitur memiliki spesifikasi.
 * Perubahan dicatat.
@@ -2061,7 +2096,7 @@ Pengujian mencakup:
 * Fitur baru yang belum disetujui masuk backlog.
 * AI tidak boleh mengubah keputusan strategis secara sepihak.
 
-14.10 AI-Assisted Documentation Management
+14.10 Pengelolaan Dokumentasi dengan Bantuan AI
 
 AI menjadi pembuat dan pemelihara utama dokumentasi.
 
@@ -2073,7 +2108,7 @@ Namun:
 * Perubahan keputusan penting memerlukan persetujuan.
 * Dokumentasi disimpan dalam Git.
 
-14.11 Context-Efficient Development
+14.11 Pengembangan Hemat Konteks
 
 Pengembangan harus menggunakan pendekatan hemat konteks.
 
@@ -2088,9 +2123,11 @@ Prinsip:
 
 Tujuannya menjaga kesinambungan pekerjaan meskipun model, agent, atau platform mengalami batas penggunaan.
 
-15. RELEASE STRATEGY
+⸻
 
-15.1 Incremental Product Release
+15. STRATEGI RILIS
+
+15.1 Rilis Produk Bertahap
 
 Satu produk terpadu dikembangkan dan dirilis secara bertahap.
 
@@ -2104,7 +2141,7 @@ Fase:
 
 Setiap fase harus memenuhi kriteria penerimaan.
 
-15.2 Release Channels
+15.2 Saluran Rilis
 
 Urutan:
 
@@ -2112,7 +2149,7 @@ Private Alpha → Public Beta → Stable Release
 
 Setiap tahap memiliki standar kelulusan tersendiri.
 
-15.3 Progressive Compatibility
+15.3 Kompatibilitas
 
 Pengujian mencakup:
 
@@ -2126,7 +2163,7 @@ Pengujian mencakup:
 * Safari iOS.
 * PWA pada platform yang mendukung.
 
-15.4 Public Launch Readiness
+15.4 Kesiapan Peluncuran Publik
 
 Sebelum membuka produk untuk umum, evaluasi:
 
@@ -2149,7 +2186,9 @@ Sebelum membuka produk untuk umum, evaluasi:
 
 Tidak ada layanan berbayar yang boleh diaktifkan sebelum biaya, batas, risiko, dan penggunaannya disetujui pemilik.
 
-16. PRODUCT SUCCESS METRICS
+⸻
+
+16. METRIK KEBERHASILAN PRODUK
 
 16.1 North Star Metric
 
@@ -2157,7 +2196,7 @@ Successful Work Sessions
 
 Sesi kerja ketika pengguna berhasil menyelesaikan pekerjaan yang dimaksud tanpa kehilangan data atau mengalami hambatan kritis.
 
-16.2 Supporting Metrics
+16.2 Metrik Pendukung
 
 * Performance.
 * Reliability.
@@ -2174,7 +2213,7 @@ Sesi kerja ketika pengguna berhasil menyelesaikan pekerjaan yang dimaksud tanpa 
 * Storage Reliability.
 * Security.
 
-16.3 Target Levels
+16.3 Tingkat Target
 
 Setiap metrik memiliki tiga tingkat:
 
@@ -2186,7 +2225,9 @@ Target numerik ditentukan berdasarkan baseline, pengujian, dan data relevan, buk
 
 Pengukuran tidak boleh menggunakan metode yang melanggar privasi.
 
-17. MAINTENANCE & CONTINUOUS IMPROVEMENT
+⸻
+
+17. PEMELIHARAAN DAN PENINGKATAN BERKELANJUTAN
 
 Produk terus dipelihara setelah Stable Release.
 
@@ -2215,9 +2256,11 @@ Pemeliharaan mencakup:
 * Documentation Updates.
 * Compatibility Testing.
 
-18. MVP VS ROADMAP
+⸻
 
-18.1 MVP — Product Foundation
+18. MVP DAN ROADMAP
+
+18.1 MVP — Fondasi Produk
 
 MVP mencakup fondasi produk:
 
@@ -2226,7 +2269,7 @@ MVP mencakup fondasi produk:
 * Basic Admin Dashboard.
 * Authentication.
 * Guest Mode.
-* Professional Notepad tiga mode.
+* Professional Notepad dengan tiga mode.
 * Professional Code Editor.
 * AI Assistant.
 * AI Editor.
@@ -2239,7 +2282,7 @@ MVP mencakup fondasi produk:
 * Project Management.
 * Local Storage.
 * Cloud Sync sesuai kelayakan.
-* Basic External Cloud Storage integration sesuai kelayakan.
+* Basic External Cloud Storage Integration sesuai kelayakan.
 * Security Foundation.
 * Git.
 * Terminal.
@@ -2276,7 +2319,7 @@ Admin Dashboard MVP mencakup:
 
 18.3 Roadmap
 
-Fitur yang ditunda atau dikembangkan bertahap:
+Fitur yang ditunda atau dikembangkan secara bertahap:
 
 Notepad
 
@@ -2329,14 +2372,16 @@ Admin Dashboard
 * Disaster Recovery Dashboard.
 * Advanced System Automation.
 
-Product
+Produk
 
 * Help Center Lengkap.
 * Native Desktop Application.
 
 Tidak ada roadmap pembayaran, langganan, atau AI Credits dalam strategi aktif.
 
-19. PRODUCT EXPERIENCE PRINCIPLES
+⸻
+
+19. PRINSIP PENGALAMAN PRODUK
 
 Seluruh keputusan produk harus mengikuti prinsip:
 
@@ -2344,21 +2389,23 @@ Seluruh keputusan produk harus mengikuti prinsip:
 2. AI-Assisted, Human-Controlled — AI membantu, pengguna tetap memegang kendali.
 3. Professional by Design — kualitas pengalaman setara alat profesional.
 4. Simple to Start, Powerful to Use — mudah dimulai, mendalam saat digunakan.
-5. Performance Matters — responsivitas dan efisiensi merupakan bagian kualitas.
+5. Performance Matters — responsivitas dan efisiensi merupakan bagian dari kualitas.
 6. Privacy by Design — privasi dibangun sejak awal.
 7. Reliable Everywhere — pekerjaan tetap aman di berbagai perangkat dan kondisi koneksi.
 8. Free First — fitur utama tidak dikunci di balik pembayaran.
 9. User-Owned Data — pengguna memiliki kendali atas data dan hasil pekerjaannya.
 10. Extensible by Design — sistem dapat berkembang tanpa pembangunan ulang keseluruhan produk.
 
-20. FINAL PRODUCT COMMITMENT
+⸻
+
+20. KOMITMEN PRODUK
 
 Produk ini dibangun dengan komitmen:
 
 * Profesional, bukan sekadar demonstrasi AI.
 * Terintegrasi, bukan kumpulan alat yang terpisah.
-* AI-first, tetapi tetap dapat digunakan tanpa AI.
-* Built-in AI dan BYOK merupakan sistem terpisah.
+* AI-First, tetapi tetap dapat digunakan tanpa AI.
+* Built-in AI, BYOK, dan Development AI merupakan lingkungan yang terpisah.
 * Pemilik memiliki kendali atas layanan Built-in AI.
 * Pengguna memiliki kendali atas API key dan konfigurasi BYOK.
 * Pemilik dapat mengendalikan ketersediaan BYOK secara global tanpa mengambil alih kredensial pengguna.
@@ -2377,17 +2424,7 @@ Produk ini dibangun dengan komitmen:
 * Memiliki Admin Dashboard yang dapat dikembangkan mengikuti kebutuhan produk.
 * Mengutamakan keberlanjutan, keamanan, dan kenyamanan pengguna.
 
-# 21. STATUS PERSETUJUAN
-
-Dokumen ini merupakan:
-
-**Product Vision & Strategy — Final 1.3**
-
-Status: **Disetujui.**
-
-Tanggal Persetujuan: 18 Desember 2026.
-
-Dokumen ini telah disetujui dan menjadi landasan strategis resmi bagi:
+Dokumen ini menjadi landasan strategis bagi pengembangan:
 
 1. Product Requirements Document (PRD).
 2. Technical Architecture.
@@ -2401,8 +2438,6 @@ Dokumen ini telah disetujui dan menjadi landasan strategis resmi bagi:
 
 Dokumen ini menetapkan visi, prinsip, ruang lingkup produk, dan strategi.
 
-Detail implementasi, pemilihan teknologi, kelayakan infrastruktur, kapasitas layanan, keamanan teknis, dan spesifikasi operasional ditetapkan pada dokumen turunannya.
+Detail implementasi, pemilihan teknologi, kelayakan infrastruktur, kapasitas layanan, keamanan teknis, dan spesifikasi operasional dijelaskan lebih lanjut dalam dokumen turunannya.
 
-Catatan pengendalian perubahan: setiap perubahan strategis setelah persetujuan harus dicatat sebagai revisi dokumen dan disetujui sebelum dijadikan dasar pengembangan.
-
-Status Persetujuan Pengguna: Disetujui.
+Setiap perubahan strategis harus ditinjau terlebih dahulu agar dokumen turunan dan implementasi produk tetap konsisten dengan arah produk.
