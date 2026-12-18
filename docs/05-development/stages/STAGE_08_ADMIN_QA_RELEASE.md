@@ -1,6 +1,6 @@
 # Stage 08 — Basic Admin Dashboard, QA Terintegrasi, dan Kesiapan Release
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan release scope dan target deployment telah ditetapkan; deployment tetap memerlukan otorisasi terpisah.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 

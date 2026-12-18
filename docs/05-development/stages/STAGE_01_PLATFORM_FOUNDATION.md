@@ -36,4 +36,4 @@ Lakukan unit/integration/migration/persistence/auth/responsive/accessibility/red
 
 ## Persetujuan
 
-Persetujuan Owner diperlukan untuk Stage 01. Persetujuan terpisah diperlukan untuk paid service, perubahan arsitektur, commit, merge, dan deployment.
+Pemberian prompt ini mengotorisasi pelaksanaan Stage 01 dalam ruang lingkupnya. Otorisasi terpisah tetap diperlukan untuk paid services, perubahan arsitektur fundamental, commit/push bila belum diotorisasi, merge, dan deployment.
