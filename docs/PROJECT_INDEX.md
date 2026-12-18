@@ -26,6 +26,8 @@ AI membantu pengguna, tetapi tidak mengambil alih kendali atas pekerjaan mereka.
 
 Notepad dan Code Editor harus tetap dapat digunakan secara mandiri tanpa AI.
 
+⸻
+
 2. OTORITAS DOKUMENTASI
 
 Gunakan urutan otoritas berikut ketika menafsirkan dokumentasi proyek:
@@ -53,6 +55,8 @@ Jika ditemukan konflik:
 * Minta klarifikasi Owner apabila diperlukan.
 * Perbarui dokumen yang terdampak setelah memperoleh persetujuan.
 
+⸻
+
 3. DOKUMENTASI INTI PROYEK
 
 Tabel berikut mengidentifikasi dokumen proyek kanonis.
@@ -64,9 +68,17 @@ Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Fin
 UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md	1.2	Approved
 Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md	1.1	Approved
 
-Versi dan status harus mencerminkan metadata dokumen yang sebenarnya serta persetujuan Owner.
+PROJECT_INDEX.md merupakan pusat pencatatan versi dan status dokumen proyek.
 
-Jangan menganggap sebuah dokumen telah disetujui hanya karena dokumen tersebut tersedia di repository atau telah di-commit ke Git.
+Versi dan status dalam tabel ini harus mencerminkan kondisi dokumen serta persetujuan Owner yang sebenarnya.
+
+Dokumen yang telah dibaca oleh Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap telah disetujui (Approved).
+
+Git commit yang dilakukan tanpa pembacaan dan persetujuan Owner tidak otomatis menjadikan dokumen berstatus Approved.
+
+Jangan menambahkan metadata administratif ke dalam isi dokumen hanya untuk mencatat versi atau status. Pencatatan tersebut dilakukan melalui PROJECT_INDEX.md.
+
+⸻
 
 4. DOKUMENTASI PENDUKUNG
 
@@ -80,6 +92,8 @@ Project Index	docs/PROJECT_INDEX.md	Navigasi dokumentasi, versi, status, otorita
 
 File placeholder di dalam folder dokumentasi yang belum selesai tidak berarti dokumentasi terkait telah diselesaikan.
 
+⸻
+
 5. DOKUMENTASI ROOT REPOSITORY
 
 File	Tujuan
@@ -88,6 +102,8 @@ docs/PROJECT_INDEX.md	Indeks dokumentasi, versi, status, otoritas, dan navigasi
 docs/AI_ONBOARDING.md	Onboarding AI Agent, alur kerja, dan aturan operasional
 
 AI Agent harus menggunakan file-file ini untuk memahami repository sebelum memulai tugas.
+
+⸻
 
 6. HUBUNGAN DOKUMENTASI DAN NAVIGASI TUGAS
 
@@ -116,6 +132,8 @@ Persyaratan administratif	PRD, Technical Architecture, UI/UX Specification
 
 AI Agent harus membaca dokumen dan bagian yang relevan, termasuk dependensi yang diperlukan, bukan secara otomatis membaca seluruh dokumen proyek.
 
+⸻
+
 7. FILE CHECKPOINT KANONIS
 
 Direktori checkpoint kanonis adalah:
@@ -140,6 +158,8 @@ File checkpoint harus diperbarui ketika terjadi perubahan yang berarti.
 
 Jangan menduplikasi seluruh dokumen otoritatif ke dalam file checkpoint. Cukup rujuk dokumen dan bagian yang relevan.
 
+⸻
+
 8. PRINSIP PENGEMBANGAN
 
 Seluruh aktivitas pengembangan harus mengikuti prinsip-prinsip berikut:
@@ -160,6 +180,8 @@ Seluruh aktivitas pengembangan harus mengikuti prinsip-prinsip berikut:
 14. Menggunakan alur kerja pengembangan yang efisien dalam penggunaan konteks, permintaan, dan token.
 15. Memverifikasi implementasi dan hasil pengujian sebelum menyatakan tugas selesai.
 16. Memelihara checkpoint persisten dan handoff yang jelas.
+
+⸻
 
 9. PEMISAHAN DEVELOPMENT AI DAN PRODUCT AI
 
@@ -186,21 +208,27 @@ Terdiri dari Built-in AI dan BYOK.
 
 Kebijakan Free-First Development AI tidak membatasi pilihan provider atau model Product AI.
 
+⸻
+
 10. ATURAN PEMELIHARAAN DOKUMENTASI
 
 Setiap kali dokumen penting dibuat atau direvisi:
 
 1. Gunakan nama file kanonis.
-2. Catat versi dan status di dalam dokumen.
-3. Perbarui indeks ini jika path, versi, status, atau peran dokumen berubah.
+2. Pertahankan isi dokumen agar hanya memuat judul dan konten substantif. Jangan menambahkan metadata administratif seperti nomor versi, status persetujuan, tanggal pembaruan, riwayat revisi, atau informasi administratif sejenis.
+3. Perbarui PROJECT_INDEX.md apabila path, versi, status, atau peran dokumen berubah.
 4. Tinjau dependensi antardokumen yang relevan.
 5. Pertahankan keputusan yang telah disetujui.
-6. Catat persetujuan Owner apabila diperlukan.
+6. Pastikan persetujuan Owner tercermin dalam status dokumen pada PROJECT_INDEX.md.
 7. Jangan membuat dokumen duplikat apabila dokumen kanonis yang sudah ada seharusnya diperbarui.
 8. Pertahankan versi sebelumnya melalui Git history.
 9. Tandai dokumen yang telah digantikan sebagai Superseded jika berlaku.
 
-Nomor versi harus dicatat di metadata dokumen dan indeks ini, bukan pada nama file kanonis.
+Nomor versi dicatat pada PROJECT_INDEX.md, bukan pada nama file kanonis atau isi dokumen.
+
+Status dokumen juga dicatat pada PROJECT_INDEX.md, bukan sebagai metadata administratif di dalam dokumen.
+
+⸻
 
 11. PENGGUNAAN DOKUMENTASI YANG EFISIEN DALAM PENGGUNAAN KONTEKS
 
@@ -219,6 +247,8 @@ AI Agent dan developer wajib:
 
 Efisiensi tidak boleh mengorbankan persyaratan produk, keamanan, integritas data, pengujian, atau kualitas implementasi.
 
+⸻
+
 12. STATUS DOKUMEN DAN KONTROL VERSI
 
 Status berikut digunakan:
@@ -226,13 +256,19 @@ Status berikut digunakan:
 Status	Arti
 Draft	Masih dalam proses penyusunan
 Under Review	Menunggu peninjauan Owner
-Approved	Telah disetujui secara eksplisit oleh Owner
+Approved	Telah disetujui Owner
 Superseded	Telah digantikan oleh versi lebih baru yang telah disetujui
 Archived	Dipertahankan sebagai referensi historis
 
+Dokumen yang telah dibaca oleh Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap Approved.
+
+Commit yang dilakukan tanpa pembacaan dan persetujuan Owner tidak otomatis menjadikan dokumen Approved.
+
 Project Index harus diperbarui setelah revisi dokumen disetujui.
 
-Git commit tidak secara otomatis berarti dokumen telah disetujui oleh Owner.
+Versi dan status dokumen dicatat pada Project Index. Jangan mewajibkan metadata administratif di dalam isi dokumen.
+
+⸻
 
 13. PRINSIP AKHIR PEMELIHARAAN INDEKS
 
