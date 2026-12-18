@@ -1,26 +1,31 @@
-# Stage 04 — Encrypted Real-Time Sync, Offline Queue, and Recovery
+# Stage 04 — Encrypted Real-Time Sync, Offline Queue, dan Recovery
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage is explicitly approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
 
-## Objective and prerequisites
-Deliver same-account cross-device sync while preserving local-first editing, E2EE, offline work and conflict integrity. Requires Stage 01 local persistence, Stage 03 E2EE interfaces and approved sync/version/concurrency/metadata contracts.
+## Tujuan dan prasyarat
 
-## Read first
-PRD sync/offline/conflict/backup; Technical Architecture local-first/sync/data/E2EE/conflict/backup; UI/UX Sync & Conflict Center; QA matrix/security plan/acceptance; approved ADRs.
+Menghadirkan sync lintas perangkat untuk akun yang sama dengan tetap menjaga local-first editing, E2EE, pekerjaan offline, dan integritas conflict. Memerlukan local persistence Stage 01, E2EE interfaces Stage 03, serta sync/version/concurrency/metadata contracts yang telah disetujui.
 
-## Tasks
-1. Sync encrypted content and authorized key envelopes across devices.
-2. Use stable operation IDs, idempotent retry, acknowledgement-based status and version/concurrency checks.
-3. Persist offline operations and queue across reload/restart.
-4. Detect stale writes/conflicts and preserve competing versions.
-5. Offer compare/keep-both/reviewed merge where supported; no silent last-write-wins.
-6. Distinguish Saved Locally, Pending Sync, Syncing, Synced, Offline, Sync Error and Conflict using actual state.
-7. Integrate encrypted backup/version integrity and restore.
-8. Handle duplicate/out-of-order events, partial failures, quotas and account/session changes.
-9. Keep plaintext and key material out of logs/diagnostics.
+## Baca terlebih dahulu
 
-## Acceptance and evidence
-Multi-device sync correct; offline work survives restart; retries are idempotent; conflicts preserve versions until explicit resolution; Synced requires remote acknowledgement; no silent overwrite/data loss/plaintext leakage. Test multi-device, offline/reconnect, replay, concurrency, network failure, backup/restore and storage inspection.
+Bagian sync/offline/conflict/backup pada PRD; local-first/sync/data/E2EE/conflict/backup pada Technical Architecture; Sync & Conflict Center pada UI/UX; QA matrix/security plan/acceptance; serta ADR yang telah disetujui.
 
-## Stop conditions and approvals
-Stop on lost local operation, false acknowledgement, overwritten conflict, unauthorized key distribution or version mismatch. Owner approval of stage and sync ADR required; migrations, paid infrastructure, commit, merge and deployment need separate approval.
+## Tugas
+
+1. Sinkronkan encrypted content dan authorized key envelopes antarperangkat.
+2. Gunakan stable operation IDs, idempotent retry, acknowledgement-based status, serta version/concurrency checks.
+3. Simpan offline operations secara persisten dan pertahankan queue setelah reload/restart.
+4. Deteksi stale writes/conflicts dan pertahankan versi yang saling bersaing.
+5. Sediakan compare/keep-both/reviewed merge jika didukung; jangan menerapkan silent last-write-wins.
+6. Bedakan Saved Locally, Pending Sync, Syncing, Synced, Offline, Sync Error, dan Conflict berdasarkan kondisi aktual.
+7. Integrasikan encrypted backup/version integrity dan restore.
+8. Tangani duplicate/out-of-order events, partial failures, quotas, serta perubahan account/session.
+9. Jangan masukkan plaintext dan key material ke logs/diagnostics.
+
+## Kriteria penerimaan dan bukti
+
+Multi-device sync berjalan benar; pekerjaan offline tetap tersedia setelah restart; retries bersifat idempotent; conflicts mempertahankan versi hingga diselesaikan secara eksplisit; status Synced hanya diberikan setelah remote acknowledgement; tidak ada silent overwrite/data loss/plaintext leakage. Uji multi-device, offline/reconnect, replay, concurrency, network failure, backup/restore, dan storage inspection.
+
+## Kondisi penghentian dan persetujuan
+
+Hentikan pekerjaan jika terjadi local operation yang hilang, false acknowledgement, conflict yang tertimpa, distribusi key tanpa izin, atau version mismatch. Persetujuan Owner atas stage dan sync ADR wajib diperoleh; migrations, paid infrastructure, commit, merge, dan deployment memerlukan persetujuan terpisah.

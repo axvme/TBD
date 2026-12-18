@@ -1,30 +1,36 @@
-# Stage 07 — AI Workspace, Provider Separation, and Consent
+# Stage 07 — AI Workspace, Pemisahan Provider, dan Consent
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage and provider/cost scope are approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan provider/cost scope disetujui.
 
-## Objective and prerequisites
-Implement AI Assistant, AI Editor and AI Agent with user control, E2EE boundary, Built-in AI/BYOK separation and cost transparency. Requires Stage 03 AI consent boundary and approved provider/privacy/cost contracts.
+## Tujuan dan prasyarat
 
-## Read first
-PRD AI Workspace/Built-in AI/BYOK/privacy; Technical Architecture AI orchestration/provider/security; UI/UX AI consent; approved ADRs; QA security plan.
+Mengimplementasikan AI Assistant, AI Editor, dan AI Agent dengan kendali pengguna, E2EE boundary, pemisahan Built-in AI/BYOK, serta transparansi biaya. Memerlukan AI consent boundary Stage 03 dan provider/privacy/cost contracts yang telah disetujui.
 
-## Tasks
-1. Implement the three AI roles within approved product scope.
-2. Separate Built-in AI, BYOK and Development AI credentials, routing, permissions, logs, settings and costs.
-3. Secure BYOK secrets; Owner/Admin/collaborators cannot read them.
-4. Implement vendor-neutral provider/model adapters and capability discovery.
-5. Before E2EE plaintext transfer, show resource/context, provider, model, purpose and privacy impact; require explicit authorization.
-6. Send minimum approved context only. No silent adjacent context, background decryption, plaintext logging/indexing/retry/fallback.
-7. Require renewed consent when recipient, purpose or scope changes.
-8. Show costs/usage. Product users may choose free or paid models with transparent consent; no automatic paid fallback/billing.
-9. Preserve document versions and require confirmation before material AI changes.
-10. Protect against prompt injection, untrusted context, unauthorized tools and data exfiltration.
+## Baca terlebih dahulu
 
-## Exclusions
-Development AI remains separate and free-first/Rp0 unless Owner approves otherwise. AI is not required for core Notepad/Code Editor. A configured key alone is not consent to transmit content.
+AI Workspace/Built-in AI/BYOK/privacy pada PRD; AI orchestration/provider/security pada Technical Architecture; AI consent pada UI/UX; ADR yang telah disetujui; serta QA security plan.
 
-## Acceptance and evidence
-AI roles respect permissions; Built-in AI/BYOK separate; BYOK secrets private; E2EE content requires scoped consent; denied/cancelled consent prevents transfer; provider/model/scope changes trigger consent; changes reviewable/reversible. Test network payloads, consent, secrets, fallback, prompt injection, tool authorization and cost controls.
+## Tugas
 
-## Stop conditions and approvals
-Stop on plaintext leakage, BYOK exposure, unapproved paid request/fallback, unauthorized tool execution or silent document mutation. Owner approval of stage/provider/cost scope; paid APIs, accounts, commit, merge and deployment separately approved.
+1. Implementasikan ketiga peran AI dalam ruang lingkup produk yang telah disetujui.
+2. Pisahkan Built-in AI, BYOK, dan Development AI dalam credentials, routing, permissions, logs, settings, dan costs.
+3. Amankan BYOK secrets; Owner/Admin/collaborators tidak boleh membacanya.
+4. Implementasikan vendor-neutral provider/model adapters dan capability discovery.
+5. Sebelum mengirim plaintext dari E2EE, tampilkan resource/context, provider, model, purpose, dan privacy impact; wajibkan explicit authorization.
+6. Kirim hanya minimum context yang disetujui. Tidak boleh ada silent adjacent context, background decryption, plaintext logging/indexing/retry/fallback.
+7. Minta renewed consent ketika recipient, purpose, atau scope berubah.
+8. Tampilkan costs/usage. Pengguna produk boleh memilih model gratis atau berbayar dengan consent yang transparan; tidak boleh ada automatic paid fallback/billing.
+9. Pertahankan document versions dan wajibkan confirmation sebelum AI melakukan perubahan material.
+10. Lindungi sistem dari prompt injection, untrusted context, unauthorized tools, dan data exfiltration.
+
+## Pengecualian ruang lingkup
+
+Development AI tetap terpisah dan menerapkan free-first/Rp0 kecuali Owner menyetujui sebaliknya. AI tidak diwajibkan untuk penggunaan inti Notepad/Code Editor. API key yang telah dikonfigurasi bukan berarti pengguna telah menyetujui pengiriman konten.
+
+## Kriteria penerimaan dan bukti
+
+AI roles mematuhi permissions; Built-in AI/BYOK terpisah; BYOK secrets tetap privat; konten E2EE memerlukan scoped consent; consent yang ditolak/dibatalkan mencegah transfer; perubahan provider/model/scope memicu consent; perubahan dapat ditinjau dan dibatalkan. Uji network payloads, consent, secrets, fallback, prompt injection, tool authorization, dan cost controls.
+
+## Kondisi penghentian dan persetujuan
+
+Hentikan pekerjaan jika terjadi plaintext leakage, BYOK exposure, paid request/fallback tanpa persetujuan, tool execution tanpa izin, atau perubahan dokumen secara diam-diam. Persetujuan Owner atas stage/provider/cost scope wajib diperoleh; paid APIs, accounts, commit, merge, dan deployment memerlukan persetujuan terpisah.

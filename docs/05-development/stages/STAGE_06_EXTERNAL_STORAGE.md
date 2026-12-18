@@ -1,31 +1,39 @@
-# Stage 06 — External Cloud Storage Integrations
+# Stage 06 — Integrasi External Cloud Storage
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage and provider plan are approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan provider plan disetujui.
 
-## Objective and prerequisites
-Implement Google Drive, OneDrive, Dropbox and Nextcloud, with both required modes. Requires Stage 00 provider feasibility, Stage 03 E2EE boundary, approved adapters/OAuth/token design and test environments. App registrations or paid accounts need separate approval.
+## Tujuan dan prasyarat
 
-## Read first
-PRD External Cloud Storage; Technical Architecture provider adapters/E2EE/OAuth/storage/sync/metadata; UI/UX provider flows; provider capability ADRs; QA provider matrix/security plan.
+Mengimplementasikan Google Drive, OneDrive, Dropbox, dan Nextcloud dengan kedua mode yang diwajibkan. Memerlukan provider feasibility Stage 00, batas E2EE Stage 03, adapters/OAuth/token design yang disetujui, serta test environments. App registrations atau paid accounts memerlukan persetujuan terpisah.
 
-## Mandatory coverage
-Test each provider independently. Both modes are required subject to documented/verified API capability:
-A. Encrypted Workspace Storage: client encrypts product-managed workspace content before upload; provider receives ciphertext and minimum metadata.
-B. General External File Access: user accesses ordinary external files through explicit OAuth scopes/API; files may be plaintext at provider unless user explicitly chooses an encryption workflow.
+## Baca terlebih dahulu
 
-## Tasks
-1. Implement separate vendor-neutral adapters and capability discovery.
-2. Implement least-privilege OAuth, secure token storage, expiry/refresh/revocation/disconnect.
-3. Implement connect/browse/select/open/edit/save-back/upload/download and move only where supported.
-4. Encrypt workspace uploads client-side; restore only on authorized devices.
-5. Clearly disclose general-file plaintext/provider exposure and user choices.
-6. Distinguish local cache/offline availability/provider acknowledgement/sync status.
-7. Handle rate limits, partial upload, file limits, conflicts and unsupported operations without losing local work.
-8. Document scopes, provider-visible metadata, quotas, app verification and limitations.
-9. Run independent live tests for every provider and both modes; mocks or one provider's success are insufficient.
+External Cloud Storage pada PRD; provider adapters/E2EE/OAuth/storage/sync/metadata pada Technical Architecture; provider flows pada UI/UX; provider capability ADRs; serta QA provider matrix/security plan.
 
-## Acceptance and evidence
-Separate verified capability matrix and live evidence for all four providers; both modes independently tested; workspace ciphertext confirmed; general-file exposure disclosed; OAuth least privilege; provider failure preserves local changes; unsupported operations not advertised. Record API/version/date/scopes/environment/results without exposing secrets.
+## Cakupan wajib
 
-## Stop conditions and approvals
-If a provider cannot safely support a mandatory mode, document exact limitation and seek Owner decision; do not silently drop requirements or claim support. No paid upgrade/app registration without approval. Owner approval of Stage 06 and OAuth scopes required; commit, merge, deployment and paid services separately approved.
+Uji setiap provider secara independen. Kedua mode wajib tersedia dengan memperhatikan kemampuan API yang terdokumentasi dan telah diverifikasi:
+
+A. **Encrypted Workspace Storage:** client mengenkripsi product-managed workspace content sebelum upload; provider menerima ciphertext dan minimum metadata.
+
+B. **General External File Access:** pengguna mengakses ordinary external files melalui OAuth scopes/API yang eksplisit; file dapat berupa plaintext di provider kecuali pengguna secara eksplisit memilih encryption workflow.
+
+## Tugas
+
+1. Implementasikan adapter terpisah yang vendor-neutral dan capability discovery.
+2. Implementasikan least-privilege OAuth, secure token storage, expiry/refresh/revocation/disconnect.
+3. Implementasikan connect/browse/select/open/edit/save-back/upload/download dan move hanya jika didukung.
+4. Enkripsi workspace uploads di sisi client; restore hanya pada perangkat yang berwenang.
+5. Ungkapkan secara jelas risiko plaintext/provider exposure pada general files serta pilihan pengguna.
+6. Bedakan local cache/offline availability/provider acknowledgement/sync status.
+7. Tangani rate limits, partial upload, file limits, conflicts, dan unsupported operations tanpa menghilangkan pekerjaan lokal.
+8. Dokumentasikan scopes, metadata yang dapat dilihat provider, quotas, app verification, dan limitations.
+9. Jalankan live tests secara independen untuk setiap provider dan kedua mode; mocks atau keberhasilan satu provider tidak cukup.
+
+## Kriteria penerimaan dan bukti
+
+Tersedia capability matrix terpisah yang telah diverifikasi dan live evidence untuk keempat provider; kedua mode diuji secara independen; workspace ciphertext telah dikonfirmasi; paparan general-file telah diungkapkan; OAuth menerapkan least privilege; kegagalan provider tidak menghilangkan perubahan lokal; unsupported operations tidak dipromosikan sebagai fitur yang tersedia. Catat API/version/date/scopes/environment/results tanpa mengungkap secrets.
+
+## Kondisi penghentian dan persetujuan
+
+Jika suatu provider tidak dapat mendukung salah satu mode wajib dengan aman, dokumentasikan batasan secara tepat dan minta keputusan Owner; jangan diam-diam menghapus persyaratan atau mengklaim dukungan. Tidak boleh melakukan paid upgrade/app registration tanpa persetujuan. Persetujuan Owner atas Stage 06 dan OAuth scopes wajib diperoleh; commit, merge, deployment, dan paid services memerlukan persetujuan terpisah.

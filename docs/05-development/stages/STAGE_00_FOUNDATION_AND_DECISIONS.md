@@ -1,28 +1,34 @@
-# Stage 00 — Foundation, Repository Validation, and Decisions
+# Stage 00 — Fondasi, Validasi Repository, dan Pengambilan Keputusan
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage is explicitly approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
 
-## Objective and prerequisites
-Verify the repository, development environment, architectural dependencies, cost constraints, and unresolved decisions before implementation. Requires Owner approval of Stage 00 and access to the authorized branch. No paid service, billing, public OAuth registration, or deployment is allowed.
+## Tujuan dan prasyarat
 
-## Read first
-PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX, Development Master Prompt, Development Efficiency Standard, relevant QA/checkpoint/release documents.
+Memverifikasi repository, development environment, dependensi arsitektur, batasan biaya, dan keputusan yang belum terselesaikan sebelum implementasi dimulai. Stage ini memerlukan persetujuan Owner untuk Stage 00 dan akses ke branch yang telah diizinkan. Tidak diperbolehkan menggunakan layanan berbayar, billing, public OAuth registration, atau deployment.
 
-## Tasks
-1. Inspect actual branch/HEAD/tree, working tree, source files, package manifests, tests, CI and checkpoints. Do not infer code state from docs.
-2. Inventory runtime/tooling, local resource limits, dependencies, existing tests and build status.
-3. Map MVP modules, dependencies, blockers and risks.
-4. Evaluate infrastructure against portable/vendor-neutral architecture and Rp0 development target; record free-tier limits and caveats.
-5. Draft ADRs for E2EE/key lifecycle, identity/device enrollment/recovery, sync/conflicts, provider adapters, metadata and AI plaintext boundary.
-6. Compare maintained audited crypto libraries/platform support; do not invent algorithms or approve protocols. Obtain independent security review.
-7. Research documented API capabilities/prerequisites for Google Drive, OneDrive, Dropbox and Nextcloud. Do not claim live tests or register apps.
-8. Propose an evidence-based implementation sequence and identify decisions requiring Owner input.
+## Baca terlebih dahulu
 
-## Deliverables and acceptance
-Repository/environment report with exact commit; dependency/risk register; ADR drafts with alternatives and unresolved questions; cost/provider feasibility notes; updated checkpoints and handoff. Every factual claim must have evidence. Unknowns remain explicitly unknown. No paid resource, app registration, merge or deployment.
+PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX, Development Master Prompt, Development Efficiency Standard, serta dokumen QA/checkpoint/release yang relevan.
 
-## Tests and stop conditions
-Read-only repository inspection and existing test inventory. Record exact commands/results if run; otherwise Not Run. Stop for inconsistent repository state, unresolved high-impact decisions, cost, or security design gaps.
+## Tugas
 
-## Approvals
-Owner approval to start; separate approval for architecture decisions, paid infrastructure, OAuth registration, commits, merge and deployment. Stage 00 handoff must be accepted before Stage 01.
+1. Periksa branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Jangan menyimpulkan kondisi kode hanya berdasarkan dokumentasi.
+2. Inventarisasi runtime/tooling, batas sumber daya lokal, dependencies, tests yang tersedia, serta status build.
+3. Petakan modul MVP, dependensi, blockers, dan risiko.
+4. Evaluasi infrastruktur berdasarkan arsitektur portable/vendor-neutral dan target biaya pengembangan Rp0; catat batas free tier dan seluruh catatannya.
+5. Buat draft ADR untuk E2EE/key lifecycle, identity/device enrollment/recovery, sync/conflicts, provider adapters, metadata, dan batas plaintext AI.
+6. Bandingkan crypto libraries yang terpelihara, telah diaudit, dan sesuai dengan dukungan platform; jangan menciptakan algoritma atau menyetujui protokol sendiri. Dapatkan independent security review.
+7. Teliti kemampuan API dan prasyarat yang terdokumentasi untuk Google Drive, OneDrive, Dropbox, dan Nextcloud. Jangan mengklaim telah melakukan live test atau mendaftarkan aplikasi.
+8. Usulkan urutan implementasi berbasis bukti dan identifikasi keputusan yang memerlukan masukan Owner.
+
+## Hasil kerja dan kriteria penerimaan
+
+Laporan repository/environment dengan commit yang tepat; dependency/risk register; draft ADR yang mencantumkan alternatif dan pertanyaan yang belum terjawab; catatan kelayakan biaya/provider; serta checkpoints dan handoff yang diperbarui. Setiap klaim faktual wajib memiliki bukti. Hal yang belum diketahui harus tetap dinyatakan belum diketahui. Tidak boleh menggunakan paid resource, melakukan app registration, merge, atau deployment.
+
+## Pengujian dan kondisi penghentian
+
+Lakukan pemeriksaan repository secara read-only dan inventarisasi tests yang sudah ada. Catat perintah dan hasil secara tepat jika dijalankan; jika tidak dijalankan, tulis Not Run. Hentikan pekerjaan jika kondisi repository tidak konsisten, terdapat keputusan berdampak tinggi yang belum terselesaikan, ada biaya yang diperlukan, atau terdapat kekurangan dalam desain keamanan.
+
+## Persetujuan
+
+Persetujuan Owner diperlukan untuk memulai. Persetujuan terpisah diperlukan untuk keputusan arsitektur, paid infrastructure, OAuth registration, commit, merge, dan deployment. Handoff Stage 00 harus diterima sebelum Stage 01 dimulai.

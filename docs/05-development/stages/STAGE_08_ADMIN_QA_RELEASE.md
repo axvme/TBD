@@ -1,27 +1,32 @@
-# Stage 08 — Basic Admin Dashboard, Integrated QA, and Release Readiness
+# Stage 08 — Basic Admin Dashboard, QA Terintegrasi, dan Kesiapan Release
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage and release scope are approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan release scope disetujui.
 
-## Objective and prerequisites
-Complete Basic Admin Dashboard and evidence-based system quality/security/operational readiness. Requires core MVP workstreams reviewable, Stage 03–07 evidence, approved deployment target and operational ownership. Production secrets, paid infrastructure and deployment permissions need separate approval.
+## Tujuan dan prasyarat
 
-## Read first
-PRD Admin/security/operations; Technical Architecture Admin Control Plane/auth/logging/infrastructure; UI/UX Admin; QA Strategy/Test Matrix/Security Test Plan/Acceptance Criteria; Release Strategy/Checklist/Deployment/Rollback/Release Gates; checkpoints.
+Menyelesaikan Basic Admin Dashboard serta memastikan kesiapan kualitas, keamanan, dan operasional sistem berdasarkan bukti. Memerlukan core MVP workstreams yang dapat ditinjau, bukti Stage 03–07, deployment target yang disetujui, dan penanggung jawab operasional yang jelas. Production secrets, paid infrastructure, dan izin deployment memerlukan persetujuan terpisah.
 
-## Tasks
-1. Implement Basic Admin Dashboard as separate Admin Control Plane, not access to private User Workspace.
-2. Implement approved Owner auth, global service controls, basic provider/feature management, infrastructure status, user/account management, security audit events and maintenance.
-3. Ensure Admin cannot read BYOK keys or private E2EE plaintext.
-4. Run integrated E2E QA for Notepad, Code Editor, AI, E2EE, local-first, sync, collaboration and all four providers/two modes.
-5. Execute security tests for crypto/key lifecycle, authorization, metadata, AI consent, OAuth, offline queue, conflicts, backup/restore and data loss.
-6. Test performance, accessibility, browser/device compatibility, resilience and log redaction.
-7. Rehearse backup/restore and rollback with non-production data.
-8. Prepare incident response, monitoring, release notes, known limitations and privacy/security disclosures.
-9. Verify every release gate with evidence; unrun tests remain Not Run/Blocked.
-10. Deliver a release recommendation to Owner; do not deploy.
+## Baca terlebih dahulu
 
-## Acceptance and evidence
-Admin boundary is enforced; BYOK/private plaintext inaccessible to Admin; mandatory MVP criteria have actual test evidence; no blocker/critical security/data/cost issue remains; four providers have independent live evidence; backup/rollback rehearsed; deployment docs match approved infrastructure; limitations disclosed.
+Admin/security/operations pada PRD; Admin Control Plane/auth/logging/infrastructure pada Technical Architecture; Admin pada UI/UX; QA Strategy/Test Matrix/Security Test Plan/Acceptance Criteria; Release Strategy/Checklist/Deployment/Rollback/Release Gates; serta checkpoints.
 
-## Stop conditions and approvals
-Any critical finding, missing provider evidence, plaintext/key leakage, data loss, failed rollback, unapproved billing or unknown production config blocks release. Owner approval of stage and explicit deployment approval required. Paid infra, domain/DNS, migrations, merge and public launch separately approved.
+## Tugas
+
+1. Implementasikan Basic Admin Dashboard sebagai Admin Control Plane yang terpisah, bukan sebagai akses ke private User Workspace.
+2. Implementasikan Owner auth yang disetujui, global service controls, basic provider/feature management, infrastructure status, user/account management, security audit events, dan maintenance.
+3. Pastikan Admin tidak dapat membaca BYOK keys atau private E2EE plaintext.
+4. Jalankan integrated E2E QA untuk Notepad, Code Editor, AI, E2EE, local-first, sync, collaboration, serta keempat provider dan kedua mode.
+5. Jalankan security tests untuk crypto/key lifecycle, authorization, metadata, AI consent, OAuth, offline queue, conflicts, backup/restore, dan data loss.
+6. Uji performance, accessibility, browser/device compatibility, resilience, dan log redaction.
+7. Lakukan simulasi backup/restore dan rollback menggunakan non-production data.
+8. Siapkan incident response, monitoring, release notes, known limitations, serta privacy/security disclosures.
+9. Verifikasi setiap release gate dengan bukti; tests yang belum dijalankan harus tetap berstatus Not Run/Blocked.
+10. Serahkan rekomendasi release kepada Owner; jangan melakukan deployment.
+
+## Kriteria penerimaan dan bukti
+
+Batas Admin diterapkan dan terverifikasi; BYOK/private plaintext tidak dapat diakses Admin; seluruh kriteria wajib MVP memiliki bukti pengujian aktual; tidak ada blocker/critical security/data/cost issue yang tersisa; keempat provider memiliki live evidence independen; backup/rollback telah disimulasikan; deployment docs sesuai infrastruktur yang disetujui; limitations diungkapkan.
+
+## Kondisi penghentian dan persetujuan
+
+Setiap critical finding, bukti provider yang tidak lengkap, plaintext/key leakage, data loss, rollback gagal, billing tanpa persetujuan, atau production config yang belum diketahui akan memblokir release. Persetujuan Owner atas stage dan explicit deployment approval wajib diperoleh. Paid infra, domain/DNS, migrations, merge, dan public launch memerlukan persetujuan terpisah.

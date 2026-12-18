@@ -1,32 +1,39 @@
-# Stage 01 — Application and Local-First Platform Foundation
+# Stage 01 — Fondasi Aplikasi dan Platform Local-First
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage is explicitly approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
 
-## Objective and prerequisites
-Build the minimal responsive web application foundation and modular boundaries. Requires Stage 00 acceptance, approved architecture/stack decisions, authorized branch and write scope.
+## Tujuan dan prasyarat
 
-## Read first
-PROJECT_INDEX, AI_ONBOARDING, PRD platform/auth/local-first sections, Technical Architecture architecture/stack/security, UI/UX shell/responsive/accessibility, Development Master Prompt, Efficiency Standard, QA and checkpoints.
+Membangun fondasi minimal responsive web application dan batas modular. Memerlukan penerimaan Stage 00, persetujuan keputusan architecture/stack, branch yang diizinkan, serta ruang lingkup akses tulis yang jelas.
 
-## Tasks
-1. Establish modular-monolith structure and adapter boundaries.
-2. Configure strict TypeScript, build/lint/test scripts, environment validation and safe secret handling.
-3. Implement responsive shell, navigation, theme foundation and accessible primitives.
-4. Implement only the approved authentication/account lifecycle after provider/security design approval.
-5. Establish local-first persistence, schema versioning/migrations and safe local data handling.
-6. Define typed contracts for documents, projects, preferences, sync status, provider adapters and errors.
-7. Implement guest/local mode and account transition according to PRD.
-8. Add redacted observability; never log plaintext, tokens, API secrets or private keys.
-9. Establish CI/local developer commands where supported.
+## Baca terlebih dahulu
 
-## Exclusions
-No E2EE cryptography before Stage 03 and approved ADR; no claims of sync, collaboration or provider integration; no paid service, billing, deployment or main merge.
+PROJECT_INDEX, AI_ONBOARDING, bagian platform/auth/local-first pada PRD, bagian architecture/stack/security pada Technical Architecture, bagian shell/responsive/accessibility pada UI/UX, Development Master Prompt, Efficiency Standard, QA, dan checkpoints.
 
-## Deliverables and acceptance
-App shell, module boundaries, typed contracts, local persistence, approved auth foundation, build/test/lint setup, env example without secrets, docs/checkpoints. App builds reproducibly; local data survives reload/restart; migrations and auth are tested; UI is responsive/accessibile; logs redact secrets.
+## Tugas
 
-## Tests and stop conditions
-Unit/integration/migration/persistence/auth/responsive/accessibility/redaction tests. Stop for unresolved auth/data ownership, risky migration, required paid service or weakened local-first guarantees.
+1. Siapkan struktur modular monolith dan batas adapter.
+2. Konfigurasikan strict TypeScript, build/lint/test scripts, environment validation, dan safe secret handling.
+3. Implementasikan responsive shell, navigation, fondasi theme, dan accessible primitives.
+4. Implementasikan hanya authentication/account lifecycle yang telah disetujui setelah provider/security design mendapat persetujuan.
+5. Siapkan local-first persistence, schema versioning/migrations, dan safe local data handling.
+6. Definisikan typed contracts untuk documents, projects, preferences, sync status, provider adapters, dan errors.
+7. Implementasikan guest/local mode dan account transition sesuai PRD.
+8. Tambahkan redacted observability; jangan pernah mencatat plaintext, tokens, API secrets, atau private keys ke log.
+9. Siapkan CI/local developer commands jika didukung lingkungan.
 
-## Approvals
-Owner approval of Stage 01. Separate approvals for paid service, architecture changes, commit, merge and deployment.
+## Pengecualian ruang lingkup
+
+Jangan mengimplementasikan E2EE cryptography sebelum Stage 03 dan ADR disetujui; jangan mengklaim telah tersedia sync, collaboration, atau provider integration; tidak boleh menggunakan paid service, melakukan billing, deployment, atau merge ke main.
+
+## Hasil kerja dan kriteria penerimaan
+
+App shell, module boundaries, typed contracts, local persistence, approved auth foundation, konfigurasi build/test/lint, contoh environment tanpa secrets, serta docs/checkpoints. Aplikasi dapat dibangun secara reproducible; data lokal tetap tersedia setelah reload/restart; migrations dan auth telah diuji; UI responsive/accessibile; dan logs tidak membocorkan secrets.
+
+## Pengujian dan kondisi penghentian
+
+Lakukan unit/integration/migration/persistence/auth/responsive/accessibility/redaction tests. Hentikan pekerjaan jika kepemilikan auth/data belum jelas, migration berisiko, paid service diperlukan, atau jaminan local-first melemah.
+
+## Persetujuan
+
+Persetujuan Owner diperlukan untuk Stage 01. Persetujuan terpisah diperlukan untuk paid service, perubahan arsitektur, commit, merge, dan deployment.

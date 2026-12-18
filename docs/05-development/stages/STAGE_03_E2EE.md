@@ -1,30 +1,36 @@
-# Stage 03 — End-to-End Encryption and Key Lifecycle
+# Stage 03 — End-to-End Encryption dan Siklus Key
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage and its cryptographic ADR are explicitly approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan cryptographic ADR disetujui secara eksplisit.
 
-## Objective and prerequisites
-Implement and independently verify client-side E2EE for every mandatory MVP content type. Requires Stage 00 accepted, approved crypto protocol/library ADR, threat model, metadata inventory, identity/device and recovery designs, independent security review.
+## Tujuan dan prasyarat
 
-## Read first
-PRD E2EE/security/AI/collaboration/storage; Technical Architecture E2EE/identity/storage/sync/collaboration/backup/AI; UI/UX Security & Encryption Center/consent; Security Test Plan; Acceptance Criteria; approved ADRs.
+Mengimplementasikan dan memverifikasi secara independen E2EE di sisi client untuk setiap jenis konten wajib MVP. Memerlukan Stage 00 telah diterima, crypto protocol/library ADR yang disetujui, threat model, metadata inventory, desain identity/device dan recovery, serta independent security review.
 
-## Coverage
-Notepad modes, code contents, workspace documents/files/attachments, saved AI conversations/prompts/context/outputs, collaboration content/comments/discussions, backup and versioned content.
+## Baca terlebih dahulu
 
-## Tasks
-1. Finalize threat model, trust boundaries, audited library assessment and independent review.
-2. Specify identity/device keys, enrollment, authentication binding, key wrapping/envelopes, per-resource keys, versioning, rotation, revocation, recovery/lost device and history.
-3. Specify serialization, authenticated encryption interfaces, nonce/IV handling, derivation/wrapping and algorithm agility only as approved by ADR.
-4. Implement client encryption/decryption; prevent server plaintext on normal storage/sync paths.
-5. Store ciphertext and encrypted key envelopes separately from minimum metadata.
-6. Implement device/recovery UX without Owner/Admin backdoor or plaintext key exposure.
-7. Keep search/index local; no plaintext index upload without explicit approved design/consent.
-8. Encrypt backups/version content and verify restore/key association.
-9. Redact logs, telemetry, crash reports, analytics and queues.
-10. Integrate AI consent boundary contracts; actual AI transmission belongs to Stage 07.
+Bagian E2EE/security/AI/collaboration/storage pada PRD; E2EE/identity/storage/sync/collaboration/backup/AI pada Technical Architecture; Security & Encryption Center/consent pada UI/UX; Security Test Plan; Acceptance Criteria; dan ADR yang telah disetujui.
 
-## Acceptance and evidence
-All in-scope content encrypted before cloud persistence/sync; no unauthorized plaintext/key in server, storage, logs or backups; enrollment, multi-device, recovery, revocation, rotation and history verified; tamper/wrong-key cases fail safely; independent review has no unresolved blocker. Run full E2EE security tests, storage/network inspection, recovery and multi-device tests.
+## Cakupan
 
-## Stop conditions and approvals
-Any key exposure, plaintext leakage, unauthenticated ciphertext, recovery bypass, data loss or unresolved critical review finding blocks progress. Do not improvise cryptography. Requires Owner approval of ADR and stage plus independent security review. Destructive migrations, paid services, commit, merge and deployment require separate approval.
+Notepad modes, code contents, workspace documents/files/attachments, saved AI conversations/prompts/context/outputs, collaboration content/comments/discussions, backup, dan versioned content.
+
+## Tugas
+
+1. Finalisasi threat model, trust boundaries, penilaian audited library, dan independent review.
+2. Spesifikasikan identity/device keys, enrollment, authentication binding, key wrapping/envelopes, per-resource keys, versioning, rotation, revocation, recovery/lost device, dan history.
+3. Spesifikasikan serialization, authenticated encryption interfaces, nonce/IV handling, derivation/wrapping, serta algorithm agility hanya sesuai ADR yang disetujui.
+4. Implementasikan client encryption/decryption; cegah server menerima plaintext pada jalur normal storage/sync.
+5. Simpan ciphertext dan encrypted key envelopes secara terpisah dari minimum metadata.
+6. Implementasikan device/recovery UX tanpa backdoor Owner/Admin atau paparan plaintext key.
+7. Pertahankan search/index secara lokal; jangan mengunggah plaintext index tanpa desain/persetujuan eksplisit.
+8. Enkripsi backups/version content dan verifikasi restore/key association.
+9. Redaksi logs, telemetry, crash reports, analytics, dan queues agar tidak membocorkan data sensitif.
+10. Integrasikan AI consent boundary contracts; transmisi AI yang sebenarnya menjadi bagian Stage 07.
+
+## Kriteria penerimaan dan bukti
+
+Semua konten dalam cakupan dienkripsi sebelum cloud persistence/sync; tidak ada plaintext/key yang tidak diizinkan di server, storage, logs, atau backups; enrollment, multi-device, recovery, revocation, rotation, dan history terverifikasi; kasus tampering/wrong-key gagal dengan aman; independent review tidak memiliki blocker yang belum terselesaikan. Jalankan seluruh E2EE security tests, storage/network inspection, recovery, dan multi-device tests.
+
+## Kondisi penghentian dan persetujuan
+
+Setiap key exposure, plaintext leakage, unauthenticated ciphertext, recovery bypass, data loss, atau temuan critical dari review yang belum diselesaikan harus menghentikan pekerjaan. Jangan berimprovisasi dalam cryptography. Memerlukan persetujuan Owner atas ADR dan stage serta independent security review. Destructive migrations, paid services, commit, merge, dan deployment memerlukan persetujuan terpisah.

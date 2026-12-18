@@ -1,30 +1,36 @@
 # Stage 05 — Basic E2EE Collaboration
 
-**Status:** Draft — Pending Owner Approval. **Execution:** Prohibited until this stage and its permission/key protocol are approved.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan permission/key protocol disetujui secara eksplisit.
 
-## Objective and prerequisites
-Deliver mandatory Basic Collaboration without delaying it for advanced simultaneous editing. Requires Stage 03 E2EE/key envelopes, Stage 04 sync contracts and approved invite/permission/revocation design.
+## Tujuan dan prasyarat
 
-## Read first
-PRD Basic Collaboration; Technical Architecture collaboration/permission/E2EE; UI/UX Collaboration Management; Security Test Plan; Test Matrix; Acceptance Criteria; relevant ADRs.
+Menghadirkan Basic Collaboration yang wajib tersedia tanpa menundanya demi advanced simultaneous editing. Memerlukan E2EE/key envelopes Stage 03, sync contracts Stage 04, serta desain invite/permission/revocation yang telah disetujui.
 
-## Tasks
-1. Implement private/restricted sharing and invitations bound to recipient identity.
-2. Implement Owner, Editor and Viewer roles only.
-3. Enforce backend/client permissions for read, write, export, history, sync, invitation and key-envelope retrieval.
-4. Implement pending/accepted/expired/revoked invitations and member list.
-5. Implement role change, remove, leave and revoke.
-6. Use per-resource content keys and encrypted key envelopes for authorized collaborators.
-7. On revocation, block future access according to protocol and rotate keys for future content.
-8. Explain previously downloaded/decrypted copies cannot be remotely erased.
-9. Ensure Viewer read-only and Editor scoped to authorized resources.
-10. Preserve E2EE and conflict-safe collaboration sync.
+## Baca terlebih dahulu
 
-## Exclusions
-Advanced simultaneous editing, cursors, selections, presence and advanced collaborative editing are roadmap. No public links or extra roles without approval.
+Basic Collaboration pada PRD; collaboration/permission/E2EE pada Technical Architecture; Collaboration Management pada UI/UX; Security Test Plan; Test Matrix; Acceptance Criteria; dan ADR yang relevan.
 
-## Acceptance and evidence
-Invite lifecycle/recipient binding works; roles enforced server-side; IDOR/escalation denied; server stores ciphertext/encrypted envelopes only; revocation and future key rotation verified; limitation disclosed; shared changes sync safely. Test invitation replay/expiry, role matrix, IDOR, key access, rotation and collaborator sync.
+## Tugas
 
-## Stop conditions and approvals
-Stop for unauthorized content/key access, Viewer write, Editor scope escape, false revocation claim or failed rotation. Requires Owner approval of stage and permission/revocation ADR plus independent security review. Public links, new roles, commit, merge and deployment require separate approval.
+1. Implementasikan private/restricted sharing dan invitations yang terikat pada identitas penerima.
+2. Implementasikan hanya role Owner, Editor, dan Viewer.
+3. Terapkan backend/client permissions untuk read, write, export, history, sync, invitation, dan key-envelope retrieval.
+4. Implementasikan status invitations pending/accepted/expired/revoked serta member list.
+5. Implementasikan perubahan role, remove, leave, dan revoke.
+6. Gunakan per-resource content keys dan encrypted key envelopes untuk collaborator yang berwenang.
+7. Saat revocation, blokir akses berikutnya sesuai protocol dan lakukan key rotation untuk konten mendatang.
+8. Jelaskan bahwa salinan yang sebelumnya telah diunduh/didekripsi tidak dapat dihapus dari jarak jauh.
+9. Pastikan Viewer bersifat read-only dan Editor hanya memiliki akses pada resource yang diizinkan.
+10. Pertahankan E2EE dan collaboration sync yang aman terhadap conflict.
+
+## Pengecualian ruang lingkup
+
+Advanced simultaneous editing, cursors, selections, presence, dan advanced collaborative editing tetap berada dalam roadmap. Jangan menambahkan public links atau role lain tanpa persetujuan.
+
+## Kriteria penerimaan dan bukti
+
+Invite lifecycle/recipient binding berfungsi; roles diterapkan di server; IDOR/escalation ditolak; server hanya menyimpan ciphertext/encrypted envelopes; revocation dan future key rotation terverifikasi; keterbatasan telah diungkapkan; shared changes tersinkronisasi dengan aman. Uji invitation replay/expiry, role matrix, IDOR, key access, rotation, dan collaborator sync.
+
+## Kondisi penghentian dan persetujuan
+
+Hentikan pekerjaan jika terdapat akses konten/key tanpa izin, Viewer dapat menulis, Editor dapat keluar dari scope, klaim revocation tidak benar, atau rotation gagal. Memerlukan persetujuan Owner atas stage dan permission/revocation ADR serta independent security review. Public links, role baru, commit, merge, dan deployment memerlukan persetujuan terpisah.
