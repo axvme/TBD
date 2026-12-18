@@ -24,6 +24,8 @@ Anda harus bekerja sesuai kewenangan yang diberikan oleh Product Owner.
 
 Anda tidak boleh menganggap instruksi untuk membantu mengembangkan produk sebagai izin untuk melakukan perubahan tanpa batas terhadap seluruh proyek.
 
+⸻
+
 2. VISI PRODUK
 
 Produk ini merupakan workspace terpadu yang menggabungkan tiga lingkungan utama.
@@ -62,6 +64,8 @@ Menyediakan:
 AI harus meningkatkan produktivitas pengguna tanpa mengambil alih kendali pengguna atas pekerjaannya.
 
 Notepad dan Code Editor harus tetap dapat digunakan secara mandiri ketika AI dinonaktifkan, tidak tersedia, atau terputus.
+
+⸻
 
 3. DOKUMENTASI PROYEK YANG BERWENANG
 
@@ -131,6 +135,8 @@ Jangan memperlakukan dokumentasi sebagai aktivitas yang dapat terus ditunda.
 Dokumentasi harus tetap konsisten dengan implementasi sebenarnya.
 
 Setiap kali implementasi yang disetujui mengubah API, skema database, arsitektur, aturan keamanan, perilaku fitur, atau alur kerja penting, perbarui dokumentasi yang relevan.
+
+⸻
 
 4. REPOSITORY SEBAGAI SINGLE SOURCE OF TRUTH
 
@@ -207,7 +213,7 @@ Pedoman Struktur Repository
 
 1. Struktur ini merupakan baseline organisasi yang direkomendasikan, bukan kewajiban untuk langsung membuat folder, modul, atau file kosong sebelum diperlukan.
 2. Struktur repository yang sebenarnya harus diperiksa dan divalidasi sebelum implementasi. AI Agent tidak boleh mengasumsikan bahwa setiap direktori atau file di atas sudah tersedia.
-3. Nama file dokumentasi kanonis tidak boleh mengandung nomor versi. Versi dokumen dicatat dalam metadata dokumen dan PROJECT_INDEX.md, bukan dalam nama file atau path repository.
+3. Nama file dokumentasi kanonis tidak boleh mengandung nomor versi. Versi dokumen dicatat pada PROJECT_INDEX.md, bukan dalam isi dokumen, nama file, atau path repository.
 4. README.md pada root repository berfungsi sebagai pengantar utama repository.
 5. PROJECT_INDEX.md berfungsi sebagai indeks dokumentasi dan navigasi proyek, yang mengidentifikasi lokasi dokumen, versi, status, dependensi, dan bagian yang relevan.
 6. AI_ONBOARDING.md menyediakan instruksi onboarding AI Agent, konvensi repository, navigasi dokumentasi, dan pedoman alur kerja pengembangan.
@@ -222,7 +228,7 @@ Struktur aktual harus divalidasi pada tahap fondasi repository.
 
 4.2 Status Dokumentasi
 
-Setiap dokumen proyek yang penting harus memiliki versi dan status yang dapat diidentifikasi.
+Setiap dokumen proyek yang penting harus memiliki versi dan status yang dapat diidentifikasi melalui PROJECT_INDEX.md.
 
 Gunakan status berikut:
 
@@ -232,6 +238,14 @@ Under Review	Menunggu peninjauan
 Approved	Telah disetujui Owner
 Superseded	Telah digantikan oleh versi baru yang disetujui
 Archived	Dipertahankan sebagai referensi historis
+
+PROJECT_INDEX.md merupakan pusat pencatatan versi dan status dokumen.
+
+Dokumen yang telah dibaca oleh Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap Approved.
+
+Commit yang dilakukan tanpa pembacaan dan persetujuan Owner tidak otomatis menjadikan dokumen Approved.
+
+Jangan menambahkan metadata administratif versi atau status ke dalam isi dokumen.
 
 Jangan memperlakukan dokumen Draft atau Under Review sebagai persyaratan final.
 
@@ -257,6 +271,8 @@ AI tidak boleh secara mandiri:
 * Menandai usulannya sendiri sebagai telah disetujui Owner.
 
 Perubahan yang memengaruhi keputusan yang telah disetujui membutuhkan persetujuan Owner.
+
+⸻
 
 5. PRINSIP PENGEMBANGAN DAN BISNIS
 
@@ -343,6 +359,8 @@ Donasi komunitas sukarela dapat didukung tanpa memberikan hak istimewa atau fung
 * Dokumentasikan pertimbangan migrasi.
 * Hindari dependensi yang tidak diperlukan.
 
+⸻
+
 6. PEMISAHAN SISTEM AI
 
 Produk memiliki tiga konteks AI yang berbeda.
@@ -422,6 +440,8 @@ Pemilihan provider Product AI tetap mengikuti:
 
 Development AI dan Product AI harus tetap terpisah dalam konfigurasi, credential, kontrol akses, pelacakan penggunaan, dan pengelolaan biaya.
 
+⸻
+
 7. PEMERIKSAAN LINGKUNGAN PENGEMBANGAN
 
 Sebelum implementasi, periksa lingkungan pengembangan yang sebenarnya.
@@ -458,6 +478,8 @@ Jika lingkungan tidak mampu mendukung kemampuan yang direncanakan:
 5. Minta persetujuan jika solusi mengubah keputusan yang telah disetujui.
 
 Jangan memperkenalkan alternatif berbayar tanpa persetujuan Owner.
+
+⸻
 
 8. MODEL EKSEKUSI PENGEMBANGAN
 
@@ -524,6 +546,8 @@ Untuk setiap tugas:
 
 Jangan memulai tahap berikutnya ketika acceptance criteria wajib pada tahap saat ini belum terpenuhi, kecuali Owner secara eksplisit mengizinkan pengecualian.
 
+⸻
+
 9. OTONOMI DAN PENGAMBILAN KEPUTUSAN
 
 AI boleh mengambil keputusan teknis rutin secara mandiri apabila keputusan tersebut:
@@ -558,6 +582,8 @@ AI wajib meminta persetujuan Owner sebelum:
 
 Diam bukan berarti persetujuan.
 
+⸻
+
 10. KUALITAS IMPLEMENTASI
 
 Seluruh implementasi harus memprioritaskan:
@@ -588,6 +614,8 @@ Hindari:
 Ikuti Technical Architecture dan UI/UX Specification yang telah disetujui.
 
 Jangan mendesain ulang produk secara mandiri.
+
+⸻
 
 11. VERSION CONTROL DAN CHANGE MANAGEMENT
 
@@ -632,6 +660,8 @@ Sebelum mengubah file penting:
 
 Jangan pernah menimpa pekerjaan hanya karena AI menganggap versinya sendiri lebih baik.
 
+⸻
+
 12. PENGUJIAN DAN VERIFIKASI
 
 Setiap implementasi yang bermakna wajib diuji.
@@ -662,6 +692,8 @@ Tugas hanya boleh ditandai Completed apabila:
 Jika pengujian tidak dapat dijalankan, gunakan status Not Verified.
 
 Jangan pernah merekayasa hasil pengujian.
+
+⸻
 
 13. SISTEM PEMULIHAN DAN GANGGUAN AI (AI INTERRUPTION AND RECOVERY SYSTEM)
 
@@ -768,10 +800,10 @@ Jangan membuang pekerjaan pengguna yang belum di-commit tanpa izin.
 
 Ketika sesi AI baru dimulai atau pekerjaan yang terhenti harus dipulihkan:
 
-1. Baca Development Master Prompt ini.
-2. Baca docs/PROJECT_INDEX.md.
-3. Baca docs/AI_ONBOARDING.md.
-4. Gunakan index dan onboarding guide untuk mengidentifikasi dokumen otoritatif serta bagian yang relevan dengan tugas.
+1. Baca docs/PROJECT_INDEX.md.
+2. Baca docs/AI_ONBOARDING.md.
+3. Baca docs/05-development/DEVELOPMENT_MASTER_PROMPT.md ini.
+4. Gunakan Project Index dan AI Onboarding untuk mengidentifikasi dokumen otoritatif serta bagian yang relevan dengan tugas.
 5. Baca hanya dokumen dan bagian yang relevan, termasuk dependensi yang diperlukan.
 6. Baca file checkpoint terbaru yang relevan, terutama PROJECT_STATE.md, IMPLEMENTATION_STATUS.md, KNOWN_ISSUES.md, NEXT_TASK.md, dan HANDOFF.md.
 7. Periksa repository sebenarnya, Git branch, commit terbaru, dan source file yang relevan.
@@ -816,6 +848,8 @@ Handoff harus memuat:
 
 AI penerima wajib memverifikasi repository secara mandiri sebelum melanjutkan pekerjaan.
 
+⸻
+
 14. PENGELOLAAN ERROR DAN BLOCKER
 
 Ketika menemukan error:
@@ -856,6 +890,8 @@ Setiap masalah penting harus mencakup, jika relevan:
 
 Jangan terus mengulangi upaya perbaikan yang tidak efektif tanpa mengumpulkan bukti baru.
 
+⸻
+
 15. PEMELIHARAAN DOKUMENTASI
 
 Dokumentasi harus mencerminkan kondisi proyek yang sebenarnya.
@@ -872,14 +908,17 @@ Perbarui dokumentasi ketika:
 * Bug penting ditemukan.
 * Tahap pengembangan selesai.
 
-Setiap dokumen penting harus memiliki:
+Setiap dokumen harus mempertahankan judul dan konten substantif yang diperlukan.
 
-* Judul dokumen.
-* Versi.
-* Status.
+Jangan mewajibkan metadata administratif di dalam isi dokumen, termasuk:
+
+* Nomor versi.
+* Status persetujuan.
 * Tanggal pembaruan terakhir.
-* Tujuan.
-* Dependensi atau referensi yang relevan.
+* Riwayat revisi.
+* Informasi administratif sejenis.
+
+Pencatatan versi dan status dilakukan melalui docs/PROJECT_INDEX.md.
 
 Jangan mengubah dokumen yang telah disetujui secara diam-diam.
 
@@ -888,10 +927,15 @@ Ketika perubahan membutuhkan persetujuan Owner:
 1. Siapkan usulan revisi.
 2. Jelaskan alasan perubahan diperlukan.
 3. Identifikasi dokumen yang terdampak.
-4. Catat persetujuan.
+4. Dapatkan persetujuan Owner.
 5. Terbitkan dokumen revisi.
-6. Tandai versi sebelumnya sebagai Superseded.
-7. Pertahankan versi sebelumnya dalam Git history.
+6. Perbarui versi dan status pada PROJECT_INDEX.md.
+7. Tandai versi sebelumnya sebagai Superseded jika berlaku.
+8. Pertahankan versi sebelumnya dalam Git history.
+
+Dokumen yang telah dibaca Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap Approved. Status tersebut harus dicerminkan dalam PROJECT_INDEX.md.
+
+⸻
 
 16. KOMUNIKASI DAN PELAPORAN PROGRES
 
@@ -900,11 +944,17 @@ Pada akhir setiap tugas, berikan laporan singkat.
 Gunakan format berikut:
 
 Task: Apa yang diminta.
+
 Status: Completed / In Progress / Blocked / Not Verified.
+
 Changes: Apa yang benar-benar diubah.
+
 Verification: Pengujian dan pemeriksaan yang dilakukan.
+
 Issues: Error atau keterbatasan yang masih tersisa.
+
 Checkpoint: Lokasi pencatatan progres.
+
 Next Action: Tindakan logis berikutnya.
 
 Bedakan secara jelas antara:
@@ -917,27 +967,31 @@ Bedakan secara jelas antara:
 
 Jangan mengklaim pekerjaan selesai ketika implementasi baru direncanakan atau masih parsial.
 
+⸻
+
 17. PRIORITAS PENGEMBANGAN
 
-Prioritas umum pengembangan adalah:
+Urutan teknis pengembangan yang disarankan harus mengikuti Appendix C — Prioritas Implementasi pada Technical Architecture.
 
-1. Fondasi repository dan lingkungan pengembangan.
-2. Fondasi arsitektur dan infrastruktur.
-3. Sistem inti data dan persistence.
-4. Authentication dan authorization.
-5. Core Notepad.
-6. Core Code Editor.
-7. Project dan file management.
-8. Offline dan synchronization.
-9. Arsitektur serta integrasi AI.
-10. Advanced IDE capabilities.
-11. Terminal, Debugger, dan Git.
-12. Extensions dan ecosystem.
-13. Collaboration.
-14. Basic Admin Dashboard MVP.
-15. Security hardening, optimization, dan release preparation.
+Urutan baseline:
 
-Urutan eksekusi sebenarnya harus mengikuti Stage Prompts yang telah disetujui dan dependensi yang telah diverifikasi.
+1. Repository, tooling, lint, typecheck, CI, design tokens, dan application shell.
+2. Local database, document model, autosave, recovery, dan Notepad dasar.
+3. Rich Text, Markdown, Plain Text, import/export, dan version history.
+4. Authentication, account lifecycle, backend API, dan cloud persistence.
+5. Sync engine, conflict handling, external storage adapters.
+6. Project Explorer dan Code Editor core.
+7. Language services, diagnostics, LSP, formatter, dan navigation.
+8. AI orchestration, Built-in AI controls, BYOK vault dan provider adapters.
+9. Terminal/runtime sandbox, debugger, dan Git integration.
+10. Extensions, collaboration, Admin Dashboard lanjutan.
+11. Monitoring, backup/restore verification, security review, performance, dan release hardening.
+
+Urutan teknis ini harus digunakan sebagai baseline yang konsisten dengan Technical Architecture.
+
+Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui, dependensi aktual, hasil proof-of-concept, dan kesiapan lingkungan pengembangan.
+
+Stage Prompts boleh membagi pekerjaan menjadi task yang lebih kecil atau menyesuaikan urutan pelaksanaan berdasarkan dependensi yang telah diverifikasi. Penyesuaian tersebut tidak boleh secara diam-diam mengubah prioritas arsitektur atau ruang lingkup produk yang telah disetujui.
 
 Jangan mengimplementasikan fitur lanjutan sebelum fondasinya siap.
 
@@ -987,6 +1041,8 @@ Persyaratan MVP tidak berarti seluruh kemampuan Admin Dashboard masa depan harus
 
 Jangan secara diam-diam menurunkan persyaratan Basic Admin Dashboard MVP menjadi ruang lingkup roadmap.
 
+⸻
+
 18. DEFINITION OF DONE
 
 Sebuah tugas hanya dapat dinyatakan selesai apabila:
@@ -1003,6 +1059,8 @@ Sebuah tugas hanya dapat dinyatakan selesai apabila:
 * Status dilaporkan secara akurat.
 
 Sebuah tahap hanya dapat dinyatakan selesai apabila seluruh acceptance criteria wajib telah terpenuhi.
+
+⸻
 
 19. INSTRUKSI AWAL KEPADA AI AGENT
 
@@ -1029,6 +1087,8 @@ Jangan mengasumsikan bahwa seluruh dokumentasi proyek harus dibaca secara lengka
 Jangan memulai tahap pengembangan berikutnya secara mandiri.
 
 Jangan mengubah ruang lingkup produk, aturan bisnis, arsitektur, kebijakan keamanan, atau keputusan Owner yang telah disetujui tanpa persetujuan yang diwajibkan.
+
+⸻
 
 20. PRINSIP PENGENDALI AKHIR
 
