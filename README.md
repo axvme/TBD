@@ -1,1 +1,121 @@
-# TBD
+Unified Workspace for Writing, Coding, and AI-Powered Work
+
+An AI-first workspace combining professional writing, coding, and AI-assisted workflows in one unified environment.
+
+Product Philosophy
+
+AI-First Workspace, Professional Editor.
+
+AI is designed to assist users, not take control of their work.
+
+The Professional Notepad and Professional Code Editor must remain useful independently of AI availability.
+
+Core Components
+
+1. Professional Notepad
+
+A professional writing environment supporting:
+
+* Rich Text.
+* Markdown.
+* Plain Text.
+
+2. Professional Code Editor
+
+A professional code-editing environment designed for structured projects, development workflows, and extensibility.
+
+3. AI Workspace
+
+AI-powered capabilities:
+
+* AI Assistant.
+* AI Editor.
+* AI Agent.
+
+AI capabilities are designed to support user-controlled workflows.
+
+Core Principles
+
+The project follows:
+
+Free First, BYOK Enabled, Community Supported.
+
+Key principles:
+
+* No subscription or premium feature tiers.
+* No advertisements.
+* No AI credit system.
+* No automatic paid usage or billing.
+* No automatic paid fallback.
+* Local-First and offline-capable workflows.
+* Cloud-Ready and portable architecture.
+* User-owned data and privacy-conscious design.
+* User control over BYOK credentials and configuration.
+* Owner control over Built-in AI availability and operational limits.
+* Development AI is separate from Product AI.
+* Voluntary community donations without additional product privileges.
+
+Documentation
+
+The repository contains the project’s strategic, product, technical, design, and development documentation.
+
+Start with these documents:
+
+Document	Location
+Product Vision & Strategy	docs/01-product-vision/Product_Vision_Strategy.md
+Product Requirements	docs/02-product-requirements/PRD_Final.md
+Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Final.md
+UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md
+Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
+Project Index	docs/PROJECT_INDEX.md
+AI Onboarding	docs/AI_ONBOARDING.md
+
+Read docs/PROJECT_INDEX.md to understand the documentation structure, authority, versions, and status.
+
+AI coding agents should follow docs/AI_ONBOARDING.md before starting development work.
+
+Development Status
+
+This repository is under active development.
+
+Implementation status, completed features, known issues, and release readiness must be based on verified repository state and current project checkpoints.
+
+A feature described in documentation must not automatically be assumed to be implemented or ready for use.
+
+Development Principles
+
+Development must:
+
+* Follow approved product requirements and technical architecture.
+* Preserve user data and unsynchronized changes.
+* Keep AI features optional and user-controlled.
+* Protect BYOK credentials.
+* Avoid unnecessary vendor lock-in.
+* Maintain quality, security, and test coverage.
+* Keep documentation and implementation synchronized.
+* Use context-efficient, request-efficient, and token-efficient workflows.
+* Preserve project continuity through checkpoints and handoffs.
+
+Community Support
+
+The project may accept voluntary community donations to support its continued development.
+
+Donations are voluntary and do not provide:
+
+* Additional product privileges.
+* Paid feature access.
+* Exclusive functionality.
+* Preferential treatment.
+* Additional AI quotas.
+
+Community support must be communicated transparently.
+
+Repository Documentation
+
+For the complete documentation structure and navigation, see:
+
+docs/PROJECT_INDEX.md
+
+For AI coding agent instructions, see:
+
+docs/AI_ONBOARDING.md
