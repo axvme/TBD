@@ -1,10 +1,10 @@
 # Stage 05 — Basic E2EE Collaboration
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan permission/key protocol disetujui secara eksplisit.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 
-Menghadirkan Basic Collaboration yang wajib tersedia tanpa menundanya demi advanced simultaneous editing. Memerlukan E2EE/key envelopes Stage 03, sync contracts Stage 04, serta desain invite/permission/revocation yang telah disetujui.
+Menghadirkan Basic Collaboration yang wajib tersedia tanpa menundanya demi advanced simultaneous editing. Memerlukan E2EE/key envelopes Stage 03, sync contracts Stage 04, serta desain invite/permission/revocation yang difinalisasi pada tahap desain sebelumnya.
 
 ## Baca terlebih dahulu
 
@@ -33,4 +33,4 @@ Invite lifecycle/recipient binding berfungsi; roles diterapkan di server; IDOR/e
 
 ## Kondisi penghentian dan persetujuan
 
-Hentikan pekerjaan jika terdapat akses konten/key tanpa izin, Viewer dapat menulis, Editor dapat keluar dari scope, klaim revocation tidak benar, atau rotation gagal. Memerlukan persetujuan Owner atas stage dan permission/revocation ADR serta independent security review. Public links, role baru, commit, merge, dan deployment memerlukan persetujuan terpisah.
+Hentikan pekerjaan jika terdapat akses konten/key tanpa izin, Viewer dapat menulis, Editor dapat keluar dari scope, klaim revocation tidak benar, atau rotation gagal. Pemberian prompt ini mengotorisasi pelaksanaan Stage 05 setelah E2EE/sync dependency dan security review gate terpenuhi. Perubahan role/scope atau arsitektur fundamental di luar baseline harus dieskalasikan. Public links, role baru, commit, merge, dan deployment memerlukan persetujuan terpisah.

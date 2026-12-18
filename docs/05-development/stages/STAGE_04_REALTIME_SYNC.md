@@ -1,10 +1,10 @@
 # Stage 04 — Encrypted Real-Time Sync, Offline Queue, dan Recovery
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 
-Menghadirkan sync lintas perangkat untuk akun yang sama dengan tetap menjaga local-first editing, E2EE, pekerjaan offline, dan integritas conflict. Memerlukan local persistence Stage 01, E2EE interfaces Stage 03, serta sync/version/concurrency/metadata contracts yang telah disetujui.
+Menghadirkan sync lintas perangkat untuk akun yang sama dengan tetap menjaga local-first editing, E2EE, pekerjaan offline, dan integritas conflict. Memerlukan local persistence Stage 01, E2EE interfaces Stage 03, serta sync/version/concurrency/metadata contracts yang difinalisasi pada tahap desain sebelumnya.
 
 ## Baca terlebih dahulu
 
@@ -28,4 +28,4 @@ Multi-device sync berjalan benar; pekerjaan offline tetap tersedia setelah resta
 
 ## Kondisi penghentian dan persetujuan
 
-Hentikan pekerjaan jika terjadi local operation yang hilang, false acknowledgement, conflict yang tertimpa, distribusi key tanpa izin, atau version mismatch. Persetujuan Owner atas stage dan sync ADR wajib diperoleh; migrations, paid infrastructure, commit, merge, dan deployment memerlukan persetujuan terpisah.
+Hentikan pekerjaan jika terjadi local operation yang hilang, false acknowledgement, conflict yang tertimpa, distribusi key tanpa izin, atau version mismatch. Pemberian prompt ini mengotorisasi pelaksanaan Stage 04 setelah dependency E2EE terpenuhi. Perubahan arsitektur fundamental, migrations destruktif, paid infrastructure, commit/push bila belum diotorisasi, merge, dan deployment tetap memerlukan otorisasi terpisah.

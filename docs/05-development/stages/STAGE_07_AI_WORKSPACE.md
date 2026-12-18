@@ -4,7 +4,7 @@
 
 ## Tujuan dan prasyarat
 
-Mengimplementasikan AI Assistant, AI Editor, dan AI Agent dengan kendali pengguna, E2EE boundary, pemisahan Built-in AI/BYOK, serta transparansi biaya. Memerlukan AI consent boundary Stage 03 dan provider/privacy/cost contracts yang telah disetujui.
+Mengimplementasikan AI Assistant, AI Editor, dan AI Agent dengan kendali pengguna, E2EE boundary, pemisahan Built-in AI/BYOK, serta transparansi biaya. Memerlukan AI consent boundary Stage 03 dan provider/privacy/cost contracts yang difinalisasi pada tahap desain sebelumnya.
 
 ## Baca terlebih dahulu
 
@@ -33,4 +33,4 @@ AI roles mematuhi permissions; Built-in AI/BYOK terpisah; BYOK secrets tetap pri
 
 ## Kondisi penghentian dan persetujuan
 
-Hentikan pekerjaan jika terjadi plaintext leakage, BYOK exposure, paid request/fallback tanpa persetujuan, tool execution tanpa izin, atau perubahan dokumen secara diam-diam. Persetujuan Owner atas stage/provider/cost scope wajib diperoleh; paid APIs, accounts, commit, merge, dan deployment memerlukan persetujuan terpisah.
+Hentikan pekerjaan jika terjadi plaintext leakage, BYOK exposure, paid request/fallback tanpa persetujuan, tool execution tanpa izin, atau perubahan dokumen secara diam-diam. Pemberian prompt ini mengotorisasi pelaksanaan Stage 07 pada provider/cost scope yang telah dikonfigurasi dan disetujui oleh pemilik layanan terkait. Paid APIs/accounts, perubahan biaya, commit/push bila belum diotorisasi, merge, dan deployment memerlukan otorisasi terpisah.

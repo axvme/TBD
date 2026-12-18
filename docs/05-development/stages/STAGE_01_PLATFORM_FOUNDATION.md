@@ -1,10 +1,10 @@
 # Stage 01 — Fondasi Aplikasi dan Platform Local-First
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 
-Membangun fondasi minimal responsive web application dan batas modular. Memerlukan penerimaan Stage 00, persetujuan keputusan architecture/stack, branch yang diizinkan, serta ruang lingkup akses tulis yang jelas.
+Membangun fondasi minimal responsive web application dan batas modular. Memerlukan penerimaan Stage 00, baseline architecture/stack pada Technical Architecture, branch yang diizinkan, serta ruang lingkup akses tulis yang jelas.
 
 ## Baca terlebih dahulu
 

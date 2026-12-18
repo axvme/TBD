@@ -4,7 +4,7 @@
 Run Stage 00 using the prepared prompt:
 `docs/05-development/stages/STAGE_00_FOUNDATION_AND_DECISIONS.md`.
 
-Owner operates Freebuff by pasting the prompt into the coding agent on the authorized working branch. No separate approval is needed for this prepared validation/planning stage or for routine technical/documentation decisions within its scope.
+Owner operates Freebuff by pasting the prompt into the coding agent on the authorized working branch. The Stage 00 prompt itself is the execution instruction for this validation/planning stage. No separate document or routine technical decision approval is required.
 
 ## Stage 00 scope
 Validation and planning only. Do not implement application source, change dependencies/runtime configuration/schema/user data, commit, push, create PR, merge, deploy, register OAuth apps, or use paid services.

@@ -1,10 +1,10 @@
 # Stage 03 — End-to-End Encryption dan Siklus Key
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan cryptographic ADR disetujui secara eksplisit.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 
-Mengimplementasikan dan memverifikasi secara independen E2EE di sisi client untuk setiap jenis konten wajib MVP. Memerlukan Stage 00 telah diterima, crypto protocol/library ADR yang disetujui, threat model, metadata inventory, desain identity/device dan recovery, serta independent security review.
+Mengimplementasikan dan memverifikasi secara independen E2EE di sisi client untuk setiap jenis konten wajib MVP. Memerlukan Stage 00 telah diterima, crypto protocol/library ADR yang difinalisasi berdasarkan Stage 00 dan ditinjau secara independen, threat model, metadata inventory, desain identity/device dan recovery, serta independent security review.
 
 ## Baca terlebih dahulu
 
@@ -33,4 +33,4 @@ Semua konten dalam cakupan dienkripsi sebelum cloud persistence/sync; tidak ada 
 
 ## Kondisi penghentian dan persetujuan
 
-Setiap key exposure, plaintext leakage, unauthenticated ciphertext, recovery bypass, data loss, atau temuan critical dari review yang belum diselesaikan harus menghentikan pekerjaan. Jangan berimprovisasi dalam cryptography. Memerlukan persetujuan Owner atas ADR dan stage serta independent security review. Destructive migrations, paid services, commit, merge, dan deployment memerlukan persetujuan terpisah.
+Setiap key exposure, plaintext leakage, unauthenticated ciphertext, recovery bypass, data loss, atau temuan critical dari review yang belum diselesaikan harus menghentikan pekerjaan. Jangan berimprovisasi dalam cryptography. Pemberian prompt ini mengotorisasi pelaksanaan Stage 03 sesuai ruang lingkupnya. Crypto design wajib melalui independent security review sebelum acceptance; perubahan arsitektur fundamental dan layanan berbayar tetap memerlukan keputusan/otorisasi Owner. Destructive migrations, paid services, commit, merge, dan deployment memerlukan persetujuan terpisah.

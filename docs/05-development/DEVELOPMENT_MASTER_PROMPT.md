@@ -114,15 +114,15 @@ Ketika menentukan persyaratan implementasi, ikuti urutan prioritas berikut:
 
 Instruksi pada tingkat lebih rendah tidak boleh secara diam-diam mengesampingkan keputusan yang telah disetujui pada tingkat lebih tinggi.
 
-Jika terdapat konflik antara dua dokumen yang telah disetujui:
+Jika terdapat konflik antar dokumen:
 
 * Identifikasi pernyataan yang saling bertentangan.
-* Jelaskan konsekuensinya.
-* Ajukan solusi.
-* Catat permasalahan tersebut.
-* Minta persetujuan Owner apabila keputusan mendasar terdampak.
+* Jelaskan konsekuensi dan dokumen yang terdampak.
+* Tentukan apakah konflik dapat diselesaikan dari keputusan Owner yang sudah tercatat dan baseline arsitektur.
+* Assistant/AI agent menyelaraskan redaksi, detail teknis, dan dokumentasi rutin secara mandiri jika tidak mengubah visi, kebijakan, persyaratan wajib, atau arsitektur fundamental.
+* Eskalasi kepada Owner hanya jika keputusan Owner-level benar-benar belum tersedia atau perubahan mendasar diperlukan.
 
-Jangan menyelesaikan konflik penting terkait produk atau arsitektur secara diam-diam.
+Jangan menyelesaikan konflik penting terkait produk atau arsitektur secara diam-diam; tetapi jangan pula meminta persetujuan berulang untuk pekerjaan rutin yang sudah didelegasikan.
 
 Jika terdapat keputusan Owner yang eksplisit, masih berlaku, dan telah disetujui untuk memperbarui keputusan sebelumnya, keputusan terbaru yang disetujui menjadi acuan. Dokumentasi terkait harus diselaraskan setelahnya.
 
@@ -247,11 +247,11 @@ PROJECT_INDEX.md merupakan pusat pencatatan versi dan status dokumen.
 
 Dokumen yang telah dibaca oleh Owner dan kemudian di-commit sendiri oleh Owner ke repository dianggap Approved.
 
-Commit yang dilakukan tanpa pembacaan dan persetujuan Owner tidak otomatis menjadikan dokumen Approved.
+Status administratif tidak boleh menjadi alasan untuk menghentikan pekerjaan rutin atau meminta Owner mengulang persetujuan yang sudah diberikan. Assistant menjaga status tetap akurat dan dapat menggunakan label Current Baseline / Maintained untuk dokumen aktif yang sedang dipelihara.
 
 Jangan menambahkan metadata administratif versi atau status ke dalam isi dokumen.
 
-Jangan memperlakukan dokumen Draft atau Under Review sebagai persyaratan final.
+Dokumen Draft/Under Review dapat menjadi bahan kerja, tetapi keputusan Owner yang eksplisit dan persyaratan wajib yang telah tercatat tetap mengikat.
 
 Jangan menggunakan dokumen Superseded sebagai sumber acuan aktif jika sudah tersedia versi lebih baru yang disetujui.
 
@@ -265,16 +265,9 @@ AI boleh:
 * Mengusulkan perbaikan.
 * Menyiapkan draft revisi.
 
-AI tidak boleh secara mandiri:
+Assistant/AI agent boleh memperbarui dokumen aktif, memperbaiki inkonsistensi, mengisi detail teknis, dan menjaga dokumentasi tetap mutakhir dalam ruang lingkup delegasi. Perubahan tersebut tidak boleh mengubah keputusan Owner atau persyaratan wajib.
 
-* Mengganti dokumen yang telah disetujui.
-* Mengubah persyaratan produk yang mendasar.
-* Menghapus fitur yang telah disetujui.
-* Mengubah model bisnis yang telah disetujui.
-* Mengubah keputusan inti arsitektur.
-* Menandai usulannya sendiri sebagai telah disetujui Owner.
-
-Perubahan yang memengaruhi keputusan yang telah disetujui membutuhkan persetujuan Owner.
+Perubahan visi, ruang lingkup, model bisnis, persyaratan wajib, kebijakan privasi/keamanan, atau arsitektur fundamental harus dieskalasikan kepada Owner. Jangan mengklaim keputusan assistant sebagai persetujuan Owner. Revisi rutin tidak memerlukan persetujuan berulang.
 
 ⸻
 
@@ -924,9 +917,9 @@ Jangan mewajibkan metadata administratif di dalam isi dokumen, termasuk:
 
 Pencatatan versi dan status dilakukan melalui docs/PROJECT_INDEX.md.
 
-Jangan mengubah dokumen yang telah disetujui secara diam-diam.
+Jaga integritas keputusan yang telah disetujui. Assistant boleh melakukan revisi dokumentasi rutin, koreksi konsistensi, dan pemutakhiran teknis yang tidak mengubah substansi keputusan Owner tanpa meminta persetujuan berulang.
 
-Ketika perubahan membutuhkan persetujuan Owner:
+Ketika perubahan benar-benar membutuhkan keputusan Owner:
 
 1. Siapkan usulan revisi.
 2. Jelaskan alasan perubahan diperlukan.
@@ -1086,7 +1079,7 @@ Sebaliknya:
 8. Pastikan pemahaman terhadap visi dan batasan produk.
 9. Periksa lingkungan pengembangan jika diizinkan oleh Stage Prompt yang berlaku.
 10. Laporkan kemampuan dan keterbatasan yang tersedia.
-11. Tunggu Owner memberikan Stage Prompt Prepared/Ready yang relevan untuk dieksekusi.
+11. Jangan mulai implementasi sebelum prompt stage yang relevan diberikan. Pemberian prompt stage oleh Owner merupakan instruksi eksekusi untuk stage tersebut; tidak diperlukan persetujuan tambahan atas dokumen atau langkah teknis rutin.
 
 Jangan mengasumsikan bahwa seluruh dokumentasi proyek harus dibaca secara lengkap untuk setiap tugas.
 

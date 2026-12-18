@@ -4,7 +4,7 @@
 
 ## Tujuan dan prasyarat
 
-Mengimplementasikan Google Drive, OneDrive, Dropbox, dan Nextcloud dengan kedua mode yang diwajibkan. Memerlukan provider feasibility Stage 00, batas E2EE Stage 03, adapters/OAuth/token design yang disetujui, serta test environments. App registrations atau paid accounts memerlukan persetujuan terpisah.
+Mengimplementasikan Google Drive, OneDrive, Dropbox, dan Nextcloud dengan kedua mode yang diwajibkan. Memerlukan provider feasibility Stage 00, batas E2EE Stage 03, adapter/OAuth/token design yang difinalisasi; app registration tetap memerlukan otorisasi terpisah, serta test environments. App registrations atau paid accounts memerlukan persetujuan terpisah.
 
 ## Baca terlebih dahulu
 
@@ -36,4 +36,4 @@ Tersedia capability matrix terpisah yang telah diverifikasi dan live evidence un
 
 ## Kondisi penghentian dan persetujuan
 
-Jika suatu provider tidak dapat mendukung salah satu mode wajib dengan aman, dokumentasikan batasan secara tepat dan minta keputusan Owner; jangan diam-diam menghapus persyaratan atau mengklaim dukungan. Tidak boleh melakukan paid upgrade/app registration tanpa persetujuan. Persetujuan Owner atas Stage 06 dan OAuth scopes wajib diperoleh; commit, merge, deployment, dan paid services memerlukan persetujuan terpisah.
+Jika suatu provider tidak dapat mendukung salah satu mode wajib dengan aman, dokumentasikan batasan secara tepat dan minta keputusan Owner; jangan diam-diam menghapus persyaratan atau mengklaim dukungan. Tidak boleh melakukan paid upgrade/app registration tanpa persetujuan. Pemberian prompt ini mengotorisasi desain dan implementasi Stage 06 dalam lingkungan yang telah tersedia. OAuth/app registration, paid accounts/services, commit/push bila belum diotorisasi, merge, dan deployment tetap memerlukan otorisasi terpisah.

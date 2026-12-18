@@ -1,6 +1,6 @@
 # Stage 08 — Basic Admin Dashboard, QA Terintegrasi, dan Kesiapan Release
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan release scope disetujui.
+**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini dan release scope dan target deployment telah ditetapkan; deployment tetap memerlukan otorisasi terpisah.
 
 ## Tujuan dan prasyarat
 
@@ -29,4 +29,4 @@ Batas Admin diterapkan dan terverifikasi; BYOK/private plaintext tidak dapat dia
 
 ## Kondisi penghentian dan persetujuan
 
-Setiap critical finding, bukti provider yang tidak lengkap, plaintext/key leakage, data loss, rollback gagal, billing tanpa persetujuan, atau production config yang belum diketahui akan memblokir release. Persetujuan Owner atas stage dan explicit deployment approval wajib diperoleh. Paid infra, domain/DNS, migrations, merge, dan public launch memerlukan persetujuan terpisah.
+Setiap critical finding, bukti provider yang tidak lengkap, plaintext/key leakage, data loss, rollback gagal, billing tanpa persetujuan, atau production config yang belum diketahui akan memblokir release. Pemberian prompt ini mengotorisasi pelaksanaan Stage 08 untuk QA, Admin Dashboard, dan release-readiness assessment; rekomendasi release bukan izin deployment. Explicit deployment approval tetap wajib. Paid infra, domain/DNS, migrations, merge, dan public launch memerlukan persetujuan terpisah.

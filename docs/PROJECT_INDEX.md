@@ -27,13 +27,13 @@ Persetujuan/tindakan terpisah tetap berlaku untuk layanan berbayar/billing/upgra
 
 | Dokumen | Path Kanonis | Versi | Status |
 |---|---|---:|---|
-| Product Vision & Strategy | docs/01-product-vision/Product_Vision_Strategy.md | 1.5 | Under Review |
-| Product Requirements Document | docs/02-product-requirements/PRD_Final.md | 1.4 | Under Review |
-| Technical Architecture | docs/03-technical-architecture/Technical_Architecture_Final.md | 1.2 | Approved |
-| UI/UX Specification | docs/04-ui-ux/UI_UX_Specification_Final.md | 1.3 | Under Review |
-| Development Master Prompt | docs/05-development/DEVELOPMENT_MASTER_PROMPT.md | 1.2 | Under Review |
+| Product Vision & Strategy | docs/01-product-vision/Product_Vision_Strategy.md | 1.5 | Current Baseline — Maintained |
+| Product Requirements Document | docs/02-product-requirements/PRD_Final.md | 1.4 | Current Baseline — Maintained |
+| Technical Architecture | docs/03-technical-architecture/Technical_Architecture_Final.md | 1.2 | Owner-Approved Baseline — Maintained |
+| UI/UX Specification | docs/04-ui-ux/UI_UX_Specification_Final.md | 1.3 | Current Baseline — Maintained |
+| Development Master Prompt | docs/05-development/DEVELOPMENT_MASTER_PROMPT.md | 1.2 | Current Baseline — Maintained |
 
-PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status dokumen tidak boleh digunakan untuk meminta Owner mengulang persetujuan atas keputusan yang sudah diberikan dalam percakapan atau konteks proyek. Assistant menjaga status administratif tetap akurat dan mengeskalasi hanya keputusan Owner yang benar-benar baru atau berdampak.
+PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status Current Baseline — Maintained berarti dokumen aktif yang menjadi acuan kerja dan dipelihara oleh Assistant; status ini bukan klaim bahwa setiap detail pernah disetujui Owner satu per satu. Status Owner-Approved Baseline hanya digunakan untuk keputusan/dokumen yang memang telah disetujui Owner. Status administratif tidak boleh menghentikan pekerjaan rutin atau meminta persetujuan berulang. Assistant menjaga konsistensi dan mengeskalasi hanya keputusan Owner-level yang benar-benar baru atau berdampak.
 
 4. DOKUMENTASI PENDUKUNG
 
@@ -46,6 +46,7 @@ PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status dokumen tidak bo
 | Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Ready; Stages 01–08 Prepared / Dependency-Gated |
 | AI Onboarding | docs/AI_ONBOARDING.md | Onboarding dan workflow AI Agent | Operational reference |
 | Project Index | docs/PROJECT_INDEX.md | Indeks dokumentasi dan navigasi | Operational reference |
+| Final Cross-Document Audit | docs/10-audit/FINAL_CROSS_DOCUMENT_AUDIT.md | Temuan audit, perbaikan, risiko tersisa, dan batas verifikasi | Current
 
 5. DOKUMENTASI ROOT DAN NAVIGASI
 

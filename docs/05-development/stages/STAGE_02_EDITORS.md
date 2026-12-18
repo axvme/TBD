@@ -1,10 +1,10 @@
 # Stage 02 — Inti Professional Notepad dan Code Editor
 
-**Status:** Draft — Menunggu Persetujuan Owner. **Pelaksanaan:** Dilarang sebelum stage ini disetujui secara eksplisit.
+**Status:** Prepared — Dependency-Gated. Prompt ini menjadi instruksi eksekusi untuk stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan.
 
 ## Tujuan dan prasyarat
 
-Menghadirkan alur inti Notepad Rich Text, Markdown, Plain Text, dan Code Editor yang dapat digunakan tanpa AI serta tetap menjaga data lokal. Memerlukan penerimaan Stage 01 dan persetujuan keputusan editor/file format.
+Menghadirkan alur inti Notepad Rich Text, Markdown, Plain Text, dan Code Editor yang dapat digunakan tanpa AI serta tetap menjaga data lokal. Memerlukan penerimaan Stage 01 dan keputusan editor/file format yang telah ditetapkan dalam PRD dan Technical Architecture.
 
 ## Baca terlebih dahulu
 
@@ -35,4 +35,4 @@ Lakukan tests untuk editing, history, tabs, persistence, import/export, language
 
 ## Persetujuan
 
-Persetujuan Owner diperlukan untuk Stage 02; persetujuan terpisah diperlukan untuk perubahan scope, paid services, commit, merge, dan deployment.
+Pemberian prompt ini mengotorisasi pelaksanaan Stage 02 dalam ruang lingkupnya. Otorisasi terpisah tetap diperlukan untuk perubahan scope Owner-level, paid services, commit/push bila belum diotorisasi, merge, dan deployment.
