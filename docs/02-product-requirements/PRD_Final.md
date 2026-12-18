@@ -1,11 +1,12 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
-## PRD Final v1.0
+## PRD Final v1.2
 
-**Status:** Konsolidasi berdasarkan 18 bagian yang telah disetujui  
-**Tanggal persetujuan:** 18 Desember 2026  
+**Status:** Revisi terarah berdasarkan persetujuan Owner; seluruh 18 bagian awal tetap dipertahankan  
+**Tanggal persetujuan dasar:** 18 Desember 2026  
 **Dokumen acuan:** Product Vision & Strategy — Draft Final 1.3 Approved  
 **Nama produk:** Working Name — TBD  
-**Status nama:** Belum ditetapkan
+**Status nama:** Belum ditetapkan  
+**Riwayat versi:** v1.0 dipertahankan sebagai baseline; v1.1 menambahkan benchmark/kualifikasi model AI, prioritas API/model gratis untuk konteks pengembangan, dan efisiensi pengembangan berbantuan AI; v1.2 memperjelas bahwa preferensi biaya Product AI ditentukan masing-masing pengguna.
 
 ---
 
@@ -333,7 +334,16 @@ Konversi antar-mode dapat dikembangkan sebagai roadmap. Jika konversi berpotensi
 - Perubahan disimpan secara lokal secepat mungkin.
 - Editing tetap dapat dilakukan offline.
 - Sinkronisasi berjalan ketika koneksi tersedia.
-- Status dapat mencakup Saved Locally, Saving, Syncing, Synced, Offline, Sync Error, dan Conflict Detected.
+- Status penyimpanan dan sinkronisasi harus mencerminkan kondisi aktual.
+- Status kanonis meliputi:
+  - Saved Locally.
+  - Saving.
+  - Pending Sync.
+  - Syncing.
+  - Synced.
+  - Sync Error.
+  - Conflict Detected.
+- Offline merupakan kondisi konektivitas, bukan status keberhasilan penyimpanan atau sinkronisasi.
 - Unsynced changes tidak boleh hilang.
 - Konflik harus ditangani tanpa silent overwrite.
 - Version history dan restore harus aman.
@@ -704,6 +714,40 @@ Pengguna dapat mengatur:
 
 Routing mempertimbangkan capability, tool calling, context size, coding suitability, availability, limits, dan prioritas pengguna.
 
+### 9.5.1 AI Model Benchmark & Qualification
+
+Sistem pengelolaan provider dan model AI harus memiliki mekanisme evaluasi dan kualifikasi model berdasarkan kemampuan aktual, bukan hanya nama provider, popularitas, atau klaim pemasaran.
+
+Evaluasi model dapat mencakup:
+- Kualitas dan akurasi jawaban.
+- Kemampuan reasoning dan problem solving.
+- Kemampuan coding, debugging, dan refactoring.
+- Kemampuan tool/function calling.
+- Kemampuan mengikuti instruksi dan menghasilkan structured output.
+- Context window dan kemampuan menangani konteks panjang.
+- Kecepatan respons dan latency.
+- Stabilitas, availability, rate limits, dan reliability.
+- Kebijakan privasi, data retention, dan penggunaan data provider.
+- Biaya penggunaan serta ketersediaan free-tier/API gratis.
+
+Hasil benchmark harus dicatat dan dapat digunakan untuk menentukan kelayakan model berdasarkan jenis pekerjaan. Kualifikasi tidak boleh hanya menghasilkan satu model terbaik untuk seluruh tugas. Model dapat memiliki kategori kelayakan berbeda, misalnya general assistant, coding, reasoning, long-context, dan agent/tool execution.
+
+Hasil evaluasi harus dapat diperbarui ketika provider, model, API, kebijakan, atau kemampuan teknis berubah. Benchmark harus menggunakan metode dan tugas uji yang relevan, mencatat tanggal serta versi model/provider, dan membedakan hasil pengujian internal dari klaim provider.
+
+### 9.5.2 User-Controlled Provider & Model Cost Preference (Product AI)
+
+Pemilihan provider dan model untuk Product AI (AI Assistant, AI Editor, dan AI Agent yang digunakan pengguna) harus mengikuti preferensi dan konfigurasi masing-masing pengguna. Produk tidak boleh memaksakan prioritas API/model gratis maupun berbayar secara global kepada pengguna.
+
+- Pengguna dapat memilih provider/model tertentu atau mengatur preferensi routing, misalnya mengutamakan opsi gratis, mengutamakan model berbayar, memilih manual, atau menggunakan urutan prioritas provider/model yang ditentukan sendiri, sepanjang didukung provider dan konfigurasi produk.
+- Router harus menghormati pilihan eksplisit atau model/provider yang dipatok (pinned) pengguna. Pilihan tersebut tidak boleh diam-diam diganti demi mengejar opsi gratis, performa, atau alasan routing lainnya.
+- Jika pengguna memilih preferensi mengutamakan opsi gratis, sistem harus memeriksa status gratis, kuota, rate limit, context window, kapasitas, dan ketersediaan yang dapat diverifikasi. Jika tidak ada opsi gratis yang memenuhi kebutuhan, sistem harus menjelaskan kondisi tersebut dan tidak beralih ke layanan berbayar tanpa izin yang sesuai.
+- Jika pengguna memilih provider/model berbayar atau preferensi mengutamakan opsi berbayar, penggunaan tetap harus terbatas pada provider yang telah dihubungkan, konfigurasi, batas penggunaan, dan persetujuan biaya yang diberikan pengguna. Preferensi berbayar bukan izin untuk menimbulkan biaya tak terbatas atau biaya baru di luar persetujuan.
+- Sistem tidak boleh melakukan paid fallback, mengganti provider/model ke layanan berbayar, atau menimbulkan biaya tanpa persetujuan eksplisit pengguna.
+- Penggunaan BYOK mengikuti akun, ketentuan, kuota, dan kebijakan biaya provider milik pengguna. Biaya dan penggunaan ditampilkan berdasarkan data provider yang tersedia dan dapat dipercaya; informasi yang tidak tersedia tidak boleh direkayasa.
+- Untuk Built-in AI, pilihan pengguna tetap dibatasi oleh provider/model yang diaktifkan Owner, kuota, budget, dan kontrol operasional yang berlaku. Preferensi pengguna tidak dapat melewati kontrol global Owner.
+
+Ketentuan prioritas API/model gratis untuk Development AI yang digunakan membangun dan memelihara produk merupakan kebijakan terpisah. Ketentuan tersebut tidak boleh diterapkan sebagai kewajiban Free-First pada Product AI pengguna.
+
 ## 9.6 Fallback
 
 - Fallback hanya ke provider yang telah dihubungkan pengguna dan diizinkan.
@@ -793,15 +837,21 @@ Kredensial dan akun eksternal tetap milik pengguna. Hormati OAuth, least privile
 
 ## 10.5 Synchronization & Conflict
 
-Status:
-- Saved Locally.
-- Pending Sync.
-- Syncing.
-- Synced.
-- Sync Failed.
-- Conflict.
+Status penyimpanan dan sinkronisasi menggunakan istilah kanonis berikut:
 
-Konflik harus menyediakan pilihan yang sesuai, seperti mempertahankan local, cloud, kedua salinan, atau manual merge. Tidak boleh silent overwrite.
+- Saved Locally: perubahan telah berhasil disimpan pada perangkat.
+- Saving: proses penyimpanan lokal sedang berlangsung.
+- Pending Sync: perubahan sudah tersimpan secara lokal dan menunggu giliran sinkronisasi.
+- Syncing: proses pengiriman atau penerimaan perubahan sedang berlangsung.
+- Synced: perubahan telah berhasil disinkronkan dengan tujuan penyimpanan.
+- Sync Error: proses sinkronisasi mengalami kegagalan dan membutuhkan penanganan atau percobaan ulang.
+- Conflict Detected: terdapat perubahan yang bertentangan dan membutuhkan resolusi.
+
+Offline merupakan kondisi koneksi yang ditampilkan secara terpisah. Ketika offline, perubahan tetap harus disimpan secara lokal dan dapat berada dalam kondisi Pending Sync.
+
+Konflik harus menyediakan pilihan yang sesuai, seperti mempertahankan local, cloud, kedua salinan, atau manual merge.
+
+Tidak boleh ada silent overwrite atau penghapusan perubahan yang belum berhasil disinkronkan.
 
 ## 10.6 Guest dan Registered User
 
@@ -1331,6 +1381,23 @@ AI coding agent harus:
 
 Definition of Done harus mencakup implementasi, pengujian, review, dokumentasi, dan checkpoint.
 
+### 18.10.1 Context-Efficient, Request-Efficient, Token-Efficient Development
+
+Seluruh proses pengembangan berbantuan AI harus menerapkan prinsip efisiensi konteks, request, dan token tanpa mengurangi kualitas, keamanan, kelengkapan fitur, maupun ketepatan implementasi.
+
+AI coding agent wajib:
+- Mempertahankan dokumentasi proyek secara lengkap dan terstruktur.
+- Membaca hanya dokumen serta bagian dokumentasi yang relevan dengan tugas yang sedang dikerjakan.
+- Menggunakan `PROJECT_INDEX.md` dan `AI_ONBOARDING.md` sebagai panduan awal untuk memahami struktur dan menemukan dokumentasi terkait.
+- Menghindari membaca ulang seluruh repository atau dokumentasi apabila informasi yang diperlukan sudah tersedia dan masih valid.
+- Menggunakan checkpoint dan handoff untuk mempertahankan progres pekerjaan.
+- Menghindari pengulangan analisis, pekerjaan, pengujian, dan pemanggilan tools/API yang hasilnya masih relevan.
+- Menggunakan hasil pekerjaan sebelumnya selama masih valid dan dapat diverifikasi.
+- Meminimalkan penggunaan token, request, dan kuota layanan AI tanpa mengorbankan ketepatan hasil.
+- Mencatat keputusan, perubahan, hasil pengujian, pekerjaan tertunda, dan langkah selanjutnya agar AI lain dapat melanjutkan pekerjaan tanpa memulai dari awal.
+
+Prinsip ini berlaku untuk seluruh tahapan pengembangan dan seluruh AI coding agent yang digunakan. Dokumentasi tetap harus lengkap; efisiensi dicapai melalui pemilihan konteks yang relevan, bukan dengan menghilangkan dokumentasi atau melewatkan verifikasi yang diperlukan.
+
 ## 18.11 Release Quality Gates
 
 Rilis tidak boleh dilanjutkan jika terdapat blocker kritis terkait keamanan, kehilangan data, user isolation, BYOK secrets, atau fungsi utama. Status yang belum diuji harus dinyatakan dengan jelas.
@@ -1772,10 +1839,22 @@ Produk dan setiap rilis harus memenuhi prinsip berikut:
 # 25. Document Approval & Revision History
 
 **Document:** Product Requirements Document  
-**Version:** PRD Final v1.0  
-**Source of truth:** Product Vision & Strategy — Draft Final 1.3 Approved  
-**Approval date for component sections:** 18 December 2026  
+**Current version:** PRD Final v1.2
+**Source of truth:** Product Vision & Strategy — Final 1.3 (Approved)  
+**Approval date for original component sections:** 18 December 2026  
+**Approval of v1.1 targeted additions:** 18 December 2026
+**Approval of v1.2 targeted clarification:** 18 December 2026  
 **Component sections:** 18 sections approved individually.
+
+## 25.1 Revision History
+
+| Version | Status | Changes |
+|---|---|---|
+| v1.0 | Baseline approved | Konsolidasi 18 bagian PRD yang telah disetujui. Dipertahankan sebagai riwayat dan baseline. |
+| v1.1 | Targeted revision approved | Menambahkan AI Model Benchmark & Qualification (9.5.1), prioritas API/model gratis untuk konteks pengembangan, serta Context-Efficient, Request-Efficient, Token-Efficient Development (18.10.1). |
+| v1.2 | Targeted clarification approved | Memperjelas 9.5.2: preferensi biaya dan pilihan provider/model Product AI dikendalikan pengguna; Free-First untuk Development AI tidak menjadi kewajiban global bagi Product AI. Tidak mengubah kebijakan lain. |
+
+## 25.2 Original Component Approval Record
 
 | Part | Section | Approval status |
 |---:|---|---|
@@ -1802,4 +1881,4 @@ Produk dan setiap rilis harus memenuhi prinsip berikut:
 
 ---
 
-**Akhir PRD Final v1.0**
+**Akhir PRD Final v1.2**
