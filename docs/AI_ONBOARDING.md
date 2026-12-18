@@ -308,7 +308,7 @@ BYOK bersifat per pengguna dan dikendalikan oleh masing-masing pengguna.
 
 Pemilihan provider dan model Product AI mengikuti preferensi pengguna serta kontrol sistem yang berlaku.
 
-Pengguna dapat memilih provider dan model gratis maupun berbayar, dengan memperhatikan:
+Pengguna dapat memilih model gratis maupun berbayar, dengan memperhatikan:
 
 * Ketersediaan provider.
 * Kompatibilitas.
@@ -447,11 +447,11 @@ AI Agent penerima harus memverifikasi kondisi repository yang sebenarnya sebelum
 
 12. PROSEDUR PEMULIHAN (RECOVERY PROCEDURE)
 
-Ketika memulai sesi baru atau memulihkan pekerjaan yang terhenti:
+Ketika memulai sesi baru atau memulihkan pekerjaan yang terhenti, AI Agent wajib mengikuti urutan berikut:
 
-1. Baca Development Master Prompt.
-2. Baca docs/PROJECT_INDEX.md.
-3. Baca docs/AI_ONBOARDING.md.
+1. Baca docs/PROJECT_INDEX.md untuk memahami struktur repository, navigasi dokumentasi, dan otoritas dokumen.
+2. Baca docs/AI_ONBOARDING.md untuk memahami aturan onboarding dan alur kerja proyek.
+3. Baca docs/05-development/DEVELOPMENT_MASTER_PROMPT.md untuk memahami instruksi pengembangan.
 4. Identifikasi dokumen otoritatif dan bagian yang relevan dengan tugas.
 5. Baca hanya dokumen tersebut beserta dependensi yang diperlukan.
 6. Baca checkpoint dan handoff relevan yang terbaru.
