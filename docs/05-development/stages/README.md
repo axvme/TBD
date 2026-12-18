@@ -23,14 +23,14 @@ Stage prompts membagi Development Master Prompt menjadi paket pekerjaan dengan b
 | Stage | File | Hasil | Dependensi |
 |---|---|---|---|
 | 00 | STAGE_00_FOUNDATION_AND_DECISIONS.md | Validasi repository/lingkungan, draft ADR, kelayakan biaya/provider, dan rencana implementasi | Persetujuan Owner untuk Stage 00 |
-| 01 | STAGE_01_PLATFORM_FOUNDATION.md | App shell, fondasi auth, local-first persistence, dan batas modul | Keputusan Stage 00 disetujui |
-| 02 | STAGE_02_EDITORS.md | Alur inti Notepad dan Code Editor | Platform/local persistence |
-| 03 | STAGE_03_E2EE.md | Desain E2EE yang telah ditinjau dan seluruh siklus key | Crypto ADR dan independent security review |
-| 04 | STAGE_04_REALTIME_SYNC.md | Encrypted cross-device sync, offline queue, keamanan conflict, backup/version integrity | E2EE primitives dan local data model |
-| 05 | STAGE_05_BASIC_COLLABORATION.md | E2EE sharing, Owner/Editor/Viewer, invitations, revocation, dan rotation | E2EE dan sync contracts |
-| 06 | STAGE_06_EXTERNAL_STORAGE.md | Empat provider adapter, kedua storage mode, dan batasan yang telah diverifikasi | E2EE, adapter contracts, dan kelayakan provider |
-| 07 | STAGE_07_AI_WORKSPACE.md | AI Assistant/Editor/Agent, pemisahan Built-in AI/BYOK, dan consent | E2EE dan AI data-access contracts |
-| 08 | STAGE_08_ADMIN_QA_RELEASE.md | Basic Admin Dashboard, QA/security terintegrasi, serta bukti kesiapan release/rollback | Alur kerja inti MVP dan test environment |
+| 01 | STAGE_01_PLATFORM_FOUNDATION.md | App shell, fondasi auth, local-first persistence, dan batas modul; belum mengirim konten plaintext ke cloud | Keputusan Stage 00 disetujui |
+| 02 | STAGE_02_EDITORS.md | Notepad dan Code Editor core yang bekerja secara lokal, termasuk import/export dan recovery | Platform/local persistence |
+| 03 | STAGE_03_E2EE.md | Desain dan implementasi E2EE beserta seluruh key lifecycle, setelah independent security review | Crypto ADR, local data model, dan independent security review |
+| 04 | STAGE_04_REALTIME_SYNC.md | Encrypted cross-device sync, offline queue, conflict handling, dan recovery/version integrity | E2EE/key lifecycle yang diterima dan local data model |
+| 05 | STAGE_05_BASIC_COLLABORATION.md | Basic E2EE sharing, Owner/Editor/Viewer, invitations, revocation, dan key rotation | E2EE/key lifecycle dan sync contracts |
+| 06 | STAGE_06_EXTERNAL_STORAGE.md | Empat provider adapter, kedua storage mode, serta batasan yang diverifikasi | E2EE, adapter contracts, dan kelayakan provider |
+| 07 | STAGE_07_AI_WORKSPACE.md | AI Assistant/Editor/Agent, pemisahan Built-in AI/BYOK, dan consent untuk akses plaintext | E2EE dan AI data-access/trust-boundary contracts |
+| 08 | STAGE_08_ADMIN_QA_RELEASE.md | Basic Admin Dashboard MVP, QA/security terintegrasi, serta bukti kesiapan release/rollback | Alur inti MVP dan test environment |
 
 Urutan ini merupakan rancangan awal berdasarkan dependensi, bukan izin untuk memulai atau jaminan bahwa urutannya final. Stage 00 dapat merekomendasikan perubahan urutan; perubahan terhadap ruang lingkup atau arsitektur yang telah disetujui tetap memerlukan persetujuan Owner.
 
@@ -39,3 +39,10 @@ Urutan ini merupakan rancangan awal berdasarkan dependensi, bukan izin untuk mem
 Status; tujuan; prasyarat; daftar dokumen acuan yang harus dibaca; ruang lingkup/pengecualian; urutan tugas; hasil/file yang harus diserahkan; acceptance criteria; pengujian/bukti; risiko security/privacy/data; batasan biaya; persetujuan yang diperlukan; pembaruan checkpoint; dan kondisi untuk menghentikan pekerjaan.
 
 Sebuah stage hanya dianggap selesai jika acceptance criteria didukung bukti, pengujian memiliki hasil aktual, checkpoints telah diperbarui, masalah yang belum terselesaikan telah diungkapkan, dan Owner menerima handoff.
+## Batas dependensi keamanan dan penyimpanan
+
+- Tahap local-first boleh membangun editor, local database, autosave, dan recovery sebelum E2EE.
+- Authentication/account foundation dapat disiapkan lebih awal, tetapi bukan pengganti E2EE.
+- Tidak boleh ada cloud persistence, cloud sync, atau upload Encrypted Workspace Storage yang membawa konten plaintext sebelum E2EE, key lifecycle, dan acceptance gate terkait disetujui serta diimplementasikan.
+- Stage 04, 05, dan 06 bergantung pada fondasi E2EE yang telah diterima; tidak boleh dipercepat dengan melewati tahap keamanan tersebut.
+- Stage 00 wajib memvalidasi dependency graph berdasarkan repository dan environment aktual. Perubahan urutan yang diusulkan harus disertai alasan dan bukti; perubahan terhadap ruang lingkup/keputusan yang disetujui memerlukan persetujuan Owner.

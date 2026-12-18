@@ -6,13 +6,18 @@
 
 Memverifikasi repository, development environment, dependensi arsitektur, batasan biaya, dan keputusan yang belum terselesaikan sebelum implementasi dimulai. Stage ini memerlukan persetujuan Owner untuk Stage 00 dan akses ke branch yang telah diizinkan. Tidak diperbolehkan menggunakan layanan berbayar, billing, public OAuth registration, atau deployment.
 
+
+## Kondisi awal repository
+
+Proyek dimulai dari pembangunan aplikasi baru. Repository terutama berisi dokumentasi dan spesifikasi; kondisi source code, build, tests, serta implementasi fitur harus diverifikasi langsung. Dokumen atau konfigurasi pendukung tidak boleh dianggap sebagai bukti bahwa aplikasi telah dibangun.
+
 ## Baca terlebih dahulu
 
 PROJECT_INDEX, AI_ONBOARDING, Product Vision, PRD, Technical Architecture, UI/UX, Development Master Prompt, Development Efficiency Standard, serta dokumen QA/checkpoint/release yang relevan.
 
 ## Tugas
 
-1. Periksa branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Jangan menyimpulkan kondisi kode hanya berdasarkan dokumentasi.
+1. Perlakukan proyek sebagai pembangunan aplikasi baru (greenfield). Repository saat ini terutama berisi dokumentasi dan spesifikasi; verifikasi branch/HEAD/tree aktual, working tree, source files, package manifests, tests, CI, dan checkpoints. Bangun komponen aplikasi yang belum tersedia berdasarkan dokumen yang telah disetujui. Jangan menyimpulkan implementasi dari keberadaan dokumentasi, konfigurasi, folder, atau placeholder.
 2. Inventarisasi runtime/tooling, batas sumber daya lokal, dependencies, tests yang tersedia, serta status build.
 3. Petakan modul MVP, dependensi, blockers, dan risiko.
 4. Evaluasi infrastruktur berdasarkan arsitektur portable/vendor-neutral dan target biaya pengembangan Rp0; catat batas free tier dan seluruh catatannya.

@@ -155,6 +155,10 @@ Repository harus menjadi lokasi utama untuk menyimpan:
 
 Jangan mengandalkan riwayat percakapan sebagai satu-satunya sumber pengetahuan proyek.
 
+4.0 KONDISI AWAL PENGEMBANGAN (INITIAL DEVELOPMENT STATE)
+
+Proyek ini dimulai dari tahap pembangunan aplikasi baru. Repository saat ini terutama berisi dokumentasi dan spesifikasi produk. AI Agent wajib memverifikasi kondisi repository dan membangun seluruh komponen aplikasi yang belum tersedia berdasarkan dokumen yang telah disetujui. Keberadaan dokumentasi, konfigurasi pendukung, folder, atau file placeholder tidak boleh dianggap sebagai bukti bahwa aplikasi telah diimplementasikan. Jangan mengasumsikan source code, build, test, atau fitur sudah tersedia sebelum memeriksanya secara langsung.
+
 4.1 Struktur Repository yang Direkomendasikan
 
 Struktur repository berikut merupakan organisasi proyek yang direkomendasikan:
@@ -971,27 +975,29 @@ Jangan mengklaim pekerjaan selesai ketika implementasi baru direncanakan atau ma
 
 17. PRIORITAS PENGEMBANGAN
 
-Urutan teknis pengembangan yang disarankan harus mengikuti Appendix C — Prioritas Implementasi pada Technical Architecture.
+Urutan teknis pengembangan wajib mengikuti Appendix C — Prioritas Implementasi pada Technical Architecture dan harus konsisten dengan Stage Prompts. Baseline tahapannya adalah:
 
-Urutan baseline:
+1. Stage 00 — Repository/environment validation, dependency mapping, risk register, dan keputusan/ADR awal.
+2. Stage 01 — Application/platform foundation, authentication foundation, dan local-first persistence.
+3. Stage 02 — Notepad dan Code Editor core yang bekerja secara lokal.
+4. Stage 03 — E2EE beserta seluruh key lifecycle dan independent security review.
+5. Stage 04 — Encrypted real-time sync, offline queue, recovery, dan conflict handling.
+6. Stage 05 — Basic E2EE Collaboration.
+7. Stage 06 — Empat external storage provider dan kedua storage modes.
+8. Stage 07 — AI Workspace, pemisahan Built-in AI/BYOK, dan consent.
+9. Stage 08 — Basic Admin Dashboard MVP, integrated QA/security, dan release readiness.
+10. Workstream lanjutan — Language services/LSP lanjutan, terminal/runtime sandbox, debugger, Git integration, extensions, advanced collaboration, dan Advanced Admin Dashboard sesuai roadmap.
 
-1. Repository, tooling, lint, typecheck, CI, design tokens, dan application shell.
-2. Local database, document model, autosave, recovery, dan Notepad dasar.
-3. Rich Text, Markdown, Plain Text, import/export, dan version history.
-4. Authentication, account lifecycle, backend API, dan cloud persistence.
-5. Sync engine, conflict handling, external storage adapters.
-6. Project Explorer dan Code Editor core.
-7. Language services, diagnostics, LSP, formatter, dan navigation.
-8. AI orchestration, Built-in AI controls, BYOK vault dan provider adapters.
-9. Terminal/runtime sandbox, debugger, dan Git integration.
-10. Extensions, collaboration, Admin Dashboard lanjutan.
-11. Monitoring, backup/restore verification, security review, performance, dan release hardening.
+Batas dependensi yang wajib dipatuhi:
+- Local-first editing dan local persistence dapat dibangun sebelum E2EE.
+- Jangan mengirim konten plaintext ke cloud persistence, cloud sync, atau Encrypted Workspace Storage sebelum desain E2EE, key lifecycle, dan acceptance gate terkait disetujui serta diimplementasikan.
+- Authentication foundation tidak menggantikan E2EE.
+- Basic Collaboration serta empat provider external storage dan kedua storage modes tetap wajib MVP.
+- Pemrosesan AI atas plaintext dari konten E2EE harus mengikuti consent dan trust boundary yang telah disetujui.
 
-Urutan teknis ini harus digunakan sebagai baseline yang konsisten dengan Technical Architecture.
+Urutan ini merupakan baseline dependency-aware, bukan izin untuk menjalankan stage. Stage 00 wajib memeriksa kondisi repository dan environment yang sebenarnya, memvalidasi dependency serta risiko, lalu dapat merekomendasikan penyesuaian urutan berdasarkan bukti. Penyesuaian yang mengubah ruang lingkup atau keputusan yang telah disetujui memerlukan persetujuan Owner.
 
-Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui, dependensi aktual, hasil proof-of-concept, dan kesiapan lingkungan pengembangan. Stage Prompts di docs/05-development/stages/ yang masih berstatus Draft — Pending Owner Approval tidak boleh dieksekusi meskipun tersedia di repository.
-
-Stage Prompts boleh membagi pekerjaan menjadi task yang lebih kecil atau menyesuaikan urutan pelaksanaan berdasarkan dependensi yang telah diverifikasi. Penyesuaian tersebut tidak boleh secara diam-diam mengubah prioritas arsitektur atau ruang lingkup produk yang telah disetujui.
+Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui. Stage Prompts berstatus Draft — Pending Owner Approval tidak boleh dieksekusi meskipun tersedia di repository. Jangan melanjutkan ke stage berikutnya secara otomatis.
 
 Jangan mengimplementasikan fitur lanjutan sebelum fondasinya siap.
 

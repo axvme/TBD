@@ -1250,21 +1250,27 @@ Keputusan implementasi detail yang bergantung pada hasil proof-of-concept harus 
 
 APPENDIX C — PRIORITAS IMPLEMENTASI
 
-Urutan teknis yang disarankan, tanpa mengubah ruang lingkup PRD:
+Urutan implementasi baseline berikut menyelaraskan dependensi teknis dengan Stage Prompts dan persyaratan wajib MVP. Urutan ini tidak mengurangi atau menunda ruang lingkup MVP yang telah disetujui.
 
-1. Repository, tooling, lint, typecheck, CI, design tokens, dan application shell.
-2. Local database, document model, autosave, recovery, dan Notepad dasar.
-3. Rich Text, Markdown, Plain Text, import/export, dan version history.
-4. Authentication, account lifecycle, backend API, dan cloud persistence.
-5. Sync engine, conflict handling, external storage adapters.
-6. Project Explorer dan Code Editor core.
-7. Language services, diagnostics, LSP, formatter, dan navigation.
-8. AI orchestration, Built-in AI controls, BYOK vault dan provider adapters.
-9. Terminal/runtime sandbox, debugger, dan Git integration.
-10. Extensions, collaboration, Admin Dashboard lanjutan.
-11. Monitoring, backup/restore verification, security review, performance, dan release hardening.
+1. Stage 00 — Repository, development environment, tooling, kondisi aktual, dependency/risk mapping, dan keputusan/ADR awal.
+2. Stage 01 — Application shell, fondasi modul, authentication/account lifecycle yang diperlukan, local database, dan local-first persistence.
+3. Stage 02 — Notepad dan Code Editor core yang bekerja secara lokal: Rich Text, Markdown, Plain Text, editor kode, import/export, autosave, recovery, serta version history lokal.
+4. Stage 03 — E2EE dan seluruh key lifecycle: identity/device keys, enrollment, key wrapping, rotation, revocation, recovery, serta independent security review. Konten tidak boleh dikirim ke cloud atau external storage sebelum proteksi E2EE dan acceptance gate yang relevan tersedia.
+5. Stage 04 — Encrypted real-time cross-device sync, offline queue, idempotency, versioning, conflict handling, dan backup/recovery yang mempertahankan integritas ciphertext.
+6. Stage 05 — Basic E2EE Collaboration: sharing/invitations, Viewer dan Editor permissions, encrypted key envelopes, member revocation, serta key rotation.
+7. Stage 06 — External Cloud Storage untuk Google Drive, OneDrive, Dropbox, dan Nextcloud, termasuk Encrypted Workspace Storage dan General External File Access; validasi tiap provider secara independen.
+8. Stage 07 — AI Workspace, AI orchestration, Built-in AI controls, BYOK vault/provider adapters, consent, dan batas transmisi plaintext dari konten E2EE.
+9. Stage 08 — Basic Admin Dashboard MVP, integrasi QA/security, release readiness, monitoring, backup/restore verification, performance, dan rollback evidence.
+10. Workstream lanjutan — Language services/LSP, formatter/navigation lanjutan, terminal/runtime sandbox, debugger, Git integration, extensions, advanced collaboration, dan Advanced Admin Dashboard sesuai roadmap serta prioritas yang disetujui.
 
-Fitur yang bergantung pada runtime atau provider tertentu harus melalui proof-of-concept sebelum dinyatakan siap.
+Aturan dependensi dan keamanan:
+- Local-first editing dan penyimpanan lokal boleh dibangun sebelum E2EE; jangan mengirim konten plaintext ke cloud sync, cloud persistence, atau Encrypted Workspace Storage sebelum desain E2EE, key lifecycle, dan acceptance gate terkait disetujui serta diimplementasikan.
+- Authentication/account foundation dapat disiapkan lebih awal, tetapi autentikasi tidak boleh dianggap sebagai pengganti enkripsi konten.
+- Basic Collaboration dan empat provider external storage beserta kedua storage modes adalah persyaratan MVP, bukan fitur roadmap.
+- AI yang membutuhkan plaintext dari konten E2EE harus mengikuti consent dan trust boundary yang ditetapkan PRD serta Technical Architecture.
+- Tahapan dapat disesuaikan oleh Stage 00 berdasarkan bukti repository, proof-of-concept, dan dependency analysis. Perubahan yang memengaruhi ruang lingkup atau keputusan yang telah disetujui memerlukan persetujuan Owner.
+
+Fitur yang bergantung pada runtime atau provider tertentu harus melalui proof-of-concept dan verifikasi aktual sebelum dinyatakan siap.
 
 APPENDIX D — PRINSIP PENERIMAAN YANG TIDAK DAPAT DITAWAR
 
