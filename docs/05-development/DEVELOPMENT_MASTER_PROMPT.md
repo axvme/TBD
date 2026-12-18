@@ -80,7 +80,7 @@ Dokumentasi proyek yang menjadi acuan meliputi:
 3. Technical Architecture.
 4. UI/UX Specification.
 5. Development Master Prompt.
-6. Approved Development Stage Prompts.
+6. Prepared Development Stage Prompts.
 7. Approved Task Prompts.
 8. AI Skills Library.
 9. QA & Acceptance Criteria.
@@ -108,7 +108,7 @@ Ketika menentukan persyaratan implementasi, ikuti urutan prioritas berikut:
 4. Technical Architecture yang telah disetujui.
 5. UI/UX Specification yang telah disetujui.
 6. Development Master Prompt ini.
-7. Stage Prompts yang telah disetujui.
+7. Stage Prompts yang telah disiapkan dan diberikan Owner kepada AI coding agent.
 8. Task Prompts yang telah disetujui.
 9. Catatan implementasi pendukung.
 
@@ -495,7 +495,7 @@ Menetapkan aturan permanen dan batas kewenangan bagi seluruh AI Coding Agent.
 
 Level 2: Development Stage Prompts
 
-Menentukan setiap tahap pengembangan, tujuan, deliverable, dependensi, dan acceptance criteria. Hanya Stage Prompt yang secara eksplisit berstatus Approved di PROJECT_INDEX dan telah diizinkan Owner yang boleh dijalankan. File Draft atau Under Review adalah rancangan untuk ditinjau, bukan instruksi kerja atau izin implementasi.
+Menentukan setiap tahap pengembangan, tujuan, deliverable, dependensi, dan acceptance criteria. Stage Prompt dengan status Prepared/Ready yang diberikan Owner kepada AI coding agent merupakan instruksi untuk menjalankan ruang lingkup stage tersebut; tidak diperlukan persetujuan terpisah untuk setiap dokumen, keputusan teknis rutin, atau langkah kerja di dalam ruang lingkup. File yang masih Draft atau belum siap tidak boleh dieksekusi. Pemberian prompt satu stage tidak mengizinkan stage berikutnya atau tindakan eksternal yang dikecualikan.
 
 Level 3: Task Prompts
 
@@ -995,9 +995,9 @@ Batas dependensi yang wajib dipatuhi:
 - Basic Collaboration serta empat provider external storage dan kedua storage modes tetap wajib MVP.
 - Pemrosesan AI atas plaintext dari konten E2EE harus mengikuti consent dan trust boundary yang telah disetujui.
 
-Urutan ini merupakan baseline dependency-aware, bukan izin untuk menjalankan stage. Stage 00 wajib memeriksa kondisi repository dan environment yang sebenarnya, memvalidasi dependency serta risiko, lalu dapat merekomendasikan penyesuaian urutan berdasarkan bukti. Penyesuaian yang mengubah ruang lingkup atau keputusan yang telah disetujui memerlukan persetujuan Owner.
+Urutan ini merupakan baseline dependency-aware. Stage 00 memeriksa kondisi repository dan environment yang sebenarnya, memvalidasi dependency serta risiko, lalu dapat merekomendasikan penyesuaian urutan berdasarkan bukti. Penyesuaian yang mengubah ruang lingkup atau keputusan yang telah disetujui memerlukan keputusan Owner.
 
-Urutan eksekusi terperinci harus mengikuti Stage Prompts yang telah disetujui. Stage Prompts berstatus Draft — Pending Owner Approval tidak boleh dieksekusi meskipun tersedia di repository. Jangan melanjutkan ke stage berikutnya secara otomatis.
+Urutan eksekusi terperinci mengikuti Stage Prompts yang telah disiapkan. Owner menjalankan stage dengan memberikan prompt terkait kepada AI coding agent. Jangan melanjutkan ke stage berikutnya secara otomatis; pastikan dependency dan acceptance gate tahap sebelumnya terpenuhi.
 
 Jangan mengimplementasikan fitur lanjutan sebelum fondasinya siap.
 
@@ -1086,7 +1086,7 @@ Sebaliknya:
 8. Pastikan pemahaman terhadap visi dan batasan produk.
 9. Periksa lingkungan pengembangan jika diizinkan oleh Stage Prompt yang berlaku.
 10. Laporkan kemampuan dan keterbatasan yang tersedia.
-11. Tunggu Stage Prompt yang telah diizinkan.
+11. Tunggu Owner memberikan Stage Prompt Prepared/Ready yang relevan untuk dieksekusi.
 
 Jangan mengasumsikan bahwa seluruh dokumentasi proyek harus dibaca secara lengkap untuk setiap tugas.
 
