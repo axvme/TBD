@@ -1,9 +1,18 @@
-# Key Lifecycle Design — Stage 03A, Revision 1 (E2EE Design and Security Readiness)
+# Key Lifecycle Design — Stage 03A, Revision 2 (E2EE Design and Security Readiness)
 
 **Status:** Design Ready for Independent Review — documentation/design only. Encryption/key management is NOT implemented and NOT verified. Desain ini draft untuk ditinjau independen dan difinalisasi sebagai ADR; tidak ada klaim E2EE tersedia.
 **Date:** 2026-12-19
-**Revision:** Revision 1 (2026-12-19), base commit `b218e073e032479860989e7e9066c86026312ce2`; menggantikan desain Revision 0 pada base commit `0bdff5b0dbeb9d289f879d8e9defe259d6049f53`.
-**Related:** `THREAT_MODEL.md` (T-03, T-05, T-15, T-22, T-31, T-32, T-35, T-41..T-44), `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `METADATA_INVENTORY.md`, ADR-0002, PRD §14/§25, Technical Architecture §14/§15.8, Security Test Plan SEC-04..SEC-09/SEC-18/19.
+**Revision:** Revision 2 (2026-12-19), base commit `78716bd661cfc6107a12e099e7bea1e98749c1e4`; menggantikan Revision 1 (base `b218e073e032479860989e7e9066c86026312ce2`) dan Revision 0 (base `0bdff5b0dbeb9d289f879d8e9defe259d6049f53`).
+**Related:** `THREAT_MODEL.md` (T-03, T-05, T-15, T-22, T-31, T-32, T-35, T-41..T-48), `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `METADATA_INVENTORY.md`, ADR-0002, PRD §14/§25, Technical Architecture §14/§15.8, Security Test Plan SEC-04..SEC-09/SEC-18/19.
+
+## 0. Ringkasan revisi 2 — temuan audit tambahan F-13..F-16
+
+| ID | Temuan | Penanganan | Bagian |
+|---|---|---|---|
+| F-13 | `prevHash` di luar signed payload | `prevHash` masuk canonical JSON statement; genesis anchor deterministik; `statementHash`; verifikasi urutan/rollback/fork terhadap state lokal; perilaku gap/duplikat/konflik. | §12.2, §12.4; `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.1–§8.5 |
+| F-14 | Public key wrapping awal tidak dipublikasikan | `initialWrapPub`, `initialWrapEpoch = 1`, `initialWrapKeyId` masuk `account-genesis` bertanda tangan root; verifikasi terhadap grant dan rotasi. | §4, §5.2, §6, §12.3 |
+| F-15 | State machine rotasi belum deterministik | `IDLE → DRAFT → COMMITTED` / `DRAFT → ABORTED`; statement DRAFT/commit/abort bertanda tangan + objek ack bertanda tangan; manifest hash, ack set, offline waiver, timeout, retry, crash recovery. | §7 |
+| F-16 | Resolusi konflik directory belum deterministik | Matriks 8 kasus + pemisahan validitas signature, otorisasi issuer, urutan, effective time, trust anchor, split-view; fail-closed. | §12.4–§12.6 |
 
 ## 1. Tujuan dan prinsip
 
@@ -29,7 +38,11 @@ Key lifecycle harus memenuhi seluruh cakupan MVP: Notepad, Code Editor, workspac
 | Wrapping | `X25519 + KDF + AEAD dengan AAD` dalam satu kalimat; `crypto_box_*` disebut | Konstruksi byte-level: X25519 (`crypto_scalarmult`) → HKDF-SHA-256 → XChaCha20-Poly1305 + AAD; signature Ed25519 terpisah; `crypto_box`/sealed box dilarang | `crypto_box` tidak menerima AAD |
 | Lost vs compromised device | Satu paragraf; rotasi K-RES "bila dicurigai" | Dua prosedur terpisah: lost (revoke + rotasi epoch wrap + re-wrap; K-RES baru untuk konten mendatang) dan compromised (revoke + rotasi epoch wrap + rotasi semua K-RES + re-enkripsi konten aktif + rotasi recovery/root bila terekspos) | Dampak kunci yang bocor berbeda dari perangkat yang hilang |
 | Root key compromise | Tidak ada prosedur | Root rotation + verifikasi fingerprint out-of-band + rotasi key lain + batas kejujuran | Root adalah trust anchor |
-| Key directory | "server tidak boleh mengganti key tanpa signature" | Signed statement chain (`device-cert`, `revocation`, `wrap-rotation`, `root-rotation`, `recovery-rotation`, `account-genesis`), sequence/hash chain, pinned root fingerprint, TOFU, SAS, out-of-band, deteksi rollback; split-view diakui; key transparency = rencana | Server jahat tidak boleh bisa menyisipkan key palsu tanpa terdeteksi |
+| Key directory | "server tidak boleh mengganti key tanpa signature" | Signed statement chain (`account-genesis`, `device-cert`, `revocation`, `wrap-rotation`, `wrap-rotation-commit`, `wrap-rotation-abort`, `root-rotation`, `recovery-rotation`), sequence/hash chain, pinned root fingerprint, TOFU, SAS, out-of-band, deteksi rollback; split-view diakui; key transparency = rencana | Server jahat tidak boleh bisa menyisipkan key palsu tanpa terdeteksi |
+| Signed statement / `prevHash` (revisi 2) | `prevHash` + sequence disimpan server di luar signed payload | `prevHash` ada **di dalam** canonical JSON payload yang ditandatangani; genesis memakai anchor `BLAKE2b-256("TBD-STATEMENT-GENESIS-v1" \|\| rootPub \|\| accountId)`; `statementHash` atas envelope lengkap; state lokal `{lastSeq, lastHeadHash}`; gap/duplikat/konflik/rollback/fork fail-closed | Server tidak boleh mengubah urutan/hash tanpa gagal verifikasi (F-13) |
+| Initial wrapping public key (revisi 2) | `K-ACC-WRAP-1` tidak disebut di `account-genesis` | `account-genesis` root-signed memuat `initialWrapEpoch = 1`, `initialWrapKeyId = K-ACC-WRAP-PUB:1`, `initialWrapPub`; perangkat baru mencocokkan public key turunan private key grant dengan `initialWrapPub`; rotasi berantai dari epoch 1 | Binding publikasi awal ke identitas akun (F-14) |
+| Rotation state machine (revisi 2) | Dua fase naratif; commit/ack tidak terikat manifest lengkap | State machine deterministik `IDLE → DRAFT → COMMITTED` / `DRAFT → ABORTED`; manifest hash + daftar grant + `ackSetHash` + `offlineWaivers` di commit bertanda tangan; ack bertanda tangan mengikat `rotationId`, `newEpoch`, `manifestHash`, `directorySeq`, hasil verifikasi grant, smoke test; epoch lama tidak dihapus sebelum commit | Server tidak dapat memalsukan commit/ack; tidak ada silent data loss (F-15) |
+| Resolusi konflik directory (revisi 2) | Belum ada aturan rinci | Matriks 8 kasus + pemisahan signature/otorisasi/urutan/effective time/trust anchor/split-view; root-signed `supersedes`; konflik tak terselesaikan fail-closed | Deterministik dan aman (F-16) |
 
 ## 3. Hierarki kunci dan kewenangan
 
@@ -56,10 +69,10 @@ Key lifecycle harus memenuhi seluruh cakupan MVP: Notepad, Code Editor, workspac
 ## 4. Root identity key: pembuatan, penyimpanan, penggunaan
 
 1. **Setup (perangkat 1):** client membuat `K-ACC-ROOT`, `K-ACC-WRAP-1`, `K-REC-X`, `K-REC-S`, `K-DEV-SIGN-1`, `K-DEV-ENC-1` dari CSPRNG.
-2. Client membuat `account-genesis` (berisi accountId, rootPub, recoveryPub, suite/versi, `directorySeq = 1`) dan `device-cert` perangkat 1 (capability: `device.enroll`, `device.revoke`, `key.rotate`, `delegationDepth = 2`) dengan signature K-ACC-ROOT.
+2. Client membuat `account-genesis` (payload §8.2–§8.3) berisi `rootPub`, `recoveryPub`, `initialWrapEpoch = 1`, `initialWrapKeyId = K-ACC-WRAP-PUB:1`, `initialWrapPub` (X25519 public key dari `K-ACC-WRAP-1`), `suite = 1`, `envVersion = 1`, `createdAt`, `directorySeq = 1`, `prevHash = genesis anchor` (`BLAKE2b-256("TBD-STATEMENT-GENESIS-v1" || rootPub || accountId)`), ditandatangani K-ACC-ROOT; dan `device-cert` perangkat 1 (capability: `device.enroll`, `device.revoke`, `key.rotate`, `delegationDepth = 2`) dengan signature K-ACC-ROOT pada `directorySeq = 2`, `prevHash = statementHash(genesis)`.
 3. Client membuat **root bundle**: plaintext = K-ACC-ROOT private key (32 byte seed) + metadata (accountId, keyId, versi). Disegel dengan key turunan `K-REC-S` (HKDF-SHA-256 + XChaCha20-Poly1305, envelope tipe 6, AAD = header). Ciphertext root bundle boleh disimpan di server (server tidak dapat membukanya) dan/atau diunduh sebagai file.
 4. Client membuat **recovery material**: recovery key (berisi `K-REC-X` private key + `K-REC-S`, ditampilkan sekali dengan checksum tampilan) dan opsional **recovery file** terenkripsi passphrase (envelope tipe 7; berisi recovery material yang sama). Pengguna wajib mengonfirmasi penyimpanan.
-5. Client menampilkan **root fingerprint** (`BLAKE2b-256("TBD-ROOT-FP-v1" || rootPub || accountId)`) sebagai deretan grup angka/hex untuk dicatat/dibandingkan out-of-band; client menyimpan fingerprint ini sebagai pin lokal.
+5. Client menampilkan **root fingerprint** (`BLAKE2b-256("TBD-ROOT-FP-v1" || rootPub || accountId)`) sebagai deretan grup angka/hex untuk dicatat/dibandingkan out-of-band; client menyimpan fingerprint ini sebagai pin lokal bersama **directory head** `{lastSeq, lastHeadHash}` yang dihitung dari chain genesis + device-cert yang baru ditandatangani.
 6. Root private key dan K-REC private material **dihapus dari storage perangkat** setelah setup (`memzero` best-effort + hapus record); perangkat 1 kini hanya memegang K-DEV-* dan K-ACC-WRAP-1 private key. Tidak ada salinan K-ACC-ROOT di perangkat mana pun.
 
 **Penggunaan K-ACC-ROOT hanya saat:** setup, recovery/enrollment Path B, root rotation, recovery rotation. Semua membutuhkan recovery material (K-REC-S untuk membuka root bundle; K-REC-X untuk membuka resource).
@@ -85,7 +98,7 @@ Verifikasi oleh client: signature issuer valid → issuer adalah root yang dipin
 2. **Verifikasi kanal:** perangkat A menampilkan **SAS** = digit dari `BLAKE2b("TBD-SAS-v1" || rootFingerprint || deviceAPubBundle || deviceBPubBundle || nonceA || nonceB)` (mis. 10 digit; 33 bit) dan **root fingerprint**. Pengguna membandingkan SAS + root fingerprint di kedua layar (atau memindai QR langsung). SAS cocok → tidak ada MITM pada pertukaran request. Pengguna juga memeriksa bahwa `deviceId`/label yang tampil adalah perangkat baru yang benar.
 3. Perangkat A (harus memiliki capability `device.enroll`) menandatangani `device-cert` untuk perangkat B dengan `K-DEV-SIGN-A` (chain ke root; depth turun satu) dan capability yang dipilih pengguna; mengunggah statement ke directory (signed).
 4. Perangkat A membuat `device-key grant` (envelope tipe 5) untuk **setiap epoch K-ACC-WRAP yang masih aktif** (normalnya hanya epoch terbaru): plaintext = private key 32 byte epoch; recipient = `K-DEV-ENC-B`; `recipientKeyId = K-DEV-ENC-B key ID`; `epoch`; `keyVersion`; signature `K-DEV-SIGN-A`; AAD = header. Envelope K-RES/K-BACKUP (tipe 4) tidak ditujukan ke `K-DEV-ENC-B`; envelope resource tetap ditujukan ke K-ACC-WRAP-<epoch> dan K-REC-PUB. Perangkat B membuka grant → memperoleh K-ACC-WRAP private key → membuka envelope K-RES dari server.
-5. Server menyimpan statement + envelope; tidak dapat membuka grant. Perangkat B memverifikasi signature/chain/directory, membuka grant, lalu menarik envelope K-RES/K-BACKUP.
+5. Server menyimpan statement + envelope; tidak dapat membuka grant. Perangkat B memverifikasi signature/chain/directory (`prevHash` + sequence terhadap genesis yang root fingerprint-nya sudah diverifikasi out-of-band/SAS; `account-genesis` memuat `initialWrapPub`), **membuka grant** dan memeriksa `crypto_scalarmult_base(private key hasil unwrap) == payload.account-genesis.initialWrapPub` untuk grant epoch 1 (epoch lain: public key == `newPub` pada `wrap-rotation-commit` yang diakui), lalu menarik envelope K-RES/K-BACKUP. Ketidakcocokan public key = tolak grant dan laporkan error, bukan memakai key tersebut.
 6. Semua perangkat aktif lain melihat statement `device-cert` baru di directory; UI menampilkan notifikasi "perangkat baru ditambahkan" dengan deviceId/label/fingerprint dan capability. Enrollment pending/expired/replayed ditolak; approval perangkat lama dapat dibatalkan sebelum selesai; audit event tanpa key material.
 
 ### 5.3 Enrollment perangkat baru — Path B (recovery material, tanpa perangkat sah)
@@ -99,8 +112,8 @@ Verifikasi oleh client: signature issuer valid → issuer adalah root yang dipin
 
 ### 5.4 Revocation statement dan batas delegasi
 
-- `revocation` menyebut `deviceId`, hash serifikat, alasan, `directorySeq`, dan ditandatangani K-ACC-ROOT atau perangkat dengan capability `device.revoke`.
-- Semua perangkat menolak certificate yang memiliki revocation valid dengan sequence lebih baru; konflik (mis. dua revocation berbeda pada sequence sama, atau statement bersaing) → client menolak memakai perangkat yang disengketakan sampai ada statement root-signed atau pengguna menyelesaikan lewat recovery.
+- `revocation` menyebut `deviceId`, `deviceCertHash`, alasan, `effectiveAt`, dan ditandatangani K-ACC-ROOT atau perangkat dengan capability `device.revoke`; berlaku ke depan mulai posisi statement di chain.
+- Semua perangkat menolak certificate yang memiliki revocation valid; konflik (mis. dua revocation berbeda pada sequence sama, revocation bersaing, atau statement bersaing) → client fail-closed sesuai §12.4 dan menolak memakai perangkat yang disengketakan sampai ada statement root-signed atau pengguna menyelesaikan lewat recovery.
 - Perangkat dengan `device.revoke` dapat mencabut perangkat lain (termasuk yang compromised); penyalahgunaan revocation oleh perangkat compromised dimitigasi oleh root-signed supersede, notifikasi semua perangkat, dan recovery rotation. Ini residual risk yang diungkap (T-41).
 
 ## 6. Wrapping resource key dan distribusi kunci
@@ -110,33 +123,70 @@ Verifikasi oleh client: signature issuer valid → issuer adalah root yang dipin
   1. `recipientKeyId = K-ACC-WRAP-PUB:<epoch>` (akun pemilik; epoch aktif), `epoch = active epoch`, `keyVersion` = versi kunci resource; dan
   2. `recipientKeyId = K-REC-PUB` (recovery wrapping public key), `epoch = 0`.
 - Envelope tipe 4 dibuat oleh perangkat yang membuat/memegang K-RES; pengirim menandatangani dengan K-DEV-SIGN (chain valid) atau K-ACC-ROOT (jalur recovery). `shared = crypto_scalarmult(eph_sk, recipient_pk)`. `senderKeyId` = device key ID atau `K-ACC-ROOT`; `keyId = K-RES:<uuid>`; `keyVersion` = versi resource key; `resourceId` = ID resource; `accountId` = akun pemilik resource. Lihat `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §6 untuk langkah lengkap.
-- **Collaborator (Stage 05):** envelope K-RES tambahan ditujukan ke `K-ACC-WRAP-PUB:<epoch>` milik akun collaborator (dibaca dari directory collaborator yang ditandatangani chain-nya sendiri); `senderKeyId` = perangkat Owner yang berwenang. Akun collaborator tidak dapat membuka envelope yang ditujukan ke akun lain.
+- **Collaborator (Stage 05):** envelope K-RES tambahan ditujukan ke `K-ACC-WRAP-PUB:<epoch>` milik akun collaborator (dibaca dari directory collaborator yang ditandatangani chain-nya sendiri dan diverifikasi sesuai §12.3: fingerprint root cocok dengan yang diverifikasi out-of-band/QR, genesis memuat `initialWrapPub`, chain berurutan sampai commit terakhir; epoch 1 memakai `initialWrapPub`); `senderKeyId` = perangkat Owner yang berwenang. Akun collaborator tidak dapat membuka envelope yang ditujukan ke akun lain.
 - Server menyimpan envelope beserta metadata routing (`recipientKeyId`, `keyId`, `epoch`, `keyVersion`, `resourceId`); isi envelope ciphertext + signature. Server tidak dapat membuka, memalsukan, atau membuat envelope atas nama perangkat (signature diperlukan).
 
 ## 7. Rotasi account wrapping key (`K-ACC-WRAP-<epoch>`)
 
 **Trigger:** perangkat hilang/dicabut, perangkat compromised, kecurigaan kompromi, rotasi kebijakan, atau flow recovery Path B. **Pelaku:** perangkat aktif dengan capability `key.rotate` (atau root via recovery). **Catatan:** rotasi epoch wrap hanya mengubah kunci pembungkus K-RES; isi konten tidak otomatis berubah. Rotasi K-RES adalah prosedur terpisah (§8, §9).
 
-**Dua fase: DRAFT → COMMIT.** Epoch lama tetap sah sampai COMMIT; kegagalan di tengah tidak menghilangkan akses.
+### 7.1 State machine per akun (deterministik)
 
-### Fase 1 — Draft
+State rotasi diturunkan **hanya dari statement chain yang sudah diverifikasi** (bukan dari flag server). Local journal hanya cache UI/ketahanan crash; bila berbeda dari chain, chain menang.
 
-1. Pelaku memverifikasi directory: root fingerprint pin, statement chain valid, daftar perangkat aktif (= semua perangkat non-revoked), dan tidak ada pending rotation/konflik.
-2. Pelaku membuat epoch `E' = E + 1` dan keypair X25519 baru `K-ACC-WRAP-E'`. Private key 32 byte disimpan sementara terenkripsi di memori/key store.
-3. Pelaku menandatangani `wrap-rotation` {accountId, oldEpoch E, newEpoch E', oldPub, newPub, reason, directorySeq, issuerKeyId} dengan K-DEV-SIGN (capability `key.rotate`) atau K-ROOT.
-4. Server menerima statement sebagai **pending** (belum berlaku) dan menyimpan public key baru; client lain tidak menganggap epoch E' aktif sampai COMMIT.
-5. **Re-wrap seluruh resource key aktif:** pelaku mengiterasi semua K-RES/K-BACKUP yang dapat diakses dan masih harus tersedia (semua resource aktif milik akun, semua versi yang masih dapat diakses, backup yang masih dalam retensi), membuat envelope tipe 4 baru ditujukan ke `K-ACC-WRAP-PUB:E'` (signed, AAD dengan `epoch = E'`). Envelope K-REC-PUB tidak berubah dan tetap ada. Pelaku mengunggah envelope baru (staging, `epoch = E'`).
-6. **Distribusi private key epoch baru:** untuk setiap perangkat aktif P, pelaku membuat `device-key grant` (tipe 5) yang membungkus `K-ACC-WRAP-E'` private key ke `K-DEV-ENC` perangkat P, dengan AAD `{accountId, recipientKeyId = K-DEV-ENC-P, epoch = E', keyId = "K-ACC-WRAP:E'", keyVersion = E'}` dan signature K-DEV-SIGN pelaku. Grant diunggah untuk P. (Untuk pelaku sendiri, key disimpan lokal.)
-7. Pelaku menandai request rotasi masih draft; UI menampilkan status "rotasi menunggu konfirmasi perangkat".
+| State | Arti | Epoch aktif | Envelope epoch baru | Transisi keluar |
+|---|---|---|---|---|
+| `IDLE` | Tidak ada rotasi pending | `E` | Dilarang | `wrap-rotation` (DRAFT) valid → `DRAFT` |
+| `DRAFT` | Draft bertanda tangan diterima; staging envelope/grant dan pengumpulan ack | `E` (tetap) | Hanya staged, terdaftar di `newManifestHash`; tidak dipakai untuk konten baru | `wrap-rotation-commit` valid lengkap → `COMMITTED`; `wrap-rotation-abort` valid → `ABORTED`; draft kedaluwarsa → tetap `DRAFT` inert: commit baru setelah `expiresAt` ditolak, abort oleh issuer DRAFT/root/`key.rotate` dapat diterbitkan; verifikasi chain commit lama oleh perangkat offline tetap sah |
+| `COMMITTED` | Epoch `E' = E+1` aktif; `E` retired untuk envelope baru | `E'` | Wajib `E'` | Terminal; rotasi berikutnya mulai `IDLE` dengan draft baru `E' → E'+1` |
+| `ABORTED` | Draft ditutup tanpa perubahan epoch | `E` | Dilarang; staged `E'` dihapus/di-retire | Draft baru dengan keypair/`rotationNonce` baru → `DRAFT` (epoch tujuan tetap `E+1`) |
 
-### Fase 2 — Commit (setelah verifikasi)
+Aturan transisi wajib (semua diperiksa terhadap state sebelum statement):
 
-8. Setiap perangkat aktif P menarik grant, memverifikasi chain pelaku (harus masih valid + capability `key.rotate` + epoch sesuai `wrap-rotation`), membuka grant, dan melakukan **smoke test**: buka satu envelope K-RES terbaru yang ditujukan ke epoch E' dan berhasil dekripsi. P mengirim acknowledgment bertanda tangan (`K-DEV-SIGN-P`) yang berisi `{accountId, epoch E', result, resourceId sampel, directorySeq}` (tanpa key material).
-9. Pelaku/directory menunggu acknowledgment dari **semua** perangkat aktif. Perangkat offline tetap dalam status "sync pending"; rotasi dapat tetap di-commit setelah kebijakan batas waktu yang dikonfirmasi pengguna (mis. pengguna memilih "lanjutkan; perangkat offline harus sinkron sebelum dapat membaca konten baru" dengan peringatan eksplisit), atau ditunda sampai perangkat tersebut online. Selama pending, perangkat yang belum sinkron tetap dapat membaca konten lama (K-RES dan envelope epoch lama masih ada di perangkat/server).
-10. **Verifikasi kelengkapan sebelum retire epoch lama:** (a) tidak ada resource/backup aktif tanpa envelope valid di epoch E' (enumerasi key store lokal + daftar envelope server); (b) semua perangkat aktif punya grant E'; (c) root fingerprint/chain valid. Gagal salah satu → tetap DRAFT, error ditampilkan, retry idempotent; tidak ada penghapusan.
-11. **Commit:** pelaku menandatangani statement `wrap-rotation` final (atau menandai commit dengan signature `key.rotate` pada record rotasi); server menandai epoch E' aktif dan epoch E **retired** untuk envelope baru. Envelope E' menjadi sumber resmi; envelope lama epoch E dihapus/di-retire dari server **setelah** commit dan setelah masa tenggang yang memungkinkan perangkat sync (retensi envelope lama TBD di ADR operasional; minimal sampai semua ack diterima).
-12. Perangkat yang belum menerima grant E' akan gagal membuka envelope baru (epoch E' belum diakui) dan menampilkan status "perangkat perlu sinkron"; ini error yang terlihat, bukan data hilang. Envelope lama tidak dihapus di perangkat sampai sinkron selesai; key store menyimpan key ID per kunci.
-13. Audit event dicatat tanpa key material; UI menampilkan epoch aktif, epoch retired, dan daftar perangkat pending.
+- `IDLE → DRAFT`: statement `wrap-rotation` (DRAFT) ditandatangani issuer dengan `key.rotate` (atau root) yang sah pada state sebelum DRAFT; `oldEpoch == E` (epoch aktif), `newEpoch == E+1`, `oldPub ==` public key aktif (epoch 1: `initialWrapPub` dari `account-genesis`), `newPub` = public key X25519 baru yang belum pernah dipakai; `expiresAt > createdAt`; `rotationNonce` 16 byte random baru; tidak ada konflik directory/pending lain; `grants` mencakup semua perangkat aktif pada state itu dengan `deviceEncKeyId` valid. Pelaku menulis journal lokal sebelum upload.
+- `DRAFT → COMMITTED`: statement `wrap-rotation-commit` harus memenuhi **semua** syarat di §7.3. `rotationId` = `statementHash` DRAFT. Commit yang tidak lengkap/tidak valid **ditolak seluruhnya**; state tetap `DRAFT`.
+- `DRAFT → ABORTED`: `wrap-rotation-abort` valid bila ditandatangani (a) issuer DRAFT yang sama, (b) root, atau (c) perangkat dengan `key.rotate` setelah `expiresAt`. Abort hanya berlaku bila belum ada commit valid untuk `rotationId` itu. Bila commit dan abort sama-sama valid pada posisi konflik → aturan `KEY_LIFECYCLE_DESIGN.md` §12.4 (root menang; selain itu fail-closed). Private key epoch `E'` dan staged envelope/grant dihapus setelah abort; data konten tidak disentuh.
+- `COMMITTED` tidak dapat di-abort. Epoch lama tidak boleh dihapus sebelum `COMMITTED` terverifikasi.
+- Setelah `COMMITTED`, mulai rotasi berikutnya berarti state kembali `IDLE` dengan `E = E'+1`; draft berikutnya `oldEpoch = E'`.
+
+### 7.2 Format statement dan objek ack
+
+Semua statement adalah envelope tipe 8 dengan canonical JSON v1 dan `prevHash` di dalam payload (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.1–§8.3). Field `body`:
+
+**DRAFT — `wrap-rotation`** (ditandatangani issuer; `directorySeq` = posisi DRAFT):
+`rotationNonce (b64u16)`, `oldEpoch`, `newEpoch`, `oldPub`, `newPub`, `reason`, `expiresAt`, `targetManifestHash`, `newManifestHash`, `grants[{deviceId, deviceEncKeyId, grantEnvelopeHash}]` (urut `deviceId`). `rotationId = statementHash` statement ini.
+
+- `targetManifestHash` = hash manifest **seluruh envelope lama yang harus di-re-wrap** (`{keyId, keyVersion, hash(oldEnvelope)}` terurut).
+- `newManifestHash` = hash manifest **seluruh envelope baru** (`{keyId, keyVersion, hash(envelope epoch E'), hash(envelope K-REC-PUB)}` terurut). Setiap target wajib punya pasangan envelope epoch `E'` dan envelope `K-REC-PUB` yang tetap.
+- `grants` = daftar perangkat penerima grant epoch `E'`; setiap `grantEnvelopeHash` = SHA-256 byte envelope tipe 5. Grant envelope sendiri bertanda tangan issuer, recipient `K-DEV-ENC` perangkat, AAD `epoch = E'`, `keyId = K-ACC-WRAP:E'`, `keyVersion = E'`.
+
+**ACK — objek `TBD-ACK-v1`** (bukan statement ledger; ditandatangani `K-DEV-SIGN` perangkat): mengikat `rotationId`, `accountId`, `newEpoch`, `manifestHash` (= `newManifestHash` DRAFT), `manifestDirectorySeq` (= `directorySeq` DRAFT), `manifestStatementHash` (= `rotationId`), `deviceId`, `deviceKeyId`, `grantEnvelopeHash`, `grantVerified = true`, `grantPubKeyMatches = true` (public key hasil unwrap grant == `newPub`), `smokeTest {result, sampleKeyId, sampleEnvelopeHash}`, `ackedAt`. Format byte-level dan `ackSetHash` di `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.3. Ack tanpa key material.
+
+**COMMIT — `wrap-rotation-commit`** (ditandatangani issuer; `directorySeq` posisi COMMIT): `rotationId`, `oldEpoch`, `newEpoch`, `newPub`, `manifestHash` (= `newManifestHash` DRAFT), `ackSetHash`, `ackCount`, `offlineWaivers[{deviceId, reason}]` (urut `deviceId`).
+
+**ABORT — `wrap-rotation-abort`**: `rotationId`, `reason`.
+
+### 7.3 Syarat commit (semua wajib; tidak ada commit parsial)
+
+1. Signature dan otorisasi issuer commit sah pada state sebelum commit (root atau device dengan `key.rotate`; device cert belum revoked). Bila issuer DRAFT telah dicabut sebelum commit, commit **tidak sah**; rotasi harus di-abort dan draft baru dibuat dengan keypair epoch baru oleh issuer sah (karena private key epoch baru yang dibuat issuer compromised harus dianggap bocor).
+2. `rotationId`, `oldEpoch`, `newEpoch`, `newPub`, `manifestHash` sama persis dengan DRAFT dan state (`E` aktif, `E' = E+1`).
+3. **Kelengkapan manifest:** setiap resource/backup aktif yang diketahui dari enumerasi key store lokal + daftar envelope server ada di `newManifestHash` dengan (a) envelope tipe 4 epoch `E'` valid (signature issuer sah, AAD header cocok, recipient `K-ACC-WRAP-PUB:E'`), dan (b) envelope `K-REC-PUB` tetap ada. Envelope penting yang belum ada/terverifikasi → commit tidak sah. Daftar yang tidak lengkap karena server menyembunyikan objek terdeteksi lokal sebagai incomplete → tetap DRAFT dan error terlihat.
+4. **Kelengkapan grant:** setiap perangkat aktif pada state DRAFT punya grant di `grants`; setiap perangkat aktif punya ack valid yang mengikat `rotationId`, `newEpoch`, `manifestHash`, `manifestDirectorySeq`, verifikasi grant, dan smoke test `pass` — kecuali perangkat yang tercantum di `offlineWaivers`.
+5. **Offline waiver:** dipakai hanya bila perangkat offline; commit mencantumkan `deviceId` + `reason`; perangkat lain menampilkan peringatan "commit tanpa ack perangkat X"; grant untuk perangkat tersebut tetap wajib ada. Waiver adalah keputusan pengguna eksplisit yang dicatat di statement bertanda tangan; server tidak dapat menambahkannya tanpa signature.
+6. `ackSetHash`/`ackCount` cocok dengan himpunan ack yang diverifikasi (tidak boleh memuat ack ganda/palsu); minimal ack dari issuer commit sendiri atau satu perangkat aktif lain harus ada bila ada perangkat lain.
+7. Commit diterima sebelum `expiresAt` DRAFT (dibandingkan dengan waktu lokal device yang memverifikasi; bila perangkat offline memverifikasi setelah `expiresAt`, commit tetap sah bila posisi chain-nya valid — expiry membatasi penerbitan commit baru, bukan verifikasi chain).
+8. Bila semua syarat terpenuhi, client menerapkan `E' = E+1` aktif dan `E` retired untuk envelope baru secara atomik; bila gagal satu syarat, state tetap `DRAFT`.
+
+### 7.4 Offline, timeout, abort, retry, partial failure, dan crash recovery
+
+- **Offline device:** tetap membaca konten lama dengan epoch `E`; grant `E'` sudah tersedia di staged manifest. Setelah online: verifikasi chain (gap/rollback/fork ditolak), bila melihat COMMIT ia menerapkan `E'`, memverifikasi grant + smoke test, mengirim ack (boleh setelah commit; dicatat sebagai bukti lanjutan, tidak mengubah statement). Bila ia sempat membuat envelope baru dengan epoch `E` sebelum melihat COMMIT, envelope itu tidak sah untuk konten baru: client menandai "perlu re-wrap", konten lokal tetap ada, tidak ada silent data loss; perangkat ber-epoch `E'` membuat ulang envelope di `E'`.
+- **Timeout/kedaluwarsa:** setelah `expiresAt`, DRAFT tidak menerima commit baru. Perangkat dapat menerbitkan `wrap-rotation-abort` (issuer DRAFT, root, atau `key.rotate` setelah expiry); epoch `E` tetap aktif sampai itu terjadi. Default `expiresAt` (usulan ADR: 24 jam) belum final.
+- **Abort aman:** hanya sebelum COMMITTED; tidak menghapus data/kunci lama; menghapus private key `E'` dan staged envelope/grant. Draft baru wajib memakai `rotationNonce` + keypair `E'` baru (tidak boleh memakai ulang `newPub` yang pernah di-abort).
+- **Retry idempotent:** upload ulang byte yang sama tidak mengubah state; kegagalan upload sebagian hanya berarti DRAFT belum lengkap dan tidak boleh di-commit. Tidak ada retry dengan potongan manifest berbeda tanpa draft baru.
+- **Partial failure:** manifest/grant/ack tidak lengkap → tetap DRAFT; tidak ada penghapusan epoch/envelope lama; UI menampilkan objek yang hilang.
+- **Crash aplikasi/browser:** state lokal dibangun ulang dari chain terverifikasi + journal lokal (`{rotationId, phase, stagedEnvelopeHashes, pendingAcks}`) yang ditulis atomik sebelum upload. Setelah restart: (a) bila chain sudah memuat COMMIT valid → terapkan epoch `E'`, verifikasi grant + smoke test, kirim ack bila belum; (b) bila chain hanya memuat DRAFT → lanjutkan staging/ack/commit atau abort sesuai `expiresAt`; (c) bila journal tidak cocok dengan chain → chain menang. Private key `E'` disimpan terenkripsi di key store lokal sampai COMMITTED/ABORTED, lalu dihapus sesuai state.
+- **Retire epoch lama:** envelope epoch `E` hanya dihapus/di-retire dari server **setelah** COMMIT valid dan masa tenggang (retensi ADR operasional; minimal sampai ack diterima atau grant terkonfirmasi tersedia). Perangkat menyimpan key ID per epoch; envelope lama tidak dihapus lokal sebelum sinkron selesai.
+- **Server:** hanya menyimpan/menyajikan statement, envelope, grant, ack; server tidak dapat memalsukan commit/ack atau mengaktifkan epoch tanpa statement commit bertanda tangan. Client menolak `epoch`/`keyVersion` yang tidak sesuai state chain.
 
 ### Jaminan dan batas rotasi wrap key
 
@@ -198,8 +248,8 @@ Urutan wajib:
 
 1. **Deteksi:** perubahan root fingerprint/root-rotation tak terduga, notifikasi perangkat, statement dengan issuer tidak dikenal, atau laporan pengguna/insiden. Client **tidak** menerima root baru tanpa konfirmasi pengguna di perangkat (bandingkan fingerprint baru out-of-band).
 2. **Persiapan:** di perangkat bersih dengan recovery material, buka root bundle (K-REC-S) atau gunakan root lama; buat `K-ACC-ROOT'` baru dan `K-REC` baru bila perlu.
-3. **RootRotationStatement:** `{accountId, oldRootPub, newRootPub, recoveryBundleKeyId, directorySeq, issuerKeyId}` ditandatangani root lama (signature `TBD-SIG-v1`) dan dipublikasikan; client meminta pengguna memasukkan/membandingkan **root fingerprint baru** (dari sumber out-of-band: catatan/recovery file/percakapan dengan pemilik). Tanpa konfirmasi, client tetap memakai root lama dan menampilkan peringatan.
-4. **Re-issue kepercayaan:** root baru menandatangani `account-genesis`/`device-cert` untuk perangkat bersih yang di-enroll ulang; semua perangkat lain harus verifikasi ulang fingerprint root dan membuang certificate chain lama yang tidak dapat diverifikasi ke root baru. Revoke semua perangkat lama (termasuk yang tidak compromised) lalu enroll ulang dari perangkat bersih; rotasi recovery (`recovery-rotation`), rotasi K-ACC-WRAP epoch baru, dan rotasi semua K-RES + re-enkripsi konten (mengasumsikan root compromise berarti seluruh rantai kunci harus dianggap terekspos).
+3. **`root-rotation` statement:** payload `{oldRootPub, newRootPub, recoveryBundleKeyId}` dalam statement tipe 8 ber-`directorySeq`/`prevHash` (format §8.2–§8.3), ditandatangani root lama; dipublikasikan. Client meminta pengguna memasukkan/membandingkan **root fingerprint baru** (dari sumber out-of-band: catatan/recovery file/percakapan dengan pemilik). Tanpa konfirmasi, client tetap memakai root lama dan menampilkan peringatan. Setelah dikonfirmasi, `rootPub` aktif di state lokal menjadi `newRootPub`; **tidak ada `account-genesis` baru** — genesis hanya seq 1. `initialWrapPub` tetap milik genesis; epoch wrapping yang ada tidak berubah oleh root rotation.
+4. **Re-issue kepercayaan:** root baru menandatangani `device-cert` baru (root path) untuk perangkat bersih yang di-enroll ulang pada seq berikutnya; semua perangkat lain harus verifikasi ulang fingerprint root dan membuang certificate chain lama yang tidak dapat diverifikasi ke root baru. Revoke semua perangkat lama (termasuk yang tidak compromised) lalu enroll ulang dari perangkat bersih; rotasi recovery (`recovery-rotation`), rotasi K-ACC-WRAP epoch baru, dan rotasi semua K-RES + re-enkripsi konten (mengasumsikan root compromise berarti seluruh rantai kunci harus dianggap terekspos). Bila root lama compromised dan menerbitkan statement tandingan, perangkat mengikuti aturan konflik §12.4 (root equivocation → fail-closed sampai verifikasi fingerprint out-of-band).
 5. **Account security:** revoke semua sesi server, re-auth/refresh password/email, aktifkan MFA bila ada, audit log, beri tahu pengguna.
 6. **Batas kejujuran:** jika penyerang memegang root lama + recovery material + sesi akun, secara kriptografis penyerang dapat mempublikasikan root rotation tandingan; tidak ada cara kriptografis murni untuk membedakan dua pemilik root. Pemisahnya adalah verifikasi fingerprint out-of-band oleh pengguna di perangkat yang bersih, kontrol server (re-auth, rate limit, session revoke, notifikasi), dan integritas client (T-10/T-11). Konten yang sudah didekripsi penyerang tidak dapat ditarik kembali. Ini dinyatakan eksplisit.
 
@@ -218,35 +268,86 @@ Urutan wajib:
 - **Restore:** perangkat baru mengambil root bundle (server/file) + memasukkan recovery material/passphrase → membuka root bundle → verifikasi root fingerprint → buka envelope K-RES via K-REC-X → lanjut enrollment Path B (§5.3).
 - **Abuse/loss:** tidak ada reset password/admin bypass yang dapat memulihkan konten tanpa recovery material; rate limit + audit + re-auth untuk operasi recovery; rotasi recovery setelah kompromi. Kehilangan recovery material + semua perangkat = data tidak dapat dipulihkan (§14).
 
-## 12. Key directory, initial trust, dan deteksi perubahan
+## 12. Key directory, initial trust, dan resolusi konflik
 
-### 12.1 Struktur
+### 12.1 Struktur, trust anchor, dan state lokal
 
-- **Directory** = urutan signed statement tipe 8 per akun (`account-genesis`, `device-cert`, `revocation`, `wrap-rotation`, `root-rotation`, `recovery-rotation`), masing-masing membawa `directorySeq` (naik satu per statement) dan `issuerKeyId`. Server menyimpan record statement + `prevHash` (SHA-256 byte statement sebelumnya); client memverifikasi signature dan `prevHash`/sequence secara lokal.
-- **Trust anchor** = root fingerprint yang dipin: `F = BLAKE2b-256("TBD-ROOT-FP-v1" || rootPub || accountId)`, ditampilkan sebagai grup angka/hex untuk perbandingan manusia.
-- **TOFU (Trust On First Use):** perangkat pertama mem-pin fingerprint root yang dibuatnya. Perangkat berikutnya mem-pin root dari `account-genesis` **setelah** pengguna memverifikasi fingerprint tersebut out-of-band (membandingkan dengan perangkat pertama/catatan/recovery material). Jika pengguna melewati langkah ini, penggantian root/pubkey pada kontak pertama **tidak terdeteksi** — risiko TOFU yang diungkap.
-- **Enrollment Path A:** SAS + root fingerprint ditampilkan di kedua perangkat dan dibandingkan pengguna; QR langsung memindahkan public key + nonce + fingerprint tanpa kanal server. SAS mencegah MITM pada pertukaran request; root fingerprint mencegah server menyajikan root palsu. SAS bukan pengganti verifikasi fingerprint out-of-band.
-- **Out-of-band verification:** tampilkan fingerprint root (dan fingerprint recovery untuk verifikasi cadangan) di Security Center; pengguna membandingkan dengan perangkat lain/catatan saat pairing, setelah rotasi root, atau bila ada peringatan.
+- **Directory** = satu chain hash-linked per akun berisi signed statement tipe 8 (`account-genesis`, `device-cert`, `revocation`, `wrap-rotation`, `wrap-rotation-commit`, `wrap-rotation-abort`, `root-rotation`, `recovery-rotation`). Setiap statement membawa `directorySeq` (naik satu per statement) dan **`prevHash` di dalam canonical JSON payload yang ditandatangani issuer** (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.1–§8.5). Server hanya menyimpan/menyajikan byte statement; record `prevHash`/urutan milik server tidak dipercaya.
+- **`statementHash`** = SHA-256 berdomain atas byte envelope tipe 8 lengkap (termasuk signature); `prevHash` statement N = `statementHash` statement N-1. Untuk seq 1 (genesis), `prevHash = BLAKE2b-256("TBD-STATEMENT-GENESIS-v1" || rootPub || ASCII(accountId))`.
+- **Trust anchor** = root fingerprint yang dipin: `F = BLAKE2b-256("TBD-ROOT-FP-v1" || rootPub || accountId)`, ditampilkan sebagai grup angka/hex untuk perbandingan manusia. Perangkat menyimpan `rootPub` dan `rootFingerprint` sekaligus.
+- **State lokal terverifikasi** (disimpan terenkripsi lokal, ikut backup terenkripsi): `{rootFingerprint, rootPub, lastSeq, lastHeadHash, knownDevices, revokedCertHashes, wrapEpoch, wrapPub, pendingRotation, supersededHashes, seenHashes}`. State hanya dimajukan lewat transaksi atomik setelah statement lolos seluruh pemeriksaan.
+- **TOFU:** perangkat pertama mem-pin fingerprint root + head genesis yang dibuatnya. Perangkat berikutnya mem-pin root dari `account-genesis` **setelah** pengguna memverifikasi fingerprint out-of-band (perangkat pertama/catatan/recovery material). Bila pengguna melewati verifikasi, penggantian root/pubkey pada kontak pertama tidak terdeteksi — risiko TOFU yang diungkap.
+- **Enrollment Path A:** SAS + root fingerprint ditampilkan di kedua perangkat dan dibandingkan pengguna; QR memindahkan public key + nonce + fingerprint tanpa kanal server. SAS mencegah MITM pada pertukaran request; root fingerprint mencegah server menyajikan root palsu.
+- **Out-of-band verification:** tampilkan fingerprint root (dan fingerprint recovery) di Security Center; pengguna membandingkan dengan perangkat lain/catatan saat pairing, setelah rotasi root, atau saat ada peringatan.
 
-### 12.2 Deteksi perubahan
+### 12.2 F-13: verifikasi `prevHash` dan perilaku rantai
 
-Client harus:
+Client memverifikasi setiap statement terhadap **state lokal**, bukan terhadap metadata server, dengan urutan `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.4: parse ketat → signature atas byte diterima → canonical JSON + cross-check header↔payload → trust anchor → otorisasi issuer pada state sebelum statement → `directorySeq == lastSeq + 1` dan `prevHash == lastHeadHash` (genesis: anchor) → aturan tipe → hitung `statementHash` → update atomik.
 
-1. Memverifikasi setiap statement: signature, chain ke pinned root, capability issuer, sequence = terakhir + 1, `prevHash` cocok, tidak revoked.
-2. Menyimpan state lokal: `{rootFingerprint, lastSeq, lastStatementHash, knownDevices, wrapEpoch}`. Statement dengan sequence ≤ `lastSeq` tetapi hash/log berbeda = **rollback/forgery** → tolak, kunci data yang sedang diproses gagal, tampilkan peringatan keamanan.
-3. Menolak device-cert baru yang tidak diminta (tampilkan notifikasi untuk konfirmasi pengguna; enrollment yang sah seharusnya disertai persetujuan di perangkat lama).
-4. Menolak `wrap-rotation` ke epoch yang lebih lama atau melompati sequence; menolak envelope dengan `epoch`/`keyVersion` di luar state directory yang sudah diverifikasi.
-5. Mewajibkan konfirmasi fingerprint out-of-band untuk `root-rotation`; menampilkan peringatan untuk `recovery-rotation`.
-6. Membandingkan directory head (`lastSeq`, `lastStatementHash`) antar perangkat lewat kanal yang ada (mis. saat pairing/SAS, kirim hash head; jika berbeda, tampilkan peringatan dan minta sinkronisasi) sebagai mitigasi parsial split-view.
-7. Menolak memakai public key perangkat/collaborator yang chain-nya tidak valid atau statusnya revoked/konflik.
+**Perilaku:**
 
-### 12.3 Jaminan vs mitigasi (jujur)
+| Kondisi | Perilaku |
+|---|---|
+| Missing statement (gap/`prevHash` tak dikenal) | Tahan kemajuan; jangan terapkan statement setelah gap; state lokal tetap; minta statement hilang; fail-closed untuk trust baru/epoch baru/commit rotasi; baca konten yang sudah dipercaya tetap boleh. |
+| Duplikat identik (`directorySeq` + `statementHash` sama) | Idempoten: abaikan. |
+| Duplikat berbeda/konflik (`directorySeq` sama, hash berbeda) | Fail-closed sesuai §12.4; jangan terapkan salah satu; hanya root-signed `supersedes`/root-signed statement yang dapat menyelesaikan. |
+| Rollback (head lebih pendek atau hash berbeda pada seq ≤ `lastSeq`) | Tolak; jangan turunkan state; jangan hapus state lokal; anggap split-view/fork sampai terbukti sebaliknya. |
+| Fork (dua rantai valid dari prefix sama) | Fail-closed; bekukan kemajuan; peringatan keamanan; root-signed `supersedes` atau verifikasi out-of-band/recovery. |
+
+### 12.3 F-14: publikasi dan verifikasi public key wrapping awal
+
+Dipilih **Pendekatan A**: `initialWrapEpoch = 1`, `initialWrapKeyId = K-ACC-WRAP-PUB:1`, dan `initialWrapPub` (X25519 public key 32 byte) berada di `account-genesis` yang ditandatangani K-ACC-ROOT.
+
+| Pertanyaan | Jawaban desain |
+|---|---|
+| Cara perangkat pertama menerbitkan | Saat setup, perangkat 1 membuat `K-ACC-WRAP-1`; menandatangani `account-genesis` (seq 1) berisi `rootPub`, `recoveryPub`, `initialWrapEpoch`, `initialWrapKeyId`, `initialWrapPub`; menyimpan `initialWrapPub` sebagai `wrapPub` state; mem-pin fingerprint root + `statementHash` genesis. Server hanya menerima statement bertanda tangan. |
+| Cara perangkat kedua memverifikasi | Path A: memverifikasi genesis dengan `rootPub` yang fingerprint-nya cocok dengan SAS/out-of-band; memeriksa `directorySeq = 1`, `prevHash = genesis anchor`, `initialWrapEpoch = 1`, `initialWrapKeyId`; membuka `device-key grant` epoch 1 lalu memeriksa `crypto_scalarmult_base(private key hasil unwrap) == initialWrapPub`; envelope K-RES epoch 1 hanya diterima bila epoch/pub cocok state. Ketidakcocokan → tolak grant. Path B: recovery material → buka root bundle → verifikasi root fingerprint yang dimasukkan pengguna → verifikasi genesis yang sama sebelum memakai/menerbitkan epoch baru. |
+| Cara collaborator memperoleh public key akun lain | Collaborator membaca chain akun tersebut (dari directory server) dan memverifikasi: fingerprint root akun cocok dengan yang diverifikasi out-of-band/QR/kanal terautentikasi, genesis valid, chain berurutan sampai head, tidak ada konflik/rollback. `wrapPub` aktif = `initialWrapPub` bila belum ada `wrap-rotation-commit`, atau `newPub` commit terakhir yang berantai dari epoch 1. Envelope hanya dibuat ke `wrapPub` itu. Bila fingerprint tidak dapat diverifikasi, client tidak membungkus/mempercayai key (fail-closed, error terlihat). |
+| Binding ke account identity | `initialWrapPub` berada dalam statement yang sama dengan `rootPub` dan ditandatangani root; hash statement (termasuk `prevHash` anchor) dirantai ke fingerprint root; setiap epoch berikutnya ditandatangani issuer ber-capability `key.rotate` dan `oldPub` harus sama dengan public key aktif sebelumnya. |
+| Hubungan dengan rotasi berikutnya | Epoch 1 hanya dari genesis. Rotasi wajib `newEpoch = oldEpoch + 1`, `oldPub = wrapPub` aktif (epoch 1 = `initialWrapPub`), tidak boleh melompat/ mundur; `wrap-rotation-commit` mengubah `wrapPub` aktif ke `newPub`. `initialWrapPub` tetap tersimpan di genesis sebagai awal rantai. |
+| Mencegah server mengganti public key awal | Mengubah `initialWrapPub` (atau field genesis lain) menggagalkan signature root dan mengubah `statementHash` genesis → mismatch dengan head yang dipin (seq 1). Server yang menyajikan genesis berbeda = konflik seq 1 → fail-closed. Server hanya dapat menahan genesis (DoS), tidak dapat mengganti tanpa terdeteksi. |
+
+### 12.4 F-16: matriks resolusi konflik deterministik
+
+Sebelum menerapkan resolusi, client menilai **enam hal terpisah**:
+
+| Pemeriksaan | Menjawab | Gagal → |
+|---|---|---|
+| **Signature validity** | Apakah byte ditandatangani issuer yang dirujuk? | Tolak statement; tidak ada perubahan state. |
+| **Issuer authorization** | Apakah issuer berwenang **pada state sebelum statement** (root chain, capability, `delegationDepth`, cert belum revoked)? | Tolak statement; signature valid tidak cukup. |
+| **Statement ordering** | Apakah `directorySeq`/`prevHash` menyambung ke state terverifikasi? | Gap → tahan; rollback/fork → fail-closed. |
+| **Revocation effective time** | Apakah cert/device sudah revoked pada posisi statement? | Statement setelah revocation oleh issuer tidak sah; revocation ke depan, tidak retroaktif. |
+| **Trust anchor validity** | Apakah rootPub cocok dengan fingerprint yang dipin/terkonfirmasi out-of-band? | Tolak; `root-rotation` tanpa konfirmasi fingerprint tidak diterapkan. |
+| **Split-view detection** | Apakah pandangan server cocok dengan head perangkat lain? | Selisih head → alarm split-view/fork; fail-closed untuk trust/rotasi baru sampai rekonsiliasi. |
+
+**Aturan per kasus:**
+
+| # | Kasus | Aturan deterministik | Jika tidak dapat diselesaikan |
+|---|---|---|---|
+| 1 | Dua device mengeluarkan statement dengan sequence sama | Byte identik → duplikat diabaikan. Berbeda: **root-signed menang** atas delegated (delegated ditolak, peringatan). Dua-duanya delegated → tidak ada yang diterapkan pada seq itu; chain berhenti di seq sebelumnya. Dua-duanya root-signed berbeda → root equivocation. | Dua delegated berbeda atau dua root berbeda → **fail-closed**; hanya statement root-signed dengan `supersedes: [hash yang bentrok]` pada seq itu (atau statement root-signed berikutnya yang merujuk konflik) yang dapat melanjutkan chain; jika tidak ada → recovery/verifikasi fingerprint out-of-band. |
+| 2 | Dua device mengeluarkan revocation yang bertentangan | Revocation mengikat `deviceCertHash` + `deviceId`, berlaku ke depan mulai posisinya; dua revocation untuk cert yang sama = idempoten (keduanya me-revoke). Revocation vs `device-cert` untuk `deviceId` sama: cert sebelum revocation → revoked; cert setelah revocation hanya sah bila issuer berwenang, memakai key perangkat baru, dan memicu notifikasi pengguna; revocation delegated tidak membatalkan revocation root-signed. A dan B saling me-revoke pada seq sama → keduanya ditolak sebagai konflik; kedua perangkat dianggap tidak dipercaya/suspended. | Konflik revocation pada seq sama → **fail-closed** untuk perangkat yang disengketakan; root-signed `revocation`/`supersedes` dari recovery menjadi pemutus. |
+| 3 | Device issuer dicabut setelah menerbitkan statement | Otorisasi dinilai pada posisi statement: bila issuer sah pada state sebelum seq statement, statement **tetap valid** (riwayat tidak di-rollback); bila seq statement ≥ seq revocation (atau konflik seq) → statement tidak sah. DRAFT/commit rotasi dari issuer yang sudah revoked sebelum commit **tidak sah**; harus abort + draft baru dengan keypair epoch baru oleh issuer sah. Rotasi yang sudah COMMITTED tetap berlaku kecuali disupersede root-signed. | Statement/rotasi dari issuer revoked → ditolak; pemulihan lewat root-signed (`revocation`/`supersedes`/rotasi korektif) + recovery. |
+| 4 | Server menahan statement yang valid | Gap terdeteksi (`directorySeq` melompat/`prevHash` tak dikenal). Client tidak maju, tidak menerapkan statement setelah gap, meminta statement hilang, membandingkan head dengan perangkat lain; state lama tetap untuk baca konten yang sudah dipercaya; tidak ada trust baru/commit rotasi/epoch baru. | Bila server terus menahan → **fail-closed** untuk operasi baru (availability/DoS, bukan pemalsuan); enrollment perangkat baru gagal tanpa rantai lengkap/out-of-band; pengguna dapat pindah kanal/QR atau recovery. |
+| 5 | Server menyajikan directory berbeda ke perangkat berbeda | Perbandingan head `{lastSeq, lastHeadHash, rootFingerprint}` lewat SAS/QR/kanal terautentikasi; deteksi rollback/fork dari respons server terhadap state lokal; setiap perubahan tak terduga memicu notifikasi. | Tidak terdeteksi penuh tanpa key transparency. Bila terdeteksi → **fail-closed** untuk trust/rotasi/tulis baru sampai rekonsiliasi out-of-band; key transparency tetap rencana. |
+| 6 | Root-signed statement bertentangan dengan delegated-device statement | Pada seq sama: root-signed menang. Root-signed dengan `supersedes` dapat membatalkan statement delegated yang sudah diterima sebelumnya: perangkat mundur ke prefix sebelum statement yang disupersede, menghitung ulang state, membatalkan rotasi/trust turunannya, dan menampilkan peringatan. Root-signed tanpa `supersedes` di seq berikutnya berlaku normal. | Dua root-signed berbeda (root equivocation) → **fail-closed**; konfirmasi fingerprint out-of-band + recovery/root rotation. |
+| 7 | Perangkat kembali online dengan state lokal tertinggal | Bila rantai server memperpanjang state lokal (`prevHash` setiap langkah cocok dengan head lokal) → terapkan berurutan, tangani notifikasi perubahan. Bila divergensi pada/di bawah head lokal → rollback/fork ditolak, state lokal dipertahankan. DRAFT rotasi yang tertinggal: lihat §7.4 (grant, smoke test, ack; envelope epoch lama yang sempat dibuat ditandai perlu re-wrap, data lokal tidak hilang). | Gap tak terisi → tahan; divergensi → **fail-closed** untuk trust/rotasi baru; re-wrap konten baru di epoch aktif (bukan silent data loss). |
+| 8 | Perangkat baru belum mempunyai trusted directory checkpoint | Bootstrap wajib dengan fingerprint yang diverifikasi out-of-band (Path A SAS/QR dari perangkat sah, atau Path B recovery material/catatan): unduh chain lengkap, verifikasi genesis (`rootPub` cocok fingerprint, `prevHash` = genesis anchor), jalankan verifikasi §8.4 untuk setiap statement, pin `{rootFingerprint, rootPub, lastSeq, lastHeadHash}`. Tanpa verifikasi fingerprint → hanya TOFU dengan risiko yang diungkap; jangan menerima signing/wrapping key dari server tanpa verifikasi. | Fingerprint tidak cocok/chain tidak valid/konflik → **fail-closed**; perangkat tidak boleh memakai key, membungkus envelope, atau melakukan enrollment sampai verifikasi selesai. |
+
+### 12.5 Klasifikasi hasil
+
+- **Valid dan terotorisasi pada posisi chain yang benar** → terapkan (dengan notifikasi untuk perubahan perangkat/rotasi).
+- **Signature valid tetapi issuer tidak berwenang, tercabut, atau melanggar capability/epoch** → tolak; signature valid tidak otomatis berarti statement diterima.
+- **Tidak dapat dipastikan (gap, konflik tak terselesaikan, root equivocation, split-view terdeteksi, anchor tidak cocok)** → **fail-closed**: jangan ubah trust/epoch/commit, jangan pakai key baru, tampilkan status error jujur, pertahankan data/kunci lama yang sudah dipercaya, minta verifikasi out-of-band atau recovery.
+
+### 12.6 Jaminan vs mitigasi (jujur)
 
 | Properti | Status di desain MVP | Catatan |
 |---|---|---|
-| Server tidak dapat memalsukan device cert, envelope, atau statement | **Jaminan desain** (verifikasi signature Ed25519 + chain ke pinned root) | Bergantung pada integritas client yang berjalan; server jahat dapat menyajikan client JS termodifikasi (T-10/T-11), di luar jaminan kriptografis ini |
-| Server tidak dapat mengganti public key perangkat yang sudah dipin tanpa terdeteksi | **Jaminan desain** untuk client yang memverifikasi chain + notifikasi perubahan; enrollment baru tetap butuh persetujuan pengguna/SAS | Server dapat menolak melayani (DoS) dan menahan update |
-| Rollback directory ke state lama | **Jaminan desain** (sequence + hash chain + state lokal) selama state lokal tidak dihapus/di-rollback bersama; perangkat baru yang belum punya state rentan TOFU | Backup state lokal perlu integritas |
+| Server tidak dapat mengubah `prevHash`, urutan, atau payload statement tanpa terdeteksi | **Jaminan desain** (F-13): `prevHash` + `directorySeq` + `statementType` + `issuerKeyId` + payload ada di canonical JSON yang ditandatangani; `statementHash` berantai; state lokal memverifikasi | Bergantung pada integritas client; server tetap dapat menahan statement (gap) → fail-closed/availability |
+| Server tidak dapat mengganti public key wrapping awal atau public key perangkat yang sudah dipin tanpa terdeteksi | **Jaminan desain** (F-14): `initialWrapPub` di genesis bertanda tangan root, terikat fingerprint + head; perubahan memutus signature/hash chain; perangkat baru/colaborator memverifikasi rantai | Server dapat menolak melayani (DoS); pengguna yang melewati verifikasi fingerprint tetap rentan TOFU |
+| Server tidak dapat memalsukan commit/ack rotasi atau mengaktifkan epoch tanpa statement sah | **Jaminan desain** (F-15): `wrap-rotation-commit` dan ack bertanda tangan; manifest/ack set terikat; client menolak epoch di luar chain | Bergantung pada client yang jujur; server dapat menahan grant/ack (DRAFT macet) → terlihat, tidak menghapus data |
+| Resolusi konflik directory deterministik dan fail-closed | **Jaminan desain** (F-16): urutan pemeriksaan tetap, root-signed supersede, konflik tak terselesaikan fail-closed | Split-view tanpa perbandingan head tidak terdeteksi; key transparency hanya rencana |
+| Rollback directory ke state lama | **Jaminan desain** (sequence + `prevHash` chain + state lokal) selama state lokal tidak dihapus/di-rollback bersama; perangkat baru tanpa pinned checkpoint rentan TOFU | Backup state lokal perlu integritas |
 | Verifikasi identitas pertama kali | **TOFU + verifikasi out-of-band (SAS/fingerprint)**; bukan jaminan absolut bila pengguna melewati verifikasi | Enrollment pertama sebelum ada perangkat lain rentan MITM bila recovery dikirim lewat server tanpa fingerprint check |
 | Server split-view (head berbeda ke perangkat berbeda) | **Tidak terdeteksi penuh**; hanya mitigasi perbandingan head antar perangkat + out-of-band | Key transparency log (Merkle append-only, inclusion/consistency proof) adalah **rencana**, bukan bagian MVP/klaim saat ini |
 | Server tidak dapat membaca konten/kunci | Jaminan desain (E2EE); belum diimplementasikan/diuji | Bergantung pada seluruh konstruksi, envelope, dan review independen |
@@ -292,7 +393,7 @@ Client harus:
 
 **Urutan tetap (konsisten dengan `INDEPENDENT_SECURITY_REVIEW_PLAN.md` §1 dan `STAGE_03_E2EE.md`):**
 
-1. Stage 03A Revision 1 (dokumen ini + empat dokumen keamanan lain + prompt stage) selesai dan di-commit.
+1. Stage 03A Revision 2 (dokumen ini + empat dokumen keamanan lain + prompt stage) selesai dan di-commit (base `78716bd`, 2026-12-19).
 2. **Independent design review** atas dokumen dan keputusan desain (termasuk calon ADR-0001/0002/0004 yang diturunkan dari dokumen ini).
 3. Assistant/maintainer menangani temuan review: perbaikan desain/dokumen, lalu **finalisasi ADR** (ADR-0001/0002/0004 beserta ADR kriptografi) dengan konfirmasi/review lanjutan bila perbaikan mengubah protokol.
 4. Setelah ADR final dan temuan Critical/High desain ditutup/diterima tertulis oleh reviewer, gate Stage 03B terbuka; Stage 03B dijalankan dengan prompt terpisah.
@@ -308,8 +409,10 @@ Client harus:
 - Key transparency log sebagai mitigasi split-view (rencana; butuh desain dan stage sendiri).
 - Dukungan passkey/WebAuthn dan hardware-backed key (peningkatan, bukan baseline yang diklaim).
 - Retensi konkret (hari/bulan) untuk envelope, statement, audit, backup (ADR operasional Stage 03B/08).
+- Nilai default `expiresAt` DRAFT rotasi, batas ukuran manifest/daftar grant, kebijakan `offlineWaivers` (revisi 2: waiver eksplisit pengguna, tercatat di commit bertanda tangan), dan apakah chain global per akun cukup untuk MVP.
+- Test vector silang libsodium ↔ noble untuk canonical JSON statement, `statementHash`, manifest hash, dan ack hash.
 
 ## 18. Status dan bukti
 
-- Stage 03A hanya dokumentasi/analisis. Tidak ada kriptografi, dependency, schema, auth, atau IndexedDB yang diubah; tidak ada secret/plaintext key yang tersimpan.
+- Stage 03A Revision 2 hanya dokumentasi/analisis. Tidak ada kriptografi, dependency, schema, auth, atau IndexedDB yang diubah; tidak ada secret/plaintext key yang tersimpan.
 - Belum diimplementasikan/diuji: SEC-04..SEC-09, SEC-18, SEC-19 dan seluruh multi-device/recovery/rotation/delegation/directory tests. Status: **Design Ready for Independent Review**; bukan Stage 03 acceptance, bukan E2EE Verified.
