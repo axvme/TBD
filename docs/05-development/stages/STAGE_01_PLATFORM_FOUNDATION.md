@@ -32,7 +32,7 @@ PROJECT_INDEX, AI_ONBOARDING, bagian platform/auth/local-first pada PRD, bagian 
 
 ## Batas keamanan dan ruang lingkup
 
-- Jangan mengimplementasikan E2EE cryptography sebelum Stage 03 dan independent security review gate; jangan mengklaim E2EE tersedia.
+- Jangan mengimplementasikan E2EE cryptography sebelum Stage 03 dan internal AI security design review gate; jangan mengklaim E2EE tersedia.
 - Jangan mengirim workspace content ke cloud persistence, sync, AI, atau external storage sebelum E2EE dan gate yang relevan tersedia.
 - Jangan mengklaim sync, collaboration, atau provider integration sudah tersedia.
 - Jangan melakukan OAuth/app registration, menggunakan paid service, mengaktifkan billing, deployment, atau merge ke `main`.

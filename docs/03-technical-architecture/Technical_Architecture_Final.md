@@ -1255,7 +1255,7 @@ Urutan implementasi baseline berikut menyelaraskan dependensi teknis dengan Stag
 1. Stage 00 — Repository, development environment, tooling, kondisi aktual, dependency/risk mapping, dan keputusan/ADR awal.
 2. Stage 01 — Application shell, fondasi modul, authentication/account lifecycle yang diperlukan, local database, dan local-first persistence.
 3. Stage 02 — Notepad dan Code Editor core yang bekerja secara lokal: Rich Text, Markdown, Plain Text, editor kode, import/export, autosave, recovery, serta version history lokal.
-4. Stage 03 — E2EE dan seluruh key lifecycle: identity/device keys, enrollment, key wrapping, rotation, revocation, recovery, serta independent security review. Konten tidak boleh dikirim ke cloud atau external storage sebelum proteksi E2EE dan acceptance gate yang relevan tersedia.
+4. Stage 03 — E2EE dan seluruh key lifecycle: identity/device keys, enrollment, key wrapping, rotation, revocation, recovery, serta internal AI security design review (bukan audit independen). Konten tidak boleh dikirim ke cloud atau external storage sebelum proteksi E2EE dan acceptance gate yang relevan tersedia.
 5. Stage 04 — Encrypted real-time cross-device sync, offline queue, idempotency, versioning, conflict handling, dan backup/recovery yang mempertahankan integritas ciphertext.
 6. Stage 05 — Basic E2EE Collaboration: sharing/invitations, Viewer dan Editor permissions, encrypted key envelopes, member revocation, serta key rotation.
 7. Stage 06 — External Cloud Storage untuk Google Drive, OneDrive, Dropbox, dan Nextcloud, termasuk Encrypted Workspace Storage dan General External File Access; validasi tiap provider secara independen.

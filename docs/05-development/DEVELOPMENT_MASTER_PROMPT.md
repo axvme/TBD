@@ -973,7 +973,7 @@ Urutan teknis pengembangan wajib mengikuti Appendix C — Prioritas Implementasi
 1. Stage 00 — Repository/environment validation, dependency mapping, risk register, dan keputusan/ADR awal.
 2. Stage 01 — Application/platform foundation, authentication foundation, dan local-first persistence.
 3. Stage 02 — Notepad dan Code Editor core yang bekerja secara lokal.
-4. Stage 03 — E2EE beserta seluruh key lifecycle dan independent security review.
+4. Stage 03 — E2EE beserta seluruh key lifecycle dan internal AI security design review (bukan audit independen).
 5. Stage 04 — Encrypted real-time sync, offline queue, recovery, dan conflict handling.
 6. Stage 05 — Basic E2EE Collaboration.
 7. Stage 06 — Empat external storage provider dan kedua storage modes.

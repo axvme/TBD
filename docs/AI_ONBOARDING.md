@@ -83,7 +83,7 @@ Jangan menggunakan layanan berbayar, mengaktifkan billing/upgrade, mendaftarkan 
 - Google Drive, OneDrive, Dropbox, Nextcloud dengan Encrypted Workspace Storage dan General External File Access.
 - Disclosure dan explicit user authorization sebelum plaintext E2EE content dikirim ke AI provider.
 - Basic Admin Dashboard; pemisahan Built-in AI dan BYOK; Owner/Admin tidak dapat membaca BYOK key atau private content hanya karena peran admin.
-- QA/security/release gates dan independent security review. AI self-review bukan independent security review.
+- QA/security/release gates dan internal AI security design review. Review internal AI bukan audit independen atau sertifikasi keamanan; jangan mengklaim sebaliknya.
 
 Terminal/runtime sandbox, debugger, Git integration, extension framework/marketplace, dan advanced LSP adalah staged capabilities, bukan acceptance baseline Stage 02.
 

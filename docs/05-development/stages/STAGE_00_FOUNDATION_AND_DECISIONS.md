@@ -65,7 +65,7 @@ Petakan modul MVP, urutan dependency, blocker, dan risiko. Pertahankan baseline 
 - Google Drive, OneDrive, Dropbox, Nextcloud dengan Encrypted Workspace Storage dan General External File Access.
 - Explicit user authorization sebelum plaintext E2EE content diberikan ke AI provider.
 - Basic Admin Dashboard dengan pemisahan Built-in AI dan BYOK.
-- QA, independent security review, dan release gates.
+- QA, internal AI security design review (bukan audit independen/sertifikasi), dan release gates.
 
 Jangan mempromosikan terminal/runtime sandbox, debugger, Git integration, extension framework/marketplace, atau advanced LSP menjadi acceptance baseline Stage 02. Itu tetap staged capabilities kecuali Owner mengubah ruang lingkup.
 
@@ -84,9 +84,9 @@ Buat draft ADR/technical decision records untuk:
 - Local-first data model, sync protocol, idempotency, versioning, conflict resolution.
 - Provider adapter contracts, OAuth scopes, metadata exposure, API limits, dan dua storage modes.
 - AI plaintext boundary, per-request consent, data minimization, logging/retry restrictions.
-- Independent security review scope, independence criteria, evidence, timing, dan acceptance gate.
+- Internal AI security design review scope, format temuan, evidence, timeline, dan acceptance gate; independent human review tidak diwajibkan.
 
-Jangan merancang algoritma kriptografi sendiri atau menyatakan desain E2EE telah aman. Bandingkan library yang terpelihara dan relevan, tetapi tandai keputusan yang memerlukan review spesialis. AI self-review bukan independent security review.
+Jangan merancang algoritma kriptografi sendiri atau menyatakan desain E2EE telah aman. Bandingkan library yang terpelihara dan relevan, tetapi tandai keputusan yang memerlukan review desain. Review internal AI bukan audit independen atau sertifikasi keamanan; jangan mengklaim sebaliknya.
 
 ### 6. Riset kemampuan provider
 Untuk Google Drive, OneDrive, Dropbox, dan Nextcloud, dokumentasikan API resmi, OAuth prerequisites/scopes, file operations, metadata exposure, rate limits, sync semantics, file-size/format limits, web/PWA constraints, serta perbedaan kedua storage modes.

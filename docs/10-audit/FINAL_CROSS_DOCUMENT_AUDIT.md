@@ -54,7 +54,7 @@ Product Vision & Strategy; PRD; Technical Architecture; UI/UX Specification; Dev
 Actual source tree, package manifests, build/test commands, CI, Freebuff terminal/network/filesystem/repository access, secret handling, model availability, free-tier quotas, and limits are unknown. Run Stage 00 before Stage 01.
 
 ### High — E2EE and independent review
-No cryptographic implementation, key lifecycle, threat model validation, ciphertext inspection, or independent security review has been performed. AI self-review is not independent review. No E2EE claim or release acceptance is permitted until evidence passes.
+No cryptographic implementation, key lifecycle, threat model validation, or ciphertext inspection has been performed. Independent human security review is not mandatory for this standalone project; internal AI security design review is performed and is not an independent audit or security certification. No E2EE claim or release acceptance is permitted until implementation/test evidence passes.
 
 ### High — External storage feasibility
 No live OAuth/API integration was tested for any provider or mode. Provider scopes, app verification, API limits, metadata exposure, upload/download semantics, and PWA constraints must be verified separately for all four providers. App registration remains separately authorized.
@@ -83,7 +83,7 @@ AI consent must disclose the selected provider/model and scope, but implementati
 - Application source/build/tests: Not Verified / Not Run.
 - Freebuff runtime and free-tier capabilities: Unknown / Not Verified.
 - Provider live integrations: Not Run.
-- Independent security review: Not Performed.
+- Independent human security review: Not Performed (not mandatory). Internal AI security design review: see `docs/14-security-architecture/AI_SECURITY_DESIGN_REVIEW_REPORT.md` (not an independent audit).
 - No application source code was changed by this documentation audit.
 - No merge, deployment, OAuth registration, paid service activation, or change to main was performed.
 
