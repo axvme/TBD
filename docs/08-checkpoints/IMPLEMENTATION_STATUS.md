@@ -13,7 +13,7 @@ Status vocabulary: Planned, In Progress, Implemented, Tested, Verified, Blocked,
 | Email delivery (verification/reset) | Later stage | Blocked | Needs email provider/credentials; disabled delivery default, local dev mailbox gated, contract + local tests only |
 | PostgreSQL auth persistence | Stage 01/later | Not Verified | Drizzle schema compiled; no database connection, migration run, or integration test |
 | Redacted observability | Stage 01 | Tested | `packages/observability` 5 tests + web/API test assertions that content/tokens/passwords/emails are absent from logs |
-| CI workflow (lint/typecheck/test/build) | Stage 01 | Not Run (GitHub) | Workflow file added; equivalent commands run locally and pass; GitHub Actions execution not observed |
+| CI workflow (lint/typecheck/test/build) | Stage 01 | Verified — Pass | GitHub Actions run `50413182248` on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`; install, lint, typecheck, test, build all succeeded |
 | PWA manifest/service worker | Later stage | Not Verified | Not implemented in Stage 01 |
 | Notepad | MVP | Not Verified | Placeholder only; Stage 02 |
 | Code Editor | MVP | Not Verified | Placeholder only; Stage 02 |
