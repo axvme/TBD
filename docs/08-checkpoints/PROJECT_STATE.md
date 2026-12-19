@@ -23,14 +23,15 @@
 
 ## Stage status
 - Stage 00: executed as validation/planning only and reviewed from the GitHub review bundle. No application code was created in Stage 00.
-- Stage 01: **Executed — awaiting assistant review** (2026-12-19). Implemented responsive shell, theme foundation, typed contracts, Dexie local-first persistence with v1→v2 migration, guest/local mode, guest→account migration with conflict detection/confirmation/rollback, vendor-neutral `AuthService` contract, locally tested Fastify auth/session lifecycle with in-memory reference repository, disabled Google Sign-In reflected truthfully, redacted structured logging, env validation, lint/typecheck/test/build scripts, CI workflow file, and Playwright E2E. Evidence: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+- Stage 01: **Reviewed — accepted for foundation scope** (2026-12-19). Implemented responsive shell, theme foundation, typed contracts, Dexie local-first persistence with v1→v2 migration, guest/local mode, guest→account migration with conflict detection/confirmation/rollback, vendor-neutral `AuthService` contract, locally tested Fastify auth/session lifecycle with in-memory reference repository, disabled Google Sign-In reflected truthfully, redacted structured logging, env validation, lint/typecheck/test/build scripts, CI workflow, and Playwright E2E. Evidence: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
 - Stages 02–08: prepared and dependency-gated; retain the approved sequence. Stage 02 must not start automatically.
 - Stage 00 provider research is documentation-only. Live provider tests remain for Stage 06.
 - E2EE ADRs remain drafts. Independent specialist review is mandatory before Stage 03 acceptance; no security assurance is claimed.
 
 ## Verification status
-- Stage 01 local verification (at base `aa2037a` + Stage 01 changes): `pnpm lint` Pass, `pnpm typecheck` Pass, `pnpm test` Pass (46 Vitest tests), `pnpm build` Pass (5 packages), Playwright E2E Pass (3/3 Chromium headless against local web preview + Fastify API). Details and scope in `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
-- Stage 01 deferred/not active: live Google OAuth (needs Owner OAuth registration), production email delivery, PostgreSQL persistence (Drizzle schema compiled but not connected/tested), E2EE, cloud sync, collaboration, external storage adapters, AI Workspace, Admin Dashboard, PWA manifest/service worker, GitHub Actions run of the CI workflow.
+- Stage 01 verification (at base `aa2037a` + Stage 01 changes): `pnpm lint` Pass, `pnpm typecheck` Pass, `pnpm test` Pass (46 Vitest tests), `pnpm build` Pass (5 packages), Playwright E2E Pass (3/3 Chromium headless against local web preview + Fastify API). Details and scope in `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+- GitHub Actions CI: **Pass** on Stage 01 commit `e588a4848b2265f2259de680fe7adf3dac3bba94` (run `50413182248`); install, lint, typecheck, test, and build all succeeded.
+- Stage 01 deferred/not active: live Google OAuth (needs Owner OAuth registration), production email delivery, PostgreSQL persistence (Drizzle schema compiled but not connected/tested), E2EE, cloud sync, collaboration, external storage adapters, AI Workspace, Admin Dashboard, PWA manifest/service worker.
 - Auth in Stage 01 uses an in-memory reference repository; accounts and sessions do not survive an API restart and no production persistence is claimed.
 - Provider live integration tests: Not Run.
 - Independent security review: Not Performed.
