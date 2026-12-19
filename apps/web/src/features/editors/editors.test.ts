@@ -494,7 +494,7 @@ describe("import validation and export artifacts", () => {
     expect(exportKindsForFormat("code").map((item) => item.kind)).toEqual(["code"]);
   });
 
-  it("triggers browser download and honest print dialog behavior", () => {
+  it("triggers browser download for export artifacts", () => {
     const createObjectURL = vi.fn(() => "blob:test");
     const revokeObjectURL = vi.fn();
     const originalCreate = URL.createObjectURL;
@@ -515,6 +515,72 @@ describe("import validation and export artifacts", () => {
       clickSpy.mockRestore();
       URL.createObjectURL = originalCreate;
       URL.revokeObjectURL = originalRevoke;
+    }
+  });
+
+  it("opens a print popup, isolates the opener before writing sanitized HTML, and triggers print", () => {
+    const artifact = buildExportArtifact(
+      {
+        title: "Judul",
+        format: "markdown",
+        content: "# Halo\n\n<script>alert('jahat')</script>\n\n[luar](https://example.com/page)",
+        language: "plaintext",
+      },
+      "print-markdown",
+    );
+    const events: string[] = [];
+    const written: string[] = [];
+    let opener: unknown = window;
+    const popup = {
+      get opener() {
+        return opener;
+      },
+      set opener(value: unknown) {
+        opener = value;
+        events.push("opener-isolated");
+      },
+      document: {
+        open: () => events.push("document.open"),
+        write: (html: string) => {
+          events.push("document.write");
+          written.push(html);
+        },
+        close: () => events.push("document.close"),
+      },
+      focus: () => events.push("focus"),
+      print: () => events.push("print"),
+    };
+    const originalOpen = window.open;
+    const openMock = vi.fn(() => {
+      events.push("window.open");
+      return popup;
+    });
+    window.open = openMock as unknown as typeof window.open;
+    vi.useFakeTimers();
+    try {
+      expect(printExportArtifact(artifact)).toBe(true);
+      expect(openMock).toHaveBeenCalledWith("", "_blank");
+      expect(popup.opener).toBeNull();
+      expect(events).toEqual([
+        "window.open",
+        "opener-isolated",
+        "document.open",
+        "document.write",
+        "document.close",
+        "focus",
+      ]);
+      expect(written).toEqual([artifact.content]);
+      expect(written[0]).toContain("<h1>Halo</h1>");
+      expect(written[0]).toContain('href="https://example.com/page"');
+      expect(written[0]).toContain('rel="noopener noreferrer nofollow"');
+      expect(written[0]).not.toMatch(/<script/i);
+      expect(written[0]).not.toContain("alert('jahat')");
+      expect(events).not.toContain("print");
+      vi.advanceTimersByTime(50);
+      expect(events.filter((event) => event === "print")).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+      window.open = originalOpen;
     }
   });
 

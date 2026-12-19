@@ -1,7 +1,7 @@
 # Handoff
 
 ## Task and status
-- Stage 02 — Inti Professional Notepad dan Code Editor: **Executed — awaiting assistant review** (2026-12-19). Changes are uncommitted/unpushed in the Freebuff workspace.
+- Stage 02 — Inti Professional Notepad dan Code Editor: **Executed — koreksi audit selesai; menunggu review assistant** (2026-12-19). Source is committed/pushed (`490a3d696fc3b45b14af72ea402a4af162bd71d3`); CI run `50452958441` passed.
 - Stage 01 — Fondasi Aplikasi dan Platform Local-First: **Reviewed — accepted for foundation scope** (2026-12-19).
 - Stage 00 was previously executed/reviewed; its `STAGE_00_REVIEW_BUNDLE.md` remains the archival snapshot.
 - Stage 03 has not started and requires its own prompt after Stage 02 review; independent security review is mandatory before Stage 03 acceptance.
@@ -9,17 +9,17 @@
 ## Repository state
 - Repository: axvme/TBD.
 - Authorized working branch: `docs/cross-document-audit-2026-12`; remote tip before Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`.
-- Stage 02 workspace branch: `freebuff/fb99e7f3639d9bba1c387a5f`, based on `09c11af...`. Stage 02 changes are not committed/pushed because Stage 02 prompt requires separate authorization for commit/push.
+- Stage 02 source commit: `490a3d696fc3b45b14af72ea402a4af162bd71d3` on `docs/cross-document-audit-2026-12`; root reports added in commits `a769d2b` (Stage 02) and `fb10c5e` (Stage 01). Audit correction (print/PDF popup flow, report reconciliation, CI evidence) is on the working branch; corrective commit and CI run are recorded after push. `main` remains `a2b39f6d9bc7cfe87ffce295e4b178cc18e54d23`.
 - Stage 01 was committed/pushed to `docs/cross-document-audit-2026-12` after verification; `main` was not touched. No PR, merge, or deployment was created.
 - Working tree note: individual `docs/11-stage-00/*` files remain untracked in the Freebuff workspace and were intentionally not part of Stage 01/02 commits. Ignored `.tools/` holds local VM workarounds and screenshots; do not commit it.
 - No unrelated user changes were overwritten.
 
 ## Stage 02 deliverables
 - Contracts/local data: extended `DocumentFormat` with `"code"`; added language/favorite/lastOpenedAt/deletedAt/originalFilename/unsupportedFormat with safe defaults; editor preferences; Dexie schema remains v2 with normalization on read; repository lifecycle methods (favorite/recent/open/duplicate/move/soft delete/restore/permanent delete), transaction fix for project moves.
-- Web editors: `apps/web/src/features/editors/` modules for language registry (`languages.ts`), Markdown pipeline (`markdown.ts`), Rich Text sanitization/export (`rich-text.ts`), text stats/line-ending helpers (`text-stats.ts`), recovery snapshots (`recovery.ts`), import/export (`import-export.ts`), search helpers (`search.ts`), components (`CodeMirrorEditor`, `RichTextEditor`, `FindReplaceBar`, `DocumentLibrary`, `DocumentTabs`, `MobileAccessoryBar`, `useEditorSession`, `EditorWorkspace`).
+- Web editors: `apps/web/src/features/editors/` modules for language registry (`languages.ts`), Markdown pipeline (`markdown.ts`), Rich Text sanitization/export (`rich-text.ts`), text stats/line-ending helpers (`text-stats.ts`), recovery snapshots (`recovery.ts`), import/export (`import-export.ts`), search helpers (`search.ts`), components (`CodeMirrorEditor`, `RichTextEditor`, `FindReplaceBar`, `DocumentLibrary`, `DocumentTabs`, `MobileAccessoryBar`, `useEditorSession`, `EditorWorkspace`). Audit correction: `printExportArtifact()` opens the popup without `noopener`, sets `popup.opener = null` before writing sanitized HTML, and returns `false` only for a genuinely blocked popup.
 - Library pages: `apps/web/src/features/library/DocumentListPages.tsx` (File with local trash, Favorites, Recent); router wired to real notepad/code-editor routes with `?doc=` support.
 - Integration: updated `AppShell`, shell store (dirty status + focus mode), Home/Projects/Settings copy, query keys, global theme/syntax/editor styles; added Tiptap 2.11.5, CodeMirror 6 packages, marked/marked-highlight, highlight.js, DOMPurify, Radix Dropdown Menu dependencies.
-- Tests: `apps/web/src/features/editors/editors.test.ts` (23 unit tests), `apps/web/src/test/editors.test.tsx` (8 RTL tests), `apps/web/src/test/setup.ts` (CodeMirror jsdom polyfills), `apps/web/e2e/editors.spec.ts` (5 E2E tests), extended `packages/local-db/src/local-db.test.ts` (13 tests).
+- Tests: `apps/web/src/features/editors/editors.test.ts` (24 unit tests after audit correction, including print popup success/opener isolation and blocked popup), `apps/web/src/test/editors.test.tsx` (8 RTL tests), `apps/web/src/test/setup.ts` (CodeMirror jsdom polyfills), `apps/web/e2e/editors.spec.ts` (5 E2E tests), extended `packages/local-db/src/local-db.test.ts` (13 tests).
 - Docs/checkpoints: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`; updated README Development section, PROJECT_INDEX, PROJECT_STATE, ARCHITECTURE, IMPLEMENTATION_STATUS, TASK_LOG, CHANGELOG, NEXT_TASK, HANDOFF, KNOWN_ISSUES.
 
 ## Implemented behavior (verified locally)
@@ -33,6 +33,7 @@
 - AI remains optional/offline; no content sent to AI or server.
 
 ## Verification evidence (commands and results)
+### Initial local verification (before commit)
 - `pnpm lint`: Pass (0 errors/warnings in Stage 02 code).
 - `pnpm typecheck`: Pass (5 packages).
 - `pnpm test`: Pass — 80 Vitest tests (contracts 8, observability 5, local-db 13, api 15, web 39 = app 8 + editor unit 23 + editor RTL 8).
@@ -41,7 +42,15 @@
 - Visual review: 4 Playwright screenshots inspected (Markdown desktop light split/preview, Code Editor desktop dark, Rich Text mobile 390 px, Code Editor tablet 820 px); saved only under ignored `.tools/shots/`.
 - Preview: Vite dev server on port 3000 shown in preview panel.
 - Environment workaround: after VM restart, Playwright Chromium was reinstalled locally and E2E used `LD_LIBRARY_PATH`/`FONTCONFIG_FILE` under ignored `.tools/`; nothing was committed. Dev server stopped on runner restart; start it again with `cd apps/web && pnpm exec vite --host 0.0.0.0 --port 3000 --strictPort`.
-- GitHub Actions CI: Not Run for Stage 02 (uncommitted). Stage 01 CI run `50413182248` passed on `e588a4848b2265f2259de680fe7adf3dac3bba94`.
+- GitHub Actions CI: Stage 02 source commit `490a3d696fc3b45b14af72ea402a4af162bd71d3` passed in run `50452958441`; root report commits `a769d2b` and `fb10c5e` passed in runs `50455396760` and `50455555245`. Stage 01 run `50413182248` passed on `e588a4848b2265f2259de680fe7adf3dac3bba94`.
+
+### Audit correction verification (2026-12-19)
+- `pnpm lint`: Pass.
+- `pnpm typecheck`: Pass (5 packages).
+- `pnpm test`: Pass — 81 Vitest tests (contracts 8, observability 5, local-db 13, api 15, web 40 = app 8 + editor unit 24 + editor RTL 8).
+- `pnpm build` with `VITE_API_BASE_URL=http://127.0.0.1:3001`: Pass.
+- Playwright E2E: Pass — 8/8 (3 Stage 01 + 5 Stage 02).
+- Corrective commit and CI run are recorded in the report/checkpoints after push.
 
 ## Deferred / not active (do not claim otherwise)
 - E2EE/key lifecycle, cloud sync/offline queue engine, Basic Collaboration, external storage providers, AI Workspace/BYOK, Admin Dashboard, PWA manifest/service worker, LSP/IntelliSense/diagnostics, terminal/debugger/execution/Git/extensions, direct PDF library, independent security review.
@@ -51,7 +60,7 @@
 - Preferences are per device (key `"app"`), not yet per account scope.
 
 ## Next action
-Assistant reviews Stage 02 report and diff. If accepted, separate authorization is required for commit/push to `docs/cross-document-audit-2026-12` (exclude `docs/11-stage-00/`), then verify CI. Stage 03 does not start automatically and is dependency-gated; independent security review is required before Stage 03 acceptance.
+Assistant reviews Stage 02 report, diff, print/PDF audit correction, and CI evidence. Stage 03 does not start automatically and is dependency-gated; independent security review is required before Stage 03 acceptance. No E2EE, cloud sync, or production-readiness claim is made.
 
 ## Separate action boundaries
-No permission was inferred or used for paid services, billing/upgrade, OAuth/app registration, destructive actions, merge to `main`, deployment, or (for Stage 02) commit/push. Assistant owns routine technical decisions, reviewer research, token-broker design, and preparation of CI/branch-protection recommendations. Owner action remains necessary only for separate external consequences such as authorizing commit/push if not already authorized, OAuth app registration, paid funding/hosting/billing, GitHub settings requiring Owner authority, merge, and deployment.
+No permission was inferred or used for paid services, billing/upgrade, OAuth/app registration, destructive actions, merge to `main`, or deployment. Assistant owns routine technical decisions, reviewer research, token-broker design, and preparation of CI/branch-protection recommendations. Owner action remains necessary only for separate external consequences such as OAuth app registration, paid funding/hosting/billing, GitHub settings requiring Owner authority, merge, and deployment.

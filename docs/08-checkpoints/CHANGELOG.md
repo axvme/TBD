@@ -2,14 +2,20 @@
 
 Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
-## 2026-12-19 — Stage 02 professional Notepad and Code Editor core (local, uncommitted)
+## 2026-12-19 — Stage 02 audit correction: print/PDF flow and report reconciliation
+- Fixed `printExportArtifact()`: open the popup without the `noopener` feature flag (browsers return `null` for it even on success), set `popup.opener = null` immediately before writing content, trigger focus and delayed `print()`, and return `false` only for a genuinely blocked popup. Sanitized export content is unchanged and script-free.
+- Added unit test for successful popup opening, opener-isolation order before writing, sanitized HTML/link attributes, and print invocation; retained blocked-popup and sanitized export tests.
+- Reconciled Stage 02 reports and checkpoints with verified GitHub facts: source commit `490a3d696fc3b45b14af72ea402a4af162bd71d3`, GitHub Actions CI run `50452958441` conclusion `success`; root report commits `a769d2b`/`fb10c5e` passed CI runs `50455396760`/`50455555245`. `main` remains unchanged.
+- Verification of correction (local): `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass (81 Vitest tests, editor unit 24); `pnpm build` Pass; Playwright E2E 8/8 Pass. Corrective commit and CI recorded after push. No E2EE, cloud sync, collaboration, provider file operations, AI, LSP, terminal/debugger/execution, direct PDF generation, or production-readiness claim.
+
+## 2026-12-19 — Stage 02 professional Notepad and Code Editor core
 - Added local Professional Notepad modes: Rich Text (Tiptap/ProseMirror toolbar, tables, task lists, links, sanitized HTML), Markdown (CodeMirror 6 editor + sanitized GFM preview with editor/preview/split modes), and Plain Text.
 - Added Code Editor core with CodeMirror 6, approved language registry (28 options including JSX/TSX), on-demand syntax highlighting, large-document parser skip, tabs with keyboard navigation, find/replace (case/regex), undo/redo, go-to-line, language selection, word wrap/line numbers/tab/font settings, and truthful LSP-inactive status.
 - Added document lifecycle: create/open/rename/favorite/recent/duplicate/move project/import/export, soft delete to local trash with restore and confirmed permanent delete; wired File/Favorites/Recent pages and `?doc=` links.
 - Added byte-validating import (rejects empty/binary/invalid UTF-8/oversized without touching original), exact preservation of unknown text files including UTF-8 BOM, CRLF/CR, and Unicode before and after editing, and exports for Markdown/HTML/TXT/original code plus browser print-dialog PDF.
 - Added debounced autosave, saved/dirty/saving/error states, conflict handling + save-as-copy, synchronous localStorage recovery snapshots with explicit restore/discard banner, unsaved close protection, focus mode, responsive mobile library/explorer dialogs, and mobile keyboard accessory bar.
 - Extended contracts/local-db (code format, language/favorite/lastOpenedAt/deletedAt/originalFilename/unsupportedFormat, editor preferences, lifecycle repository methods) while keeping Dexie schema v2 via read normalization.
-- Verification (local only): `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass (80 Vitest tests); `pnpm build` Pass; Playwright E2E 8/8 Pass; 4 screenshots inspected. Changes are **uncommitted/unpushed**; GitHub Actions CI for Stage 02 Not Run. No E2EE, sync, collaboration, provider file operations, AI, LSP, terminal/debugger/execution, or direct PDF claims. Report: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`.
+- Initial local verification (before commit): `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass (80 Vitest tests); `pnpm build` Pass; Playwright E2E 8/8 Pass; 4 screenshots inspected. GitHub evidence: source commit `490a3d696fc3b45b14af72ea402a4af162bd71d3`, GitHub Actions CI run `50452958441` conclusion `success`; root report commits `a769d2b`/`fb10c5e` passed CI runs `50455396760`/`50455555245`. Audit correction above. No E2EE, sync, collaboration, provider file operations, AI, LSP, terminal/debugger/execution, direct PDF, or production-readiness claims. Report: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` and root `STAGE_02_IMPLEMENTATION_REPORT.md`.
 
 ## 2026-12-19 — Stage 01 review and CI verification
 - Reviewed Stage 01 implementation report, source/architecture boundaries, repository commit, and GitHub Actions evidence.

@@ -303,10 +303,15 @@ export function downloadExportArtifact(artifact: ExportArtifact): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Opens a script-free HTML document in a new window and triggers print/PDF. */
+/**
+ * Opens a script-free HTML document in a new window, isolates the opener, and triggers print/PDF.
+ * The popup must be opened without the `noopener` feature flag because browsers return null for
+ * that flag even when the window opens; opener isolation is applied immediately on the handle.
+ */
 export function printExportArtifact(artifact: ExportArtifact): boolean {
-  const popup = window.open("", "_blank", "noopener,noreferrer");
+  const popup = window.open("", "_blank");
   if (!popup) return false;
+  popup.opener = null;
   popup.document.open();
   popup.document.write(artifact.content);
   popup.document.close();

@@ -1,9 +1,11 @@
 # Stage 02 — Laporan Implementasi Inti Professional Notepad dan Code Editor
 
 - Tanggal eksekusi: 2026-12-19.
-- Branch kerja lokal: `freebuff/fb99e7f3639d9bba1c387a5f`.
-- Base commit sebelum Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd` (remote `docs/cross-document-audit-2026-12`).
-- Status: **Executed — awaiting assistant review**. Perubahan Stage 02 **belum di-commit dan belum di-push** karena prompt Stage 02 tidak memberi otorisasi commit/push. Tidak ada PR, merge, deploy, atau perubahan `main`.
+- Branch kerja: `docs/cross-document-audit-2026-12` (workspace lokal: `freebuff/fb99e7f3639d9bba1c387a5f`).
+- Base commit sebelum Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`.
+- Commit sumber Stage 02: `490a3d696fc3b45b14af72ea402a4af162bd71d3` (sudah di-commit dan di-push ke branch kerja).
+- GitHub Actions CI Stage 02: run `50452958441`, conclusion `success` (https://github.com/axvme/TBD/actions/runs/50452958441).
+- Status: **Executed — koreksi audit selesai; menunggu review assistant**. Stage 02 sudah ada di GitHub dan CI lulus. Laporan ini juga disalin ke root `STAGE_02_IMPLEMENTATION_REPORT.md`. Status ini bukan production-readiness atau independent security review.
 - `docs/11-stage-00/` tetap untracked dan tidak diubah.
 
 ## 1. Ringkasan hasil
@@ -27,7 +29,7 @@
 - **Kompatibilitas format**: impor `.md`/`.markdown`/`.txt`/`.log` di Notepad tetap sesuai formatnya. Format lain/impor tak dikenal tidak dikonversi: disimpan sebagai format `code` dengan `unsupportedFormat`/`originalFilename` bila perlu, lalu diarahkan ke Code Editor dengan pemberitahuan.
 - **Ukuran impor**: maksimum 2.000.000 byte/karakter, selaras dengan batas `content` pada skema kontrak; pelanggaran ditolak dengan pesan ukuran eksplisit.
 - **Line ending**: CodeMirror menormalkan baris ke LF di memori; helper `toLf`/`applyLineEnding` mengembalikan gaya line ending asli dokumen (CRLF/CR/LF) pada setiap perubahan sehingga file impor tidak berubah diam-diam. BOM UTF-8 dipertahankan (`TextDecoder` dengan `ignoreBOM: true`).
-- **Ekspor PDF**: hanya melalui dialog cetak browser dengan label jujur "Cetak / Simpan sebagai PDF"; tidak ada library PDF dan tidak ada klaim pembuatan PDF langsung. Popup yang diblokir dilaporkan sebagai error di dialog ekspor.
+- **Ekspor PDF**: hanya melalui dialog cetak browser dengan label jujur "Cetak / Simpan sebagai PDF"; tidak ada library PDF dan tidak ada klaim pembuatan PDF langsung. Popup dibuka tanpa flag `noopener` (browser mengembalikan `null` untuk flag itu meski jendela terbuka), lalu `popup.opener = null` diset segera sebelum konten ditulis agar opener terisolasi. Popup yang benar-benar diblokir dilaporkan sebagai error di dialog ekspor. Konten ekspor tetap tanpa skrip.
 - **Pemulihan**: snapshot sinkron `tbd:recovery:v1:<scope>:<documentId>` di localStorage saat `beforeunload`/`pagehide`/hidden-in-flight gagal, dan saat tab kotor ditutup tanpa menyimpan. Banner hanya muncul bila snapshot berbeda dari dokumen tersimpan; pengguna memilih "Pulihkan perubahan" atau "Buang draf pemulihan". Snapshot dihapus setelah simpan sukses.
 - **Penyimpanan & konflik**: update memakai `baseVersion`; konflik tidak menimpa diam-diam. UI menampilkan error simpan, tombol "Coba simpan lagi" dan "Simpan sebagai salinan".
 
@@ -75,7 +77,9 @@
 
 ## 4. Hasil verifikasi aktual
 
-Semua perintah dijalankan di workspace Freebuff pada base `09c11af` + perubahan Stage 02 yang belum di-commit.
+### 4.1 Verifikasi lokal awal (sebelum commit)
+
+Semua perintah di bawah ini dijalankan di workspace Freebuff pada base `09c11af` + perubahan Stage 02 yang saat itu belum di-commit.
 
 | Perintah | Hasil |
 |---|---|
@@ -86,14 +90,34 @@ Semua perintah dijalankan di workspace Freebuff pada base `09c11af` + perubahan 
 | `pnpm --filter @tbd/web exec playwright test` (setelah build web dengan API URL) | Pass — 8/8 test Chromium headless: `e2e/app.spec.ts` 3 test Stage 01 + `e2e/editors.spec.ts` 5 test Stage 02 |
 | Pemeriksaan visual (Playwright screenshot) | 4 tangkapan layar diperiksa: Markdown desktop terang (split + pratinjau), Code Editor desktop gelap, Rich Text mobile 390 px, Code Editor tablet 820 px; tata letak terbaca, toolbar membungkus, tanpa overflow horizontal yang terlihat |
 | Dev server / preview | Vite dev server di port 3000 berjalan dan ditampilkan di panel preview Freebuff |
-| GitHub Actions CI | **Not Run** untuk Stage 02 — perubahan belum di-commit/di-push; CI Stage 01 tetap Pass pada `e588a48` |
+| GitHub Actions CI saat verifikasi lokal awal | Not Run untuk perubahan yang belum di-commit; CI Stage 01 saat itu Pass pada `e588a48` |
 | Independent security review | Not Performed (bukan ruang lingkup Stage 02) |
 
 Catatan lingkungan: setelah checkpoint VM, Chromium Playwright diinstal ulang lokal (`pnpm --filter @tbd/web exec playwright install chromium`) dan E2E memakai `LD_LIBRARY_PATH`/`FONTCONFIG_FILE` di `.tools/` (di-ignore Git). Tidak ada artefak workaround yang di-commit.
 
+### 4.2 Bukti GitHub untuk Stage 02
+
+| Item | Hasil |
+|---|---|
+| Commit sumber Stage 02 | `490a3d696fc3b45b14af72ea402a4af162bd71d3` — `Stage 02: implement local Notepad and Code Editor core`; di-push ke `docs/cross-document-audit-2026-12` |
+| GitHub Actions CI Stage 02 | Pass — run `50452958441`, conclusion `success`; https://github.com/axvme/TBD/actions/runs/50452958441 |
+| Laporan di root repositori | `STAGE_02_IMPLEMENTATION_REPORT.md` ditambahkan di commit `a769d2b`; laporan Stage 01 di root di commit `fb10c5e`; CI untuk kedua commit tersebut juga `success` (run `50455396760` dan `50455555245`) |
+| `main` | Tidak diubah; tetap `a2b39f6d9bc7cfe87ffce295e4b178cc18e54d23` |
+| Independent security review | Not Performed (bukan ruang lingkup Stage 02) |
+
+### 4.3 Koreksi audit — print/PDF flow dan rekonsiliasi laporan
+
+- **Akar masalah:** `printExportArtifact()` di `apps/web/src/features/editors/import-export.ts` memanggil `window.open("", "_blank", "noopener,noreferrer")`. Dengan flag `noopener`, browser mengembalikan `null` meski popup benar-benar terbuka. Fungsi lalu mengembalikan `false`, sehingga UI salah melaporkan popup diblokir.
+- **Perbaikan:** popup dibuka dengan `window.open("", "_blank")`; tepat setelah itu `popup.opener = null` diset sebelum `document.open()`, `document.write()`, dan `document.close()`; fokus dan `print()` setelah 50 ms tetap. Popup yang benar-benar `null` mengembalikan `false`. Sanitasi HTML tidak diubah dan tidak ada skrip yang ditambahkan.
+- **Test ditambah:** test unit sukses membuka popup, memeriksa urutan `opener-isolated` sebelum penulisan konten, memastikan HTML tersanitasi (tanpa `<script>`, tautan memakai `rel="noopener noreferrer nofollow"`), dan memastikan `print()` dipanggil setelah 50 ms. Test popup diblokir tetap ada; test ekspor tersanitasi yang sudah ada tetap lulus.
+- **Verifikasi lokal koreksi (2026-12-19):** `pnpm lint` Pass; `pnpm typecheck` Pass (5 package); `pnpm test` Pass — 81 test Vitest (contracts 8, observability 5, local-db 13, api 15, web 40 = app 8 + editor unit 24 + editor RTL 8); `VITE_API_BASE_URL=http://127.0.0.1:3001 pnpm build` Pass; Playwright E2E Pass 8/8.
+- **Commit dan CI koreksi:** commit koreksi dan hasil GitHub Actions CI dicatat setelah push ke branch kerja.
+
 ### Cakupan test utama
 
-- **Unit editor (`editors.test.ts`, 23 test)**: pemetaan semua ekstensi bahasa yang disetujui + filename khusus + bahasa tak dikenal + heuristik konten; ambang dokumen besar; render GFM (tabel, task list, highlight kode); sanitasi Markdown/HTML/Rich Text (script, event handler, img remote, `javascript:`, style berbahaya, link rel); ekspor Markdown/Rich Text; pencarian plain/case/regex, regex invalid, replacement `$` literal dan capture group, pencarian lintas segmen; statistik kata/karakter Unicode/waktu baca; line ending dan helper round-trip CRLF/CR/BOM; snapshot pemulihan (simpan/baca/hapus/JSON rusak/storage error/diff); impor persis (BOM, CRLF, Unicode), routing format, penolakan kosong/biner/UTF-8 invalid/terlalu besar, serta artefak ekspor dan popup cetak diblokir.
+### Cakupan test utama
+
+- **Unit editor (`editors.test.ts`, 24 test)**: pemetaan semua ekstensi bahasa yang disetujui + filename khusus + bahasa tak dikenal + heuristik konten; ambang dokumen besar; render GFM (tabel, task list, highlight kode); sanitasi Markdown/HTML/Rich Text (script, event handler, img remote, `javascript:`, style berbahaya, link rel); ekspor Markdown/Rich Text; pencarian plain/case/regex, regex invalid, replacement `$` literal dan capture group, pencarian lintas segmen; statistik kata/karakter Unicode/waktu baca; line ending dan helper round-trip CRLF/CR/BOM; snapshot pemulihan (simpan/baca/hapus/JSON rusak/storage error/diff); impor persis (BOM, CRLF, Unicode), routing format, penolakan kosong/biner/UTF-8 invalid/terlalu besar, artefak ekspor, popup cetak sukses dengan isolasi opener dan konten tersanitasi, serta popup cetak diblokir.
 - **Local DB (`local-db.test.ts`, 13 test)**: seluruh test Stage 01 tetap lulus + default field baru untuk baris lama; favorit, recent, `markDocumentOpened` tanpa menaikkan versi, duplikat judul unik, simpan preferensi editor; pindah proyek dan lepas proyek; soft delete/restore/hapus permanen/konflik; konten file tak dikenal (BOM/CRLF/emoji) dan dokumen besar 300.000+ karakter tetap utuh.
 - **RTL editor (`editors.test.tsx`, 8 test)**: buka Markdown via `?doc=`, pratinjau tersanitasi, favorit, rename + indikator belum tersimpan + simpan; banner pemulihan (pulihkan/buang) tanpa menimpa diam-diam; buat Rich Text dan autosave; Code Editor menampilkan bahasa/status LSP/encoding dan mengganti bahasa; format tak dikenal; halaman File dengan filter dan buka dokumen; Sampah lokal (pulihkan, hapus permanen dengan konfirmasi).
 - **E2E editor (`editors.spec.ts`, 5 test)**: Rich Text (toolbar tebal, rename, favorit, autosave, reload restore, tidak overflow); Markdown (mode tampilan, pratinjau aman, cari/ganti, status, unduh `.md` persis); Plain Text (proteksi tutup tab kotor, banner pemulihan setelah simulasi sesi terputus, hapus ke Sampah → pulihkan → hapus permanen); Code Editor (highlighting, go-to-line, ganti bahasa, cari/ganti, mode fokus + Escape, dua tab + navigasi panah, reload restore tab, impor file tak dikenal `data.xyz` dengan BOM/CRLF/emoji lalu ekspor byte-identik, edit tetap CRLF/BOM lalu ekspor byte-identik, tolak biner); mobile/tablet (dialog library/explorer, accessory bar Markdown/Plain/Code, tanpa overflow horizontal).
@@ -113,8 +137,8 @@ Catatan lingkungan: setelah checkpoint VM, Chromium Playwright diinstal ulang lo
 | Pembuatan PDF langsung | Not implemented | Hanya dialog cetak browser (Simpan sebagai PDF) dengan label jujur |
 | Google Sign-In, email delivery, PostgreSQL | Not configured / Not Verified | Sama seperti Stage 01; tidak diubah di Stage 02 |
 | PWA manifest/service worker | Not implemented | Stage berikutnya |
-| Commit/push Stage 02, PR, merge, deploy | Not authorized | Prompt Stage 02 tidak memberi otorisasi commit/push; menunggu review assistant dan otorisasi terpisah |
-| CI GitHub Actions untuk Stage 02 | Not Run | Perubahan belum di-commit/di-push |
+| Commit/push Stage 02 | Done | Commit sumber `490a3d696fc3b45b14af72ea402a4af162bd71d3` di branch `docs/cross-document-audit-2026-12`; laporan root di `a769d2b`/`fb10c5e`. Tidak ada PR, merge, deploy, atau perubahan `main` |
+| CI GitHub Actions untuk Stage 02 | Pass | Run `50452958441` pada commit `490a3d6` conclusion `success`; run laporan root `50455396760`/`50455555245` juga `success` |
 | Independent security review | Not Performed | Wajib sebelum penerimaan Stage 03 |
 
 ## 6. Risiko dan catatan
@@ -124,11 +148,10 @@ Catatan lingkungan: setelah checkpoint VM, Chromium Playwright diinstal ulang lo
 - PDF tidak dibuat sebagai file langsung; pengguna memakai dialog cetak browser. Popup yang diblokir ditampilkan sebagai error yang dapat ditindaklanjuti.
 - Batas impor 2.000.000 byte (selaras batas konten kontrak) dan batas dokumen besar 500.000 karakter untuk menonaktifkan parser berat sementara.
 - Bundle web bertambah karena Tiptap, CodeMirror, marked, highlight.js, dan DOMPurify; peringatan ukuran chunk Vite tetap ada dan belum ada code splitting route.
-- Test E2E berjalan lokal di VM Freebuff; belum ada bukti CI GitHub Actions untuk Stage 02 karena belum di-commit/di-push.
+- Test E2E berjalan lokal di VM Freebuff. GitHub Actions CI untuk Stage 02 menjalankan lint, typecheck, test, dan build dan lulus; E2E bukan bagian dari workflow CI tersebut.
 - Tidak ada klaim E2EE, sinkronisasi cloud, kolaborasi, provider file, LSP, terminal, debugger, eksekusi kode, atau AI.
 
 ## 7. Tindakan berikutnya
 
-1. Assistant meninjau laporan ini, diff Stage 02, dan bukti verifikasi lokal.
-2. Jika disetujui, Owner/assistant memberi otorisasi terpisah untuk commit/push Stage 02 ke branch `docs/cross-document-audit-2026-12` (tanpa `docs/11-stage-00/`), lalu verifikasi CI GitHub Actions.
-3. Stage 03 (`STAGE_03_E2EE.md`) tetap dependency-gated; jangan mulai otomatis. Independent security review wajib sebelum penerimaan Stage 03.
+1. Assistant meninjau laporan ini, diff Stage 02, koreksi audit, dan bukti CI GitHub Actions.
+2. Stage 03 (`STAGE_03_E2EE.md`) tetap dependency-gated; jangan mulai otomatis. Independent security review wajib sebelum penerimaan Stage 03. Tidak ada klaim E2EE, cloud sync, atau production readiness.

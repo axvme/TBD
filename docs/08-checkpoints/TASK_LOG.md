@@ -56,3 +56,12 @@ Append one entry per meaningful task. Never record an operation as successful be
 - Not Run/Deferred: commit/push, GitHub Actions CI for Stage 02, E2EE, cloud sync, collaboration, provider file ops, AI Workspace, LSP/terminal/debugger/execution/Git/extensions, direct PDF generation, independent security review.
 - Report: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`; README and checkpoints updated.
 - Next action: assistant review; separate authorization for commit/push; do not start Stage 03 automatically.
+
+## 2026-12-19 — Stage 02 audit corrections: print flow, report reconciliation, CI
+- Objective: Fix print/PDF popup handling, reconcile Stage 02 reports/checkpoints with verified GitHub facts, and run verification before committing the correction.
+- Root cause: `printExportArtifact()` used `window.open("", "_blank", "noopener,noreferrer")`; with `noopener`, browsers return `null` even when the popup opens, so a successful open was reported as blocked.
+- Correction: open popup with `window.open("", "_blank")`, set `popup.opener = null` immediately before `document.open/write/close`, keep focus and delayed `print()`, return `false` only when `window.open()` returns `null`. Sanitization unchanged; no scripts added. Added unit test for successful popup, opener isolation order, sanitized HTML, and print invocation; blocked-popup and sanitized export tests retained.
+- GitHub facts reconciled: Stage 02 source commit `490a3d696fc3b45b14af72ea402a4af162bd71d3`; GitHub Actions CI run `50452958441` conclusion `success`. Root report commits `a769d2b` and `fb10c5e` passed CI runs `50455396760` and `50455555245`. `main` remains `a2b39f6d9bc7cfe87ffce295e4b178cc18e54d23`.
+- Local verification of correction: `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass — 81 Vitest tests (web 40 = app 8 + editor unit 24 + editor RTL 8); `pnpm build` with `VITE_API_BASE_URL=http://127.0.0.1:3001` Pass; Playwright E2E Pass 8/8.
+- Reports/checkpoints updated: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` (synced to root `STAGE_02_IMPLEMENTATION_REPORT.md`), README, PROJECT_INDEX, PROJECT_STATE, NEXT_TASK, HANDOFF, ARCHITECTURE, IMPLEMENTATION_STATUS, KNOWN_ISSUES, CHANGELOG.
+- Corrective commit and CI run are recorded after push to `docs/cross-document-audit-2026-12`. No `docs/11-stage-00/`, `.tools/`, build output, or test artifacts committed. No PR, merge, deploy, or Stage 03 start.
