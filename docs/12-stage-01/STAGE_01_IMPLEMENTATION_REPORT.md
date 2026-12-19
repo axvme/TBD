@@ -91,7 +91,7 @@ Semua perintah dijalankan di workspace Freebuff pada base `aa2037a` + perubahan 
 | `pnpm test` | Pass — 46 test Vitest: contracts 8, observability 5, local-db 10, api 15, web 8 |
 | `pnpm build` | Pass — contracts, observability, local-db, api (tsup), web (Vite; bundle ~559 kB, peringatan ukuran chunk) |
 | E2E (`pnpm --filter @tbd/web exec playwright test` setelah build web dengan `VITE_API_BASE_URL=http://127.0.0.1:3001`) | Pass — 3/3 test Chromium headless |
-| CI GitHub Actions | Not Run — workflow ditambahkan, belum dieksekusi di GitHub |
+| CI GitHub Actions | Pass — GitHub Actions run #1 berhasil pada commit `e588a4848b2265f2259de680fe7adf3dac3bba94`; lint, typecheck, test, build seluruhnya sukses |
 
 Cakupan test utama:
 
@@ -120,7 +120,7 @@ Di VM Freebuff ini, Chromium headless Playwright memerlukan library sistem dan k
 | AI Workspace / BYOK | Not implemented | Stage 07; tidak ada konten dikirim ke AI |
 | Admin Dashboard | Not implemented | Stage 08 |
 | PWA manifest/service worker | Not implemented | Tidak termasuk kriteria acceptance Stage 01 yang diminta; tetap baseline arsitektur untuk stage berikutnya |
-| CI workflow di GitHub Actions | Not Run | Workflow file ada; belum dieksekusi di GitHub |
+| CI workflow di GitHub Actions | Verified — Pass | Run #1 (`50413182248`) pada commit Stage 01; seluruh langkah install, lint, typecheck, test, build sukses |
 | Independent security review | Not Performed | Wajib sebelum Stage 03 acceptance |
 
 ## 6. Risiko dan catatan
@@ -132,8 +132,10 @@ Di VM Freebuff ini, Chromium headless Playwright memerlukan library sistem dan k
 - Uji live provider, email nyata, OAuth, PostgreSQL, dan security review belum dilakukan; tidak ada klaim atas hal tersebut.
 - Branch protection belum diubah (tetap keputusan Owner O-6).
 
-## 7. Tindakan berikutnya
+## 7. Hasil review dan tindakan berikutnya
 
-1. Assistant review bukti Stage 01 dan issue corrective instructions bila perlu.
-2. Owner memutuskan O-1..O-6 sesuai kebutuhan stage berikutnya; O-2 (OAuth) tetap diperlukan sebelum Google Sign-In/Stage 06.
-3. Setelah review, lanjut ke Stage 02 (`STAGE_02_EDITORS.md`) dengan prompt terpisah. Jangan mulai Stage 02 otomatis dari Stage 01.
+- Review assistant: **Accepted for Stage 01 foundation scope**, berdasarkan commit, laporan, dan CI GitHub Actions yang sukses. Penerimaan ini bukan production/security certification dan tidak mengubah status item deferred.
+- CI GitHub Actions run #1 (`50413182248`) berhasil pada commit `e588a4848b2265f2259de680fe7adf3dac3bba94`; laporan lokal awal diperbarui agar sesuai bukti remote.
+- Tidak ada corrective source-code change yang diperlukan untuk menutup Stage 01 sesuai acceptance scope-nya. Keterbatasan auth in-memory, plaintext local storage sebelum E2EE, dan seluruh integrasi deferred tetap wajib dipertahankan secara transparan.
+- Berikutnya: siapkan prompt Stage 02 secara terpisah. Stage 02 tidak dimulai otomatis.
+- Assistant menangani keputusan teknis rutin, pencarian kandidat independent security reviewer, token-broker design, dan persiapan branch-protection recommendation. Owner hanya diperlukan untuk tindakan eksternal terpisah seperti registrasi OAuth, persetujuan biaya/hosting, perubahan pengaturan GitHub yang memerlukan kewenangan Owner, merge, dan deployment.
