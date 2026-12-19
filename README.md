@@ -69,7 +69,7 @@ Technical Architecture	docs/03-technical-architecture/Technical_Architecture_Fin
 UI/UX Specification	docs/04-ui-ux/UI_UX_Specification_Final.md
 Development Master Prompt	docs/05-development/DEVELOPMENT_MASTER_PROMPT.md
 Project Index	docs/PROJECT_INDEX.md
-Security Architecture (Stage 03A Revision 6, design only; internal AI review, not independent audit)	docs/14-security-architecture/
+Security Architecture (Stage 03A Revision 7, design only; internal AI review, not independent audit)	docs/14-security-architecture/
 AI Onboarding	docs/AI_ONBOARDING.md
 
 Read docs/PROJECT_INDEX.md to understand the documentation structure, authority, versions, and status.
