@@ -28,9 +28,11 @@ function isActivePath(pathname: string, to: AppPath): boolean {
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
-function SaveStatusIcon({ status }: { status: "idle" | "saving" | "saved" | "error" }) {
+function SaveStatusIcon({ status }: { status: "idle" | "dirty" | "saving" | "saved" | "error" }) {
   if (status === "saving") return <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />;
   if (status === "saved") return <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 text-success" />;
+  if (status === "dirty")
+    return <span aria-hidden="true" className="h-2 w-2 rounded-full bg-warning" />;
   if (status === "error") return <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 text-danger" />;
   return null;
 }
@@ -96,6 +98,7 @@ export function AppShell() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const sidebarCollapsed = useShellStore((state) => state.sidebarCollapsed);
+  const focusMode = useShellStore((state) => state.focusMode);
   const setSidebarCollapsed = useShellStore((state) => state.setSidebarCollapsed);
   const toggleSidebar = useShellStore((state) => state.toggleSidebar);
   const online = useShellStore((state) => state.online);
@@ -162,6 +165,7 @@ export function AppShell() {
         Lewati ke konten utama
       </a>
 
+      {!focusMode ? (
       <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-toolbar px-2 sm:px-4">
         <Button
           variant="ghost"
@@ -242,8 +246,10 @@ export function AppShell() {
           </Link>
         </div>
       </header>
+      ) : null}
 
       <div className="flex min-h-0 flex-1">
+        {!focusMode ? (
         <aside
           aria-label="Sidebar navigasi"
           className={clsx(
@@ -298,11 +304,17 @@ export function AppShell() {
             </Button>
           </div>
         </aside>
+        ) : null}
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <main id="main-content" tabIndex={-1} className="flex-1 p-4 focus:outline-none sm:p-6 lg:p-8">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className={clsx("flex-1 focus:outline-none", focusMode ? "p-0" : "p-4 sm:p-6 lg:p-8")}
+          >
             <Outlet />
           </main>
+          {!focusMode ? (
           <footer
             role="note"
             aria-label="Status lokal dan ketersediaan fitur"
@@ -319,6 +331,7 @@ export function AppShell() {
             <span aria-hidden="true">·</span>
             <span>E2EE belum aktif</span>
           </footer>
+          ) : null}
         </div>
       </div>
 

@@ -121,7 +121,7 @@ For AI coding agent instructions, see:
 
 docs/AI_ONBOARDING.md
 
-Development (Stage 01 foundation)
+Development (Stage 02 local editors)
 
 Requirements: Node.js 22+, pnpm 9.15.4 (Corepack or `npm install -g pnpm@9.15.4`).
 
@@ -138,7 +138,8 @@ Local development:
 - Copy `.env.example` to `.env` if you need to change local settings. Never put secrets in `VITE_*` variables.
 - `pnpm dev` starts the web app (http://localhost:5173) and the local API (http://localhost:3001).
 - Guest/local mode works without the API. The API is an in-memory local auth reference for Stage 01; accounts and sessions do not survive an API restart.
-- Email delivery, Google Sign-In, E2EE, cloud sync, collaboration, external storage, and AI Workspace are not active in Stage 01. See `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+- Stage 02 adds local-first Professional Notepad (Rich Text, Markdown, Plain Text) and Code Editor (CodeMirror 6) with local document lifecycle, import/export, autosave, and reload recovery. AI, LSP, terminal, debugger, and code execution are not active.
+- Email delivery, Google Sign-In, E2EE, cloud sync, collaboration, external storage, and AI Workspace are not active. See `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` (Stage 02) and `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md` (Stage 01).
 
 End-to-end tests (Playwright Chromium):
 
@@ -148,4 +149,4 @@ pnpm --filter @tbd/web exec playwright install chromium
 pnpm test:e2e
 ```
 
-Stage 01 structure: `apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`. CI workflow: `.github/workflows/ci.yml` (lint, typecheck, test, build).
+Repository structure: `apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`. CI workflow: `.github/workflows/ci.yml` (lint, typecheck, test, build). Stage 02 includes Playwright E2E in `apps/web/e2e/app.spec.ts` and `apps/web/e2e/editors.spec.ts`; Stage 02 changes were verified locally and are not committed/pushed until separate authorization.

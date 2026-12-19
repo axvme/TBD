@@ -2,6 +2,15 @@
 
 Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
+## 2026-12-19 — Stage 02 professional Notepad and Code Editor core (local, uncommitted)
+- Added local Professional Notepad modes: Rich Text (Tiptap/ProseMirror toolbar, tables, task lists, links, sanitized HTML), Markdown (CodeMirror 6 editor + sanitized GFM preview with editor/preview/split modes), and Plain Text.
+- Added Code Editor core with CodeMirror 6, approved language registry (28 options including JSX/TSX), on-demand syntax highlighting, large-document parser skip, tabs with keyboard navigation, find/replace (case/regex), undo/redo, go-to-line, language selection, word wrap/line numbers/tab/font settings, and truthful LSP-inactive status.
+- Added document lifecycle: create/open/rename/favorite/recent/duplicate/move project/import/export, soft delete to local trash with restore and confirmed permanent delete; wired File/Favorites/Recent pages and `?doc=` links.
+- Added byte-validating import (rejects empty/binary/invalid UTF-8/oversized without touching original), exact preservation of unknown text files including UTF-8 BOM, CRLF/CR, and Unicode before and after editing, and exports for Markdown/HTML/TXT/original code plus browser print-dialog PDF.
+- Added debounced autosave, saved/dirty/saving/error states, conflict handling + save-as-copy, synchronous localStorage recovery snapshots with explicit restore/discard banner, unsaved close protection, focus mode, responsive mobile library/explorer dialogs, and mobile keyboard accessory bar.
+- Extended contracts/local-db (code format, language/favorite/lastOpenedAt/deletedAt/originalFilename/unsupportedFormat, editor preferences, lifecycle repository methods) while keeping Dexie schema v2 via read normalization.
+- Verification (local only): `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass (80 Vitest tests); `pnpm build` Pass; Playwright E2E 8/8 Pass; 4 screenshots inspected. Changes are **uncommitted/unpushed**; GitHub Actions CI for Stage 02 Not Run. No E2EE, sync, collaboration, provider file operations, AI, LSP, terminal/debugger/execution, or direct PDF claims. Report: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`.
+
 ## 2026-12-19 — Stage 01 review and CI verification
 - Reviewed Stage 01 implementation report, source/architecture boundaries, repository commit, and GitHub Actions evidence.
 - Accepted Stage 01 for its defined foundation scope; this is not production-readiness or independent security certification.

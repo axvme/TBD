@@ -63,8 +63,8 @@ export function ProjectsPage() {
         <p className="text-sm font-medium text-accent">Proyek</p>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Proyek lokal</h1>
         <p className="max-w-2xl text-sm text-secondary">
-          Kelola nama proyek yang tersimpan di perangkat ini. File explorer penuh dan integrasi
-          editor tersedia pada stage berikutnya.
+          Kelola nama proyek yang tersimpan di perangkat ini. Catatan dan file kode lokal dapat
+          dikaitkan ke proyek melalui menu Aksi dokumen di editor.
         </p>
       </section>
 

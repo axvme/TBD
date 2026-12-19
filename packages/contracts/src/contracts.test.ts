@@ -22,6 +22,10 @@ describe("@tbd/contracts", () => {
       format: "plain-text",
       content: "",
       projectId: null,
+      language: "plaintext",
+      favorite: false,
+      originalFilename: null,
+      unsupportedFormat: false,
     });
   });
 
@@ -63,7 +67,15 @@ describe("@tbd/contracts", () => {
       createdAt: now,
       updatedAt: now,
     };
-    expect(documentSchema.parse(doc)).toEqual(doc);
+    expect(documentSchema.parse(doc)).toEqual({
+      ...doc,
+      language: "plaintext",
+      favorite: false,
+      lastOpenedAt: null,
+      deletedAt: null,
+      originalFilename: null,
+      unsupportedFormat: false,
+    });
     expect(documentSchema.safeParse({ ...doc, version: 0 }).success).toBe(false);
   });
 
@@ -73,6 +85,15 @@ describe("@tbd/contracts", () => {
       locale: "id",
       sidebarCollapsed: false,
       lastRoute: "/",
+      editorFontSize: 14,
+      editorWordWrap: true,
+      editorLineNumbers: true,
+      editorTabSize: 2,
+      markdownViewMode: "split",
+      notepadOpenIds: [],
+      notepadActiveId: null,
+      codeOpenIds: [],
+      codeActiveId: null,
     });
     expect(preferencesSchema.parse({})).toEqual(DEFAULT_PREFERENCES);
   });

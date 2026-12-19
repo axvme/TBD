@@ -22,4 +22,14 @@ Do not assume a crypto algorithm/key lifecycle is approved until specified and r
 - No PWA manifest/service worker yet (architecture baseline for a later stage).
 - Local auth persistence is in-memory only; JWT/bearer tokens are not stored in localStorage. Production email delivery is not configured.
 
+## Implemented Stage 02 editor boundaries (Verified locally; uncommitted, awaiting assistant review)
+
+- `packages/contracts`: `DocumentFormat` extended with `"code"`; documents add `language`, `favorite`, `lastOpenedAt`, `deletedAt`, `originalFilename`, `unsupportedFormat` with defaults for legacy rows. Preferences add editor settings and per-workspace open-tab/active IDs.
+- `packages/local-db`: Dexie schema stays v2 (new document fields are not indexed; rows normalized on read). `LocalWorkspaceRepository` adds favorite/recent/open tracking, duplicate with unique title, project move (update transaction covers `documents + projects`), soft delete, restore, and confirmed permanent delete; unknown-format fields and content are preserved.
+- `apps/web/src/features/editors`: Tiptap/ProseMirror for Rich Text (HTML sanitized before save/export), CodeMirror 6 for Markdown/Plain Text/Code with on-demand language parsers (approved language registry, legacy modes fallback, parser skip above 500k chars), custom accessible find/replace bar, shared session hook (`useEditorSession`) for autosave/tabs/recovery/close protection, document library/tabs/mobile accessory components, and `EditorWorkspace` page composition.
+- Import/export module: byte validation rejects empty/binary (NUL)/invalid UTF-8/oversized (>2,000,000 bytes/characters) files before writing; UTF-8 BOM and CRLF/CR/Unicode are preserved; CodeMirror LF normalization is reversed with `toLf`/`applyLineEnding`; unknown formats are stored as code without conversion. Exports: raw `.md`, sanitized HTML, plain text, original code file, and print-only HTML for browser PDF dialog (no PDF library).
+- Recovery: synchronous localStorage snapshot `tbd:recovery:v1:<scope>:<documentId>` saved on unload/pagehide/hidden-save-failure and dirty close-without-saving; explicit restore/discard banner; cleared on successful save. IndexedDB remains source of truth.
+- Routing/pages: `/notepad` and `/code-editor` accept `?doc=<id>`; `/files`, `/favorites`, `/recent` render real local library pages; local trash restore/permanent delete UI lives in `/files`. Focus mode is local UI state in the shell store and is reset on editor unmount.
+- Boundaries unchanged: no E2EE, cloud sync, collaboration, external provider file operations, AI, LSP/IntelliSense/diagnostics, terminal/debugger/execution, Git, or extensions in Stage 02. Local content is plaintext on-device.
+
 Record ADR, reason, dependencies, security impact, and evidence for every architecture change.

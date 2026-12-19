@@ -5,82 +5,25 @@ import {
   type RouterHistory,
 } from "@tanstack/react-router";
 import { AppShell } from "./AppShell";
+import { EditorWorkspace } from "../features/editors/EditorWorkspace";
 import { HomePage } from "../features/home/HomePage";
+import { FavoritesPage, FilesPage, RecentPage } from "../features/library/DocumentListPages";
 import { PlaceholderPage } from "../features/placeholder/PlaceholderPage";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 
-function NotepadRoute() {
-  return (
-    <PlaceholderPage
-      eyebrow="Notepad"
-      title="Professional Notepad"
-      description="Lingkungan penulisan profesional untuk Rich Text, Markdown, dan Plain Text."
-      notes={[
-        "Editor inti dan tiga mode Notepad dijadwalkan pada Stage 02.",
-        "Draf lokal sementara dapat dibuat dari Beranda dan tetap tersimpan di perangkat ini.",
-        "Notepad tidak bergantung pada AI.",
-      ]}
-    />
-  );
+function documentSearchSchema(search: Record<string, unknown>): { doc?: string } {
+  return { doc: typeof search.doc === "string" ? search.doc : undefined };
 }
 
-function CodeEditorRoute() {
-  return (
-    <PlaceholderPage
-      eyebrow="Code Editor"
-      title="Professional Code Editor"
-      description="Editor kode profesional untuk proyek terstruktur dan alur pengembangan."
-      notes={[
-        "Editor inti (CodeMirror 6) dijadwalkan pada Stage 02.",
-        "Terminal/runtime sandbox, debugger, Git integration, extension framework, dan advanced LSP bukan baseline Stage 01/02.",
-        "Code Editor tetap dapat digunakan tanpa AI.",
-      ]}
-    />
-  );
+function NotepadRouteComponent() {
+  const search = notepadRoute.useSearch();
+  return <EditorWorkspace workspace="notepad" requestedDocumentId={search.doc ?? null} />;
 }
 
-function FilesRoute() {
-  return (
-    <PlaceholderPage
-      eyebrow="Files"
-      title="Files / Explorer"
-      description="Navigasi file dan struktur proyek pada perangkat ini."
-      notes={[
-        "Explorer file penuh dijadwalkan bersama editor pada stage berikutnya.",
-        "Daftar proyek lokal dasar dapat dikelola dari halaman Proyek.",
-        "Penyimpanan eksternal belum tersedia dan belum terintegrasi.",
-      ]}
-    />
-  );
-}
-
-function FavoritesRoute() {
-  return (
-    <PlaceholderPage
-      eyebrow="Favorit"
-      title="Favorit"
-      description="Akses cepat ke dokumen dan proyek yang Anda tandai."
-      notes={[
-        "Fitur favorit belum diimplementasikan pada Stage 01.",
-        "Data lokal yang sudah ada tidak terpengaruh.",
-      ]}
-    />
-  );
-}
-
-function RecentRoute() {
-  return (
-    <PlaceholderPage
-      eyebrow="Terbaru"
-      title="Item terbaru"
-      description="Riwayat dokumen dan proyek yang terakhir dibuka."
-      notes={[
-        "Riwayat lintas modul dijadwalkan bersama editor pada stage berikutnya.",
-        "Dokumen lokal terbaru sementara ditampilkan di Beranda.",
-      ]}
-    />
-  );
+function CodeEditorRouteComponent() {
+  const search = codeEditorRoute.useSearch();
+  return <EditorWorkspace workspace="code" requestedDocumentId={search.doc ?? null} />;
 }
 
 function AiWorkspaceRoute() {
@@ -90,8 +33,8 @@ function AiWorkspaceRoute() {
       title="AI Workspace"
       description="AI Assistant, AI Editor, dan AI Agent dengan kontrol pengguna penuh."
       notes={[
-        "AI Workspace belum tersedia pada Stage 01.",
-        "Tidak ada konten yang dikirim ke penyedia AI pada Stage 01.",
+        "AI Workspace belum tersedia pada Stage 02.",
+        "Tidak ada konten yang dikirim ke penyedia AI pada Stage 02.",
         "Built-in AI, BYOK, dan batas consent plaintext dijadwalkan setelah fondasi E2EE dan review keamanan.",
       ]}
     />
@@ -111,13 +54,15 @@ const indexRoute = createRoute({
 const notepadRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/notepad",
-  component: NotepadRoute,
+  validateSearch: documentSearchSchema,
+  component: NotepadRouteComponent,
 });
 
 const codeEditorRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/code-editor",
-  component: CodeEditorRoute,
+  validateSearch: documentSearchSchema,
+  component: CodeEditorRouteComponent,
 });
 
 const projectsRoute = createRoute({
@@ -129,19 +74,19 @@ const projectsRoute = createRoute({
 const filesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/files",
-  component: FilesRoute,
+  component: FilesPage,
 });
 
 const favoritesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/favorites",
-  component: FavoritesRoute,
+  component: FavoritesPage,
 });
 
 const recentRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/recent",
-  component: RecentRoute,
+  component: RecentPage,
 });
 
 const aiRoute = createRoute({

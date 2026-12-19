@@ -4,19 +4,22 @@ Status vocabulary: Planned, In Progress, Implemented, Tested, Verified, Blocked,
 
 | Workstream | Target | Status | Evidence / blocker |
 |---|---|---|---|
-| App shell, theme, responsive navigation | Stage 01 | Tested | RTL shell/navigation/theme tests + Playwright desktop/tablet/mobile overflow and mobile dialog tests pass; not yet reviewed by assistant |
-| Typed contracts (documents/projects/preferences/sync/auth/providers/errors) | Stage 01 | Tested | `packages/contracts` 8 Vitest tests pass |
-| Local-first persistence + schema migration | Stage 01 | Tested | `packages/local-db` 10 Vitest tests pass (close/reopen, v1→v2, optimistic conflict, scope isolation, migration/rollback) |
+| App shell, theme, responsive navigation | Stage 01 | Tested | RTL shell/navigation/theme tests + Playwright desktop/tablet/mobile overflow and mobile dialog tests pass; Stage 01 accepted for foundation scope |
+| Typed contracts (documents/projects/preferences/sync/auth/providers/errors) | Stage 01/02 | Tested | `packages/contracts` 8 Vitest tests pass; Stage 02 adds `code` format, language/favorite/lastOpenedAt/deletedAt/originalFilename/unsupportedFormat and editor preferences |
+| Local-first persistence + schema migration | Stage 01/02 | Tested | `packages/local-db` 13 Vitest tests pass (close/reopen, v1→v2, optimistic conflict, scope isolation, migration/rollback, favorite/recent/duplicate/move/soft delete/restore/permanent delete, unknown content and 300k-char document persistence) |
 | Guest mode + guest→account transition | Stage 01 | Tested | local-db migration tests + web RTL migration dialog test + Playwright E2E migration/logout pass; content stays local |
 | Auth foundation (local API) | Stage 01 | Tested (local only) | `apps/api` 15 Vitest tests + Playwright real API login/session/reload/logout; in-memory reference store, not production persistence |
 | Google Sign-In | Later stage | Blocked | Needs Owner OAuth app registration (O-2); adapter reports not-configured, UI disabled, API 501; no live test |
 | Email delivery (verification/reset) | Later stage | Blocked | Needs email provider/credentials; disabled delivery default, local dev mailbox gated, contract + local tests only |
 | PostgreSQL auth persistence | Stage 01/later | Not Verified | Drizzle schema compiled; no database connection, migration run, or integration test |
 | Redacted observability | Stage 01 | Tested | `packages/observability` 5 tests + web/API test assertions that content/tokens/passwords/emails are absent from logs |
-| CI workflow (lint/typecheck/test/build) | Stage 01 | Verified — Pass | GitHub Actions run `50413182248` on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`; install, lint, typecheck, test, build all succeeded |
-| PWA manifest/service worker | Later stage | Not Verified | Not implemented in Stage 01 |
-| Notepad | MVP | Not Verified | Placeholder only; Stage 02 |
-| Code Editor | MVP | Not Verified | Placeholder only; Stage 02 |
+| CI workflow (lint/typecheck/test/build) | Stage 01 | Verified — Pass | GitHub Actions run `50413182248` on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`; install, lint, typecheck, test, build all succeeded. Stage 02 CI: Not Run (uncommitted) |
+| Professional Notepad (Rich Text, Markdown, Plain Text) | Stage 02 | Tested (awaiting assistant review) | Tiptap Rich Text toolbar/sanitization; CodeMirror 6 Markdown editor + sanitized GFM preview (mode editor/preview/split); Plain Text; status/stats; RTL 8 tests + E2E 3 tests pass locally; evidence `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` |
+| Code Editor (CodeMirror 6) | Stage 02 | Tested (awaiting assistant review) | Approved language registry (28 options incl. JSX/TSX), dynamic highlighting, large-doc parser skip, go-to-line, language switch, truthful LSP-off status, find/replace, undo/redo, keyboard tabs, focus mode; E2E + RTL/unit tests pass locally |
+| Document lifecycle, import/export, preservation | Stage 02 | Tested (awaiting assistant review) | Create/open/rename/favorite/recent/duplicate/move/import/export/safe delete/trash restore/permanent delete; File/Favorites/Recent pages; unknown/binary/UTF-8/size validation; BOM/CRLF/Unicode byte-exact round-trip incl. edit; PDF via print dialog only; local tests + E2E pass |
+| Autosave, unsaved indicators, reload recovery | Stage 02 | Tested (awaiting assistant review) | Debounced autosave (700 ms), save status/dirty indicators, conflict handling + save-as-copy, synchronous localStorage recovery snapshot, explicit restore/discard banner; unit + RTL + E2E pass |
+| Responsive desktop/tablet/mobile + mobile accessory bar + accessibility | Stage 02 | Tested (awaiting assistant review) | Desktop sidebar/dialog, mobile library/explorer dialogs, keyboard accessory bar, focus mode, ARIA/keyboard controls; E2E 390/820/1280 px no horizontal overflow; 4 screenshots inspected. Not independently audited |
+| PWA manifest/service worker | Later stage | Not Verified | Not implemented |
 | E2EE/key lifecycle | MVP | Not Verified | Not implemented; security review/evidence required before Stage 03 |
 | Cross-device sync | MVP | Not Verified | Not implemented; Stage 04 |
 | Basic Collaboration | MVP | Not Verified | Not implemented; Stage 05 |
@@ -25,6 +28,7 @@ Status vocabulary: Planned, In Progress, Implemented, Tested, Verified, Blocked,
 | Dropbox | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
 | Nextcloud | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |
 | AI consent boundary | MVP | Not Verified | AI provider not implemented; no content sent; Stage 07 |
-| QA/release gates | MVP | Not Verified | Evidence required |
+| LSP/IntelliSense/diagnostics, terminal, debugger, execution, Git, extensions | Staged/later | Not Verified | Not implemented in Stage 02; UI states LSP is inactive |
+| QA/release gates | MVP | Not Verified | Stage 02 local evidence exists; CI on GitHub Actions and assistant review pending |
 
 Change status only with verifiable commit, test, artifact, or review evidence.

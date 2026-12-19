@@ -33,6 +33,32 @@ if (!Element.prototype.scrollIntoView) {
 
 window.scrollTo = () => undefined;
 
+// CodeMirror 6 measures ranges in jsdom, where these layout APIs are missing.
+function emptyRectList(): DOMRectList {
+  const list = Object.assign([], {
+    item: () => null,
+  }) as unknown as DOMRectList;
+  return list;
+}
+
+if (!Range.prototype.getClientRects) {
+  Range.prototype.getClientRects = () => emptyRectList();
+}
+if (!Range.prototype.getBoundingClientRect) {
+  Range.prototype.getBoundingClientRect = () => new DOMRect(0, 0, 0, 0);
+}
+if (!HTMLElement.prototype.getClientRects) {
+  HTMLElement.prototype.getClientRects = () => emptyRectList();
+}
+if (!document.elementFromPoint) {
+  document.elementFromPoint = () => null;
+}
+if (!globalThis.requestAnimationFrame) {
+  globalThis.requestAnimationFrame = (callback) =>
+    window.setTimeout(() => callback(Date.now()), 0);
+  globalThis.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
+}
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

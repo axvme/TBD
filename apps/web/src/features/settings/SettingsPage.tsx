@@ -13,7 +13,7 @@ const THEME_OPTIONS: Array<{ value: ThemeMode; label: string }> = [
 const DATA_STATUS: Array<{ label: string; value: string }> = [
   { label: "Penyimpanan lokal", value: "IndexedDB via Dexie (perangkat ini)" },
   { label: "Enkripsi konten (E2EE)", value: "Belum aktif — dijadwalkan Stage 03" },
-  { label: "Unggah konten ke server", value: "Tidak dilakukan pada Stage 01" },
+  { label: "Unggah konten ke server", value: "Tidak dilakukan pada Stage 02" },
   { label: "Sinkronisasi cloud", value: "Belum tersedia" },
   { label: "Kolaborasi", value: "Belum tersedia" },
   { label: "Penyimpanan eksternal", value: "Belum tersedia" },
@@ -92,7 +92,7 @@ function DataPanel() {
         ))}
       </dl>
       <p className="rounded-control border border-line bg-app p-3 text-xs text-secondary">
-        Stage 01 tidak memiliki kriptografi E2EE, cloud sync, maupun integrasi provider. Jangan
+        Stage 02 belum memiliki kriptografi E2EE, cloud sync, maupun integrasi provider. Jangan
         menyimpan rahasia produksi di data lokal sampai enkripsi dan review keamanan tersedia.
       </p>
     </section>

@@ -2,17 +2,17 @@
 
 ## Repository
 - Repository: axvme/TBD.
-- Authorized working branch: `docs/cross-document-audit-2026-12`.
-- Stage 01 base commit: `aa2037aefd25d9fb76723a441a291dd7870a0793` (workspace Freebuff was fast-forwarded to this tip before Stage 01 writes). Stage 01 changes are committed/pushed to the working branch after verification; `main` is untouched.
-- Repository now contains application foundation source: pnpm Workspaces + Turborepo monorepo (`apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`), `.env.example`, `.github/workflows/ci.yml`, and root README development commands.
-- `STAGE_00_REVIEW_BUNDLE.md` remains the reviewed Stage 00 archival snapshot. Individual `docs/11-stage-00/*` files are not committed as separate repository files; do not claim they are present on the branch until verified.
+- Authorized working branch: `docs/cross-document-audit-2026-12`; remote tip before Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`.
+- Stage 01 base commit: `aa2037aefd25d9fb76723a441a291dd7870a0793`; Stage 01 was committed/pushed to the working branch after verification (merge commit/result `e588a4848b2265f2259de680fe7adf3dac3bba94`), and `main` is untouched.
+- Stage 02 workspace branch: `freebuff/fb99e7f3639d9bba1c387a5f`, based on `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`. Stage 02 changes are **uncommitted and unpushed** in the Freebuff workspace because Stage 02's prompt does not authorize commit/push.
+- Repository contains application source: pnpm Workspaces + Turborepo monorepo (`apps/web`, `apps/api`, `packages/contracts`, `packages/local-db`, `packages/observability`), `.env.example`, `.github/workflows/ci.yml`, and root README development commands.
+- `STAGE_00_REVIEW_BUNDLE.md` remains the reviewed Stage 00 archival snapshot. Individual `docs/11-stage-00/*` files remain untracked in the workspace and must not be committed or deleted.
 
 ## Product baseline
 - Web application, responsive desktop/tablet/mobile, installable PWA; native desktop app is outside MVP.
 - Professional Notepad and Code Editor core work independently of AI.
 - Mandatory MVP: E2EE/key lifecycle, encrypted cross-device sync, Basic Collaboration, four external storage providers/two modes, explicit AI plaintext consent, Basic Admin Dashboard, integrated QA/security/release gates.
 - Terminal/runtime sandbox, debugger, Git, extensions, and advanced LSP are staged capabilities, not baseline Stage 02 acceptance.
-- Development AI/development infrastructure target Rp0. Product AI may be free or paid with transparency/consent; product operational infrastructure is evaluated separately.
 
 ## Roles and execution workflow
 - Owner sets product vision/business requirements and operates Freebuff by pasting stage prompts.
@@ -23,19 +23,18 @@
 
 ## Stage status
 - Stage 00: executed as validation/planning only and reviewed from the GitHub review bundle. No application code was created in Stage 00.
-- Stage 01: **Reviewed — accepted for foundation scope** (2026-12-19). Implemented responsive shell, theme foundation, typed contracts, Dexie local-first persistence with v1→v2 migration, guest/local mode, guest→account migration with conflict detection/confirmation/rollback, vendor-neutral `AuthService` contract, locally tested Fastify auth/session lifecycle with in-memory reference repository, disabled Google Sign-In reflected truthfully, redacted structured logging, env validation, lint/typecheck/test/build scripts, CI workflow, and Playwright E2E. Evidence: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
-- Stages 02–08: prepared and dependency-gated; retain the approved sequence. Stage 02 must not start automatically.
+- Stage 01: **Reviewed — accepted for foundation scope** (2026-12-19). Evidence: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`; GitHub Actions CI Pass on `e588a4848b2265f2259de680fe7adf3dac3bba94`.
+- Stage 02: **Executed — awaiting assistant review** (2026-12-19). Implemented local Professional Notepad (Rich Text, Markdown, Plain Text), Code Editor core (CodeMirror 6, language registry/highlighting, tabs, search/replace, undo/redo, language selection, truthful status), document lifecycle (create/open/rename/favorite/recent/import/export/safe delete/restore/permanent delete), exact preservation of unknown text files (BOM/CRLF/Unicode), autosave + recovery snapshots, responsive desktop/tablet/mobile + mobile keyboard accessory, focus mode, and accessibility/keyboard/large-document tests. Evidence: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`. Changes are not committed/pushed yet; CI not run for Stage 02.
+- Stages 03–08: prepared and dependency-gated; retain the approved sequence. Stage 03 must not start automatically.
 - Stage 00 provider research is documentation-only. Live provider tests remain for Stage 06.
 - E2EE ADRs remain drafts. Independent specialist review is mandatory before Stage 03 acceptance; no security assurance is claimed.
 
 ## Verification status
-- Stage 01 verification (at base `aa2037a` + Stage 01 changes): `pnpm lint` Pass, `pnpm typecheck` Pass, `pnpm test` Pass (46 Vitest tests), `pnpm build` Pass (5 packages), Playwright E2E Pass (3/3 Chromium headless against local web preview + Fastify API). Details and scope in `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
-- GitHub Actions CI: **Pass** on Stage 01 commit `e588a4848b2265f2259de680fe7adf3dac3bba94` (run `50413182248`); install, lint, typecheck, test, and build all succeeded.
-- Stage 01 deferred/not active: live Google OAuth (needs Owner OAuth registration), production email delivery, PostgreSQL persistence (Drizzle schema compiled but not connected/tested), E2EE, cloud sync, collaboration, external storage adapters, AI Workspace, Admin Dashboard, PWA manifest/service worker.
-- Auth in Stage 01 uses an in-memory reference repository; accounts and sessions do not survive an API restart and no production persistence is claimed.
-- Provider live integration tests: Not Run.
-- Independent security review: Not Performed.
-- OAuth app registrations: Not Performed.
+- Stage 02 local verification (base `09c11af` + uncommitted Stage 02 changes): `pnpm lint` Pass; `pnpm typecheck` Pass (5 packages); `pnpm test` Pass (80 Vitest tests: contracts 8, observability 5, local-db 13, api 15, web 39); `pnpm build` Pass (5 packages); Playwright E2E Pass (8/8 Chromium headless: 3 Stage 01 + 5 Stage 02) against local web preview + Fastify API. Four screenshots (desktop light/dark, mobile, tablet) were inspected. GitHub Actions CI for Stage 02: **Not Run** (uncommitted); independent security review: Not Performed.
+- Stage 01 verification: `pnpm lint`, `pnpm typecheck`, `pnpm test` (46 tests at the time), `pnpm build`, Playwright E2E 3/3, and GitHub Actions CI run `50413182248` Pass on `e588a4848b2265f2259de680fe7adf3dac3bba94`.
+- Stage 02 deferred/not active: E2EE (Stage 03), cloud sync (Stage 04), collaboration (Stage 05), external storage providers (Stage 06), AI Workspace/BYOK (Stage 07), Admin Dashboard, PWA manifest/service worker, LSP/IntelliSense/diagnostics, terminal/debugger/execution/Git/extensions, direct PDF generation (print dialog only), live Google OAuth, production email delivery, PostgreSQL persistence, independent security review, CI for Stage 02.
+- Auth uses an in-memory reference repository; accounts/sessions do not survive an API restart and no production persistence is claimed. Local document content is plaintext in IndexedDB until Stage 03; the UI states this.
+- Provider live integration tests: Not Run. Independent security review: Not Performed. OAuth app registrations: Not Performed.
 - Freebuff free-tier quotas, context limits, model routing, and secret injection: Unknown / Not Verified.
 - No feature is considered implemented or verified solely because it appears in planning documents.
 

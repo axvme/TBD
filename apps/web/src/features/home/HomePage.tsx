@@ -15,10 +15,13 @@ const FORMAT_LABELS: Record<DocumentFormat, string> = {
   "rich-text": "Rich Text",
   markdown: "Markdown",
   "plain-text": "Plain Text",
+  code: "Code",
 };
 
-const STAGE_01_STATUS = [
-  "Penyimpanan lokal IndexedDB: aktif",
+const STAGE_02_STATUS = [
+  "Notepad (Rich Text, Markdown, Plain Text): aktif lokal",
+  "Code Editor (CodeMirror 6): aktif lokal, tanpa LSP/eksekusi kode",
+  "Penyimpanan lokal IndexedDB + autosave: aktif",
   "Akun & sesi lokal: tersedia saat API lokal berjalan",
   "Google Sign-In: belum dikonfigurasi",
   "Email delivery: belum dikonfigurasi",
@@ -88,11 +91,12 @@ export function HomePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <section className="space-y-2">
-        <p className="text-sm font-medium text-accent">Stage 01 — Fondasi lokal-first</p>
+        <p className="text-sm font-medium text-accent">Stage 02 — Notepad &amp; Code Editor lokal</p>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Ruang kerja lokal</h1>
         <p className="max-w-2xl text-sm text-secondary">
-          Buat dan simpan draf di perangkat ini tanpa akun. Semua data workspace tetap lokal;
-          belum ada konten yang dikirim ke server, penyimpanan cloud, atau penyedia AI.
+          Tulis dan simpan catatan serta file kode di perangkat ini tanpa akun. Semua data
+          workspace tetap lokal; belum ada konten yang dikirim ke server, penyimpanan cloud, atau
+          penyedia AI.
         </p>
         <p
           role="status"
@@ -119,7 +123,7 @@ export function HomePage() {
               tersedia tidak ditampilkan sebagai aktif.
             </p>
             <ul className="grid gap-1.5 text-sm sm:grid-cols-2">
-              {STAGE_01_STATUS.map((item) => (
+              {STAGE_02_STATUS.map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
                   <span>{item}</span>
@@ -140,7 +144,8 @@ export function HomePage() {
               Buat draf lokal
             </h2>
             <p className="text-sm text-secondary">
-              Draf disimpan di IndexedDB perangkat ini. Editor lengkap tersedia pada Stage 02.
+              Draf disimpan di IndexedDB perangkat ini. Untuk editor lengkap, buka Notepad atau
+              Code Editor; draf di sini dapat dibuka dari daftar dokumen lokal.
             </p>
           </div>
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
@@ -231,7 +236,15 @@ export function HomePage() {
                     key={document.id}
                     className="rounded-control border border-line bg-app px-3 py-2"
                   >
-                    <p className="truncate text-sm font-medium text-primary">{document.title}</p>
+                    <p className="truncate text-sm font-medium text-primary">
+                      <Link
+                        to={document.format === "code" ? "/code-editor" : "/notepad"}
+                        search={{ doc: document.id }}
+                        className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {document.title}
+                      </Link>
+                    </p>
                     <p className="mt-0.5 text-xs text-secondary">
                       {FORMAT_LABELS[document.format]} · {formatLocalTime(document.updatedAt)}
                     </p>

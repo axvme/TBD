@@ -47,3 +47,12 @@ Append one entry per meaningful task. Never record an operation as successful be
 - Deferred: production email, PostgreSQL persistence, E2EE, sync, collaboration, cloud providers, AI Workspace, Admin Dashboard, PWA, and independent security review remain not implemented/not verified.
 - No source-code changes, OAuth registration, paid services, PR/merge, deployment, or `main` changes.
 - Next action: assistant prepares Stage 02 prompt separately; Stage 02 has not started.
+
+## 2026-12-19 — Stage 02 professional Notepad and Code Editor core
+- Objective: Implement Stage 02 per `STAGE_02_EDITORS.md`: local Notepad (Rich Text, Markdown, Plain Text), Code Editor core, document lifecycle, import/export preservation, autosave/recovery, responsive/mobile/accessibility tests, AI optional/offline.
+- Branch/base: workspace branch `freebuff/fb99e7f3639d9bba1c387a5f` based on remote `docs/cross-document-audit-2026-12` tip `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`; `main` untouched. Changes **not committed/pushed** (separate authorization required).
+- Implemented: contracts/local-db lifecycle extensions; Tiptap Rich Text editor + toolbar/sanitization; CodeMirror 6 Markdown editor + sanitized GFM preview/export; Plain Text editor; Code Editor with approved language registry/highlighting, tabs, keyboard navigation, find/replace, go-to-line, language selection, truthful LSP-off status; import validation and exact preservation (BOM/CRLF/CR/Unicode) before/after editing; export Markdown/HTML/TXT/code/print-dialog PDF; favorite/recent/duplicate/move/soft delete/restore/permanent delete; File/Favorites/Recent pages; autosave + recovery banner; responsive dialogs and mobile keyboard accessory bar; focus mode.
+- Tests run (final): `pnpm lint` Pass; `pnpm typecheck` Pass; `pnpm test` Pass — 80 Vitest tests (contracts 8, observability 5, local-db 13, api 15, web 39); `pnpm build` Pass with `VITE_API_BASE_URL=http://127.0.0.1:3001`; Playwright E2E Pass 8/8 (Stage 01 3 + Stage 02 5). Screenshots at desktop light/dark, mobile 390 px, tablet 820 px inspected. Dev preview shown on port 3000.
+- Not Run/Deferred: commit/push, GitHub Actions CI for Stage 02, E2EE, cloud sync, collaboration, provider file ops, AI Workspace, LSP/terminal/debugger/execution/Git/extensions, direct PDF generation, independent security review.
+- Report: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md`; README and checkpoints updated.
+- Next action: assistant review; separate authorization for commit/push; do not start Stage 03 automatically.

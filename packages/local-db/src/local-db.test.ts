@@ -113,6 +113,12 @@ describe("local-first persistence", () => {
       content: "Isi lama tetap ada",
       version: 3,
       ownerScope: "guest",
+      language: "plaintext",
+      favorite: false,
+      lastOpenedAt: null,
+      deletedAt: null,
+      originalFilename: null,
+      unsupportedFormat: false,
     });
     expect(projects[0]).toMatchObject({ id: "legacy-project", ownerScope: "guest" });
     const journal = await db.migrationJournal.toArray();
@@ -315,6 +321,139 @@ describe("guest to account migration", () => {
     expect(await repo.listProjects("guest")).toHaveLength(1);
     const journal = await db.migrationJournal.toArray();
     expect(journal.some((entry) => entry.name === "guest-to-account")).toBe(false);
+    await repo.close();
+  });
+});
+
+describe("stage 02 document lifecycle", () => {
+  it("tracks favorite, recent, opened time, and unique duplicates", async () => {
+    const db = createLocalWorkspaceDatabase(uniqueDbName());
+    const repo = new LocalWorkspaceRepository(db, fixedClock());
+    const first = await repo.createDocument("guest", {
+      title: "Catatan",
+      format: "markdown",
+      content: "# Pertama",
+      favorite: true,
+    });
+    const second = await repo.createDocument("guest", {
+      title: "Catatan",
+      format: "plain-text",
+      content: "Kedua",
+    });
+    expect(first.language).toBe("plaintext");
+    expect(first.favorite).toBe(true);
+    expect(first.lastOpenedAt).toBeNull();
+    expect(first.deletedAt).toBeNull();
+
+    const opened = await repo.markDocumentOpened("guest", first.id);
+    expect(opened.lastOpenedAt).not.toBeNull();
+    expect(opened.version).toBe(first.version);
+
+    const favorites = await repo.listFavoriteDocuments("guest");
+    expect(favorites.map((document) => document.id)).toEqual([first.id]);
+    const recent = await repo.listRecentDocuments("guest", 10);
+    expect(recent[0]?.id).toBe(first.id);
+    expect(recent[1]?.id).toBe(second.id);
+
+    const copy = await repo.duplicateDocument("guest", first.id);
+    expect(copy.title).toBe("Catatan (salinan)");
+    expect(copy.favorite).toBe(false);
+    expect(copy.content).toBe("# Pertama");
+    expect(copy.id).not.toBe(first.id);
+    expect(copy.lastOpenedAt).toBeNull();
+    const copyAgain = await repo.duplicateDocument("guest", first.id);
+    expect(copyAgain.title).toBe("Catatan (salinan) 2");
+
+    const persisted = await repo.savePreferences({
+      editorFontSize: 18,
+      markdownViewMode: "preview",
+      notepadOpenIds: [first.id, second.id],
+      notepadActiveId: first.id,
+      codeOpenIds: [],
+      codeActiveId: null,
+    });
+    expect(persisted).toMatchObject({
+      editorFontSize: 18,
+      markdownViewMode: "preview",
+      notepadOpenIds: [first.id, second.id],
+    });
+    await repo.close();
+  });
+
+  it("supports moving projects and safe delete with restore and explicit permanent delete", async () => {
+    const db = createLocalWorkspaceDatabase(uniqueDbName());
+    const repo = new LocalWorkspaceRepository(db, fixedClock());
+    const project = await repo.createProject("guest", { name: "Proyek Tujuan" });
+    const doc = await repo.createDocument("guest", {
+      title: "Kode",
+      format: "code",
+      content: "const x = 1;",
+      language: "typescript",
+      originalFilename: "kode.ts",
+    });
+    const moved = await repo.moveDocument("guest", doc.id, project.id, doc.version);
+    expect(moved.projectId).toBe(project.id);
+    expect(moved.version).toBe(2);
+    const detached = await repo.moveDocument("guest", doc.id, null, moved.version);
+    expect(detached.projectId).toBeNull();
+
+    const deleted = await repo.softDeleteDocument("guest", doc.id, detached.version);
+    expect(deleted.deletedAt).not.toBeNull();
+    expect(deleted.content).toBe("const x = 1;");
+    expect(await repo.listDocuments("guest")).toEqual([]);
+    expect((await repo.listDocuments("guest", { includeDeleted: true })).map((item) => item.id)).toEqual([
+      doc.id,
+    ]);
+    expect((await repo.listTrashedDocuments("guest")).map((item) => item.id)).toEqual([doc.id]);
+    await expect(
+      repo.softDeleteDocument("guest", doc.id, detached.version),
+    ).rejects.toMatchObject({ code: "CONFLICT" });
+
+    const restored = await repo.restoreDocument("guest", doc.id, deleted.version);
+    expect(restored.deletedAt).toBeNull();
+    expect((await repo.listDocuments("guest")).map((item) => item.id)).toEqual([doc.id]);
+    expect(await repo.listTrashedDocuments("guest")).toEqual([]);
+    await expect(repo.permanentlyDeleteDocument("guest", doc.id)).rejects.toMatchObject({
+      code: "VALIDATION_ERROR",
+    });
+
+    const deletedAgain = await repo.softDeleteDocument("guest", doc.id, restored.version);
+    expect(deletedAgain.deletedAt).not.toBeNull();
+    await repo.permanentlyDeleteDocument("guest", doc.id);
+    expect(await repo.getDocument("guest", doc.id)).toBeNull();
+    await repo.close();
+  });
+
+  it("preserves unknown-format content and saves large documents without alteration", async () => {
+    const db = createLocalWorkspaceDatabase(uniqueDbName());
+    const repo = new LocalWorkspaceRepository(db, fixedClock());
+    const original = "\uFEFFawal\r\nisi 😀\r\nakhir\n";
+    const unknown = await repo.createDocument("guest", {
+      title: "berkas.xyz",
+      format: "code",
+      content: original,
+      language: "plaintext",
+      originalFilename: "berkas.xyz",
+      unsupportedFormat: true,
+    });
+    const loaded = await repo.getDocument("guest", unknown.id);
+    expect(loaded).toMatchObject({
+      content: original,
+      originalFilename: "berkas.xyz",
+      unsupportedFormat: true,
+      format: "code",
+    });
+    expect(loaded?.content).toBe(original);
+
+    const large = "x".repeat(300_000) + "\r\nselesai";
+    const bigDoc = await repo.createDocument("guest", {
+      title: "besar.txt",
+      format: "plain-text",
+      content: large,
+    });
+    const bigLoaded = await repo.getDocument("guest", bigDoc.id);
+    expect(bigLoaded?.content.length).toBe(large.length);
+    expect(bigLoaded?.content).toBe(large);
     await repo.close();
   });
 });
