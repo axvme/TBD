@@ -2,6 +2,14 @@
 
 Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
+## 2026-12-19 — Stage 03A Revision 1: cryptographic design correction
+- Revised `docs/14-security-architecture/` (all five docs) after architecture audit findings F-01..F-12. Documentation only; no encryption implementation, crypto dependency, schema/auth/IndexedDB change, or application source change.
+- Identity/delegation: `K-ACC-ROOT` is no longer distributed to devices (recovery material only); per-device `K-DEV-SIGN` + `K-DEV-ENC`; device + delegation certificates with capabilities (`device.enroll`, `device.revoke`, `key.rotate`) and bounded `delegationDepth`; root rotation and compromise procedures; server cannot forge certificates/statements.
+- Wrapping/revocation: `K-ACC-WRAP-<epoch>` versioned with draft→commit rotation (signed `wrap-rotation`, full re-wrap to new epoch + `K-REC-PUB`, device grants, signed ack, completeness check before retirement); explicit lost vs compromised device procedures; five distinct revocation/rotation operations; no silent data loss; honest limits on already-downloaded/decrypted content.
+- Crypto construction: banned `crypto_box_*`/sealed box for AAD objects; specified X25519 (`crypto_scalarmult`) → HKDF-SHA-256 (`crypto_kdf_hkdf_sha256_extract/expand`) → XChaCha20-Poly1305 + AAD (`headerBytes`) with separate Ed25519 signature; byte-level envelope v1 layout; per-path KDF table; Argon2id defaults/minimums; failure behavior.
+- Key directory/initial trust: signed statement chain (`account-genesis`, `device-cert`, `revocation`, `wrap-rotation`, `root-rotation`, `recovery-rotation`), pinned root fingerprint, TOFU + out-of-band verification, SAS, sequence/hash chain rollback rejection, change alerts; split-view limitation disclosed; key transparency planned only.
+- Threat model now has 44 threats (T-41..T-44 added), updated mitigation rows, and acceptance/test remapping. Updated `STAGE_03_E2EE.md`, `PROJECT_INDEX`, stages README, README, and checkpoints. Status: **Design Ready for Independent Review**; E2EE not available; independent review Not Performed; ADR finalization follows design review and precedes Stage 03B.
+
 ## 2026-12-19 — Stage 03A cryptographic design and security readiness
 - Added canonical design docs in `docs/14-security-architecture/`: `THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`, `INDEPENDENT_SECURITY_REVIEW_PLAN.md`. Documentation/analysis only; no encryption implementation, crypto dependency, schema/auth/IndexedDB change, or application source change.
 - Split `docs/05-development/stages/STAGE_03_E2EE.md` into Stage 03A (design & security readiness) and Stage 03B (implementation after independent design review); all MVP requirements and acceptance gates preserved.

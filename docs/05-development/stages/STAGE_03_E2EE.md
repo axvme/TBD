@@ -1,6 +1,6 @@
 # Stage 03 — End-to-End Encryption dan Siklus Key
 
-**Status:** Stage 03A (desain dan security readiness) — **Executed, Design Ready for Independent Review**, bukan implementation acceptance. Stage 03B (implementasi E2EE) — Prepared, Dependency-Gated setelah independent design review. Prompt ini menjadi instruksi eksekusi untuk sub-stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan untuk pekerjaan rutin dalam cakupan; independent review dan gate tetap wajib.
+**Status:** Stage 03A (desain dan security readiness) — **Executed Revision 1, Design Ready for Independent Review**, bukan implementation acceptance. Stage 03B (implementasi E2EE) — Prepared, Dependency-Gated setelah independent design review dan finalisasi ADR kriptografi. Prompt ini menjadi instruksi eksekusi untuk sub-stage yang disebutkan ketika diberikan kepada AI coding agent. Tidak diperlukan persetujuan stage tambahan untuk pekerjaan rutin dalam cakupan; independent review dan gate tetap wajib.
 
 ## Tujuan dan prasyarat
 
@@ -26,13 +26,21 @@ Membuat dokumen kanonis di `docs/14-security-architecture/`:
 - Evaluasi seluruh konten wajib MVP dan area: local IndexedDB/Dexie, memory/browser exposure, XSS/CSP, PWA/service worker, cross-device key transfer, server ciphertext-only boundary, encrypted backup, AI consent boundary, future collaboration key distribution, external storage encrypted workspace mode; integrasi Modular Monolith + Service Abstraction/Adapter.
 - Revisi prompt ini untuk memisahkan 03A dan 03B tanpa menghapus persyaratan MVP/melonggarkan gate.
 
+**Revisi 1 (2026-12-19, base `b218e073e032479860989e7e9066c86026312ce2`) — koreksi desain berdasarkan audit arsitektur:**
+- **Identitas dan otorisasi perangkat:** K-ACC-ROOT hanya di recovery material (tidak di perangkat kerja); perangkat hanya memegang K-DEV-SIGN + K-DEV-ENC; device certificate + delegation certificate + capability (`device.enroll`, `device.revoke`, `key.rotate`) + `delegationDepth` ber-chain ke root; root/device key compromise dan enrollment tanpa root key tidak terbatas; server tidak dapat memalsukan certificate/statement.
+- **Account wrapping key dan revocation:** K-ACC-WRAP-<epoch> berversi; prosedur rotasi dua fase (draft → commit) dengan publikasi `wrap-rotation` bertanda tangan, re-wrap seluruh K-RES/K-BACKUP aktif (ke epoch baru dan K-REC-PUB), distribusi grant private key epoch baru per perangkat (tipe 5), signed ack + smoke test, verifikasi kelengkapan, retire epoch lama; pemisahan eksplisit lima operasi (device revocation, root rotation, wrapping epoch rotation, resource key rotation, collaborator revocation); lost device vs compromised device dibedakan (compromised wajib rotasi semua K-RES + re-enkripsi); batas perlindungan salinan yang sudah diunduh/didekripsi dinyatakan; tidak ada silent data loss.
+- **Konstruksi wrapping:** `crypto_box_*`/sealed box dilarang untuk objek ber-AAD; konstruksi ditetapkan X25519 (`crypto_scalarmult`) → HKDF-SHA-256 (`crypto_kdf_hkdf_sha256_extract/expand`) → XChaCha20-Poly1305 + AAD (`headerBytes`), signature Ed25519 terpisah; layout envelope v1 byte-level; tabel KDF per jalur; Argon2id default + minimum; failure behavior.
+- **Key directory dan initial trust:** pinned root fingerprint, TOFU + verifikasi out-of-band, SAS enrollment, signed statement chain dengan sequence/hash chain, penolakan rollback/epoch usang, notifikasi perubahan, deteksi konflik; split-view diakui belum terdeteksi penuh; key transparency hanya rencana dan tidak diklaim.
+- **Urutan keputusan:** dokumen revisi 1 → independent design review → penanganan temuan → finalisasi ADR kriptografi dengan konfirmasi reviewer → Stage 03B.
+
 ### Batasan 03A (dilarang)
 Implementasi encryption/decryption; menambah crypto dependency; mengubah database/IndexedDB schema atau authentication; mengubah source code aplikasi; mengirim data/source ke pihak ketiga; mengaktifkan cloud persistence/sync; menyimpan plaintext key/secret; mengklaim E2EE tersedia. Hanya dokumentasi, analisis, dan pengujian non-destruktif.
 
 ### Kriteria penerimaan 03A
-- Kelima dokumen kanonis lengkap dan konsisten lintas dokumen (PRD, Technical Architecture, Security Test Plan, Acceptance Criteria, checkpoint).
-- Evaluasi library memuat bukti/versi/audit/lisensi/keterbatasan yang diverifikasi dan rekomendasi beralasan.
-- Threat coverage, metadata coverage, key lifecycle completeness, dan security acceptance criteria mapping lengkap.
+- Kelima dokumen kanonis lengkap dan konsisten lintas dokumen (PRD, Technical Architecture, Security Test Plan, Acceptance Criteria, checkpoint), termasuk seluruh perubahan Revisi 1 (root/device separation + delegation, wrapping epoch rotation, konstruksi wrapping + AAD, key directory/initial trust, lost vs compromised, ADR order).
+- Evaluasi library memuat bukti/versi/audit/lisensi/keterbatasan yang diverifikasi dan rekomendasi beralasan; API wrapping yang dipakai/terlarang diverifikasi terhadap dokumentasi library.
+- Threat coverage (termasuk T-41..T-44), metadata coverage (termasuk key directory/statement/recovery metadata), key lifecycle completeness, dan security acceptance criteria mapping lengkap; daftar temuan audit F-01..F-12 dan penanganannya tercatat.
+- Tidak ada konstruksi kriptografi yang ambigu dan tidak ada kelemahan kritis key lifecycle yang belum ditangani pada tingkat desain sebelum status Design Ready dinyatakan.
 - Source code, dependency, schema, auth, IndexedDB, dan perilaku aplikasi tidak berubah.
 - Independent review belum dilakukan dan tidak diklaim; status akhir salah satu dari: Design Ready for Independent Review / Design Requires Revision / Blocked. Tidak boleh Implementation Accepted atau E2EE Verified.
 
@@ -51,7 +59,7 @@ Notepad modes, code contents, workspace documents/files/attachments, saved AI co
 
 ### Tugas
 1. Terapkan threat model, keputusan library/audited library, dan rekomendasi independent design review sebagai ADR final.
-2. Implementasikan identity/device keys, enrollment, authentication binding, key wrapping/envelopes, per-resource keys, versioning, rotation, revocation, recovery/lost device, dan history sesuai `KEY_LIFECYCLE_DESIGN.md` dan ADR.
+2. Implementasikan sesuai ADR final dan desain Revisi 1: K-ACC-ROOT hanya di recovery material; K-DEV-SIGN/K-DEV-ENC; device/delegation certificate dengan capability + depth; enrollment Path A (SAS/QR + fingerprint) dan Path B (K-REC-X/K-REC-S); envelope tipe 4/5 dengan konstruksi X25519 → HKDF-SHA-256 → XChaCha20-Poly1305 + AAD + signature Ed25519; layout envelope v1 byte-level; key directory signed statement chain dengan sequence/hash chain, deteksi rollback, dan notifikasi perubahan; K-ACC-WRAP-<epoch> rotasi dua fase + re-wrap penuh + signed ack; prosedur terpisah lost device vs compromised device; rotasi root/recovery; history policy; serta batas yang diungkap (TOFU, split-view, salinan yang sudah diunduh/didekripsi).
 3. Implementasikan serialization, authenticated encryption interfaces, nonce/IV handling, derivation/wrapping, serta algorithm agility hanya sesuai ADR yang disetujui; jangan membuat primitive/protokol kriptografi sendiri.
 4. Implementasikan client encryption/decryption; cegah server menerima plaintext pada jalur normal storage/sync.
 5. Simpan ciphertext dan encrypted key envelopes secara terpisah dari minimum metadata; ikuti `METADATA_INVENTORY.md`.
@@ -63,7 +71,7 @@ Notepad modes, code contents, workspace documents/files/attachments, saved AI co
 11. Tambahkan test keamanan E2EE sesuai Security Test Plan dan verifikasi seluruh klaim dengan bukti aktual.
 
 ### Kriteria penerimaan dan bukti 03B
-Semua konten dalam cakupan dienkripsi sebelum cloud persistence/sync; tidak ada plaintext/key yang tidak diizinkan di server, storage, logs, atau backups; enrollment, multi-device, recovery, revocation, rotation, dan history terverifikasi; kasus tampering/wrong-key gagal dengan aman; independent review tidak memiliki blocker yang belum terselesaikan. Jalankan seluruh E2EE security tests, storage/network inspection, recovery, dan multi-device tests. Acceptance gate tetap penuh: tidak ada pelonggaran persyaratan MVP.
+Semua konten dalam cakupan dienkripsi sebelum cloud persistence/sync; tidak ada plaintext/key yang tidak diizinkan di server, storage, logs, atau backups; enrollment, multi-device, recovery, revocation, rotation, dan history terverifikasi; delegation/capability, key directory (forged/rollback/out-of-band), wrapping test vectors, lost vs compromised device, rotasi wrap epoch tanpa silent data loss, rotasi root/recovery, dan kasus tampering/wrong-key gagal dengan aman; independent review tidak memiliki blocker yang belum terselesaikan. Jalankan seluruh E2EE security tests, storage/network inspection, recovery, dan multi-device tests. Acceptance gate tetap penuh: tidak ada pelonggaran persyaratan MVP.
 
 ### Kondisi penghentian dan persetujuan
 Setiap key exposure, plaintext leakage, unauthenticated ciphertext, recovery bypass, data loss, atau temuan critical dari review yang belum diselesaikan harus menghentikan pekerjaan. Jangan berimprovisasi dalam cryptography. Pemberian prompt ini mengotorisasi pelaksanaan Stage 03 sesuai ruang lingkupnya. Crypto design wajib melalui independent security review sebelum acceptance; perubahan arsitektur fundamental dan layanan berbayar tetap memerlukan keputusan/otorisasi Owner. Destructive migrations, paid services, commit, merge, dan deployment memerlukan persetujuan terpisah.

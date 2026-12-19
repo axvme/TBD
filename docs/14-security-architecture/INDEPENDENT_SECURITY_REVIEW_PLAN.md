@@ -2,14 +2,15 @@
 
 **Status:** Design Ready for Independent Review — rencana ini belum dijalankan. Tidak ada reviewer yang dihubungi, tidak ada akun dibuat, tidak ada engagement disepakati, dan tidak ada source code privat yang dikirim. AI self-review bukan independent review.
 **Date:** 2026-12-19
-**Base commit:** `0bdff5b0dbeb9d289f879d8e9defe259d6049f53`
+**Revision:** Revision 1 (2026-12-19), base commit `b218e073e032479860989e7e9066c86026312ce2`; scope design review diperluas untuk identitas root/device delegation, konstruksi wrapping ber-AAD, rotasi K-ACC-WRAP epoch, dibedakan lost vs compromised device, dan key directory/initial trust.
+**Base commit desain awal:** `0bdff5b0dbeb9d289f879d8e9defe259d6049f53`
 **Related:** ADR-0007, PRD §18/§25, Technical Architecture §15, Security Test Plan, Acceptance Criteria, `THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`.
 
 ## 1. Tujuan dan timing gate
 
 Independent review membuktikan bahwa desain dan implementasi E2EE diperiksa oleh pihak yang tidak sekaligus mendesain/menulisnya. Timing:
 
-1. **Design review (gate Stage 03A → 03B):** review atas dokumen desain (threat model, protokol kriptografi, key lifecycle, metadata inventory, consent boundary, PWA/XSS/CSP, storage modes) dan ADR-0001/0002/0004 yang difinalisasi. Stage 03B **tidak dimulai** sebelum design review selesai dan temuan Blocker/Critical/High yang relevan terhadap desain diselesaikan/diterima secara tertulis oleh reviewer.
+1. **Design review (gate Stage 03A → 03B):** review atas dokumen desain Stage 03A Revision 1 (threat model, protokol kriptografi, key lifecycle, metadata inventory, consent boundary, PWA/XSS/CSP, storage modes) beserta usulan ADR-0001/0002/0004 yang diturunkan dari dokumen tersebut. **Urutan baku:** (a) dokumen revisi 1 di-commit; (b) reviewer independen memeriksa desain dan usulan ADR; (c) maintainer/AI menangani temuan desain; (d) **ADR kriptografi difinalisasi** setelah temuan ditangani dan dikonfirmasi reviewer (bila perbaikan mengubah protokol, reviewer melakukan review lanjutan); (e) gate Stage 03B terbuka. Stage 03B **tidak dimulai** sebelum design review selesai, temuan Blocker/Critical/High desain ditutup atau diterima tertulis oleh reviewer, dan ADR final disetujui.
 2. **Implementation review (gate Stage 03B acceptance dan Stage 04):** review atas kode implementasi, pengujian, bukti ciphertext/log/backup, multi-device/recovery/revocation, sebelum klaim E2EE atau langkah ke sync/collaboration.
 3. Review dapat bertahap (desain lalu implementasi); laporan tahap 1 tidak menggantikan tahap 2.
 
@@ -38,8 +39,10 @@ Gate acceptance:
 
 Wajib:
 - Threat model (`THREAT_MODEL.md`): kelengkapan aset, trust boundary, ancaman wajib, severity/residual risk, verification mapping.
-- Protokol kriptografi (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`): pilihan library dan auditnya, konstruksi AEAD/KDF/wrapping, nonce/randomness, AAD, envelope versioning, algorithm agility, key separation, failure-safe decryption.
-- Key lifecycle (`KEY_LIFECYCLE_DESIGN.md`): account/device/resource keys, enrollment + SAS/device binding, wrapping, recovery key, lost device, revocation, collaborator revocation, rotation, history policy, backup/restore, password reset vs recovery, migration, destruction/retention, pencegahan akses Owner/Admin, konsekuensi kehilangan recovery.
+- Protokol kriptografi (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`): pilihan library dan auditnya, konstruksi wrapping X25519 → HKDF-SHA-256 → XChaCha20-Poly1305 ber-AAD + signature Ed25519 (bukti API libsodium yang dipakai), larangan `crypto_box`/sealed box untuk objek ber-AAD, tabel KDF per jalur, nonce/randomness, layout envelope v1 byte-level dan AAD, signature domain/statement, envelope versioning, algorithm agility, key separation, failure-safe decryption, serta jawaban atas temuan audit F-01..F-12 (§0).
+- Key lifecycle (`KEY_LIFECYCLE_DESIGN.md`): pemisahan K-ACC-ROOT (tidak di perangkat kerja), K-DEV-SIGN/K-DEV-ENC, device certificate + delegation capability, K-ACC-WRAP-<epoch> berversi, K-REC-X/K-REC-S, enrollment Path A (SAS/QR + fingerprint) dan Path B (recovery), wrapping, recovery key, lost device vs compromised device, lima jenis revocation/rotation, prosedur rotasi epoch wrap dua fase + re-wrap seluruh K-RES, rotasi root, collaborator revocation, history policy, key directory/initial trust (TOFU, out-of-band, deteksi perubahan, batas split-view), backup/restore, password reset vs recovery, migration, destruction/retention, pencegahan akses Owner/Admin, konsekuensi kehilangan recovery.
+- Pemetaan acceptance criteria dan security test (PRD-E2EE-01..04, PRD-SEC-01, PRD-REC-01, SEC-01..09, SEC-18/19) termasuk test tambahan untuk delegation, key directory, rotasi, dan wrapping.
+- Konsistensi urutan review → perbaikan → finalisasi ADR → Stage 03B.
 - Metadata inventory (`METADATA_INVENTORY.md`): kelengkapan, plaintext/ciphertext, akses, retensi, minimisasi/obfuscation, batas U/M/O.
 - Boundary AI consent, collaboration key distribution, encrypted workspace storage, server ciphertext-only boundary, backup encryption.
 - PWA/service-worker update trust, XSS/CSP, local encryption/unlock, device compromise disclosure.
@@ -65,6 +68,7 @@ Wajib (minimal):
 4. Pernyataan independensi dan konflik kepentingan.
 5. Pernyataan cakupan: apa yang tidak diverifikasi (mis. provider live test, browser tertentu, hardware key) dan tidak boleh diklaim.
 6. Untuk design review: persetujuan/rekomendasi tertulis untuk lanjut ke Stage 03B atau daftar revisi wajib.
+7. Untuk finalisasi ADR: persetujuan tertulis atas ADR-0001/0002/0004 final (library, suite 1, layout envelope v1, hierarki/kewenangan kunci, rotasi, parameter Argon2id, batas key directory) beserta commit/dokumen yang direview; perubahan setelah persetujuan memicu review lanjutan.
 
 ## 6. Klasifikasi severity dan penanganan
 
@@ -105,8 +109,17 @@ Prioritas opsi gratis sesuai kebijakan Rp0; verifikasi status dilakukan dari hal
 
 **Rekomendasi urutan (tanpa tindakan eksternal sekarang):** (1) Patch the Planet (gratis, relevan stack); (2) OTF Security Lab jika misi memenuhi; (3) NLnet/Alpha-Omega bila ada roadmap yang layak; (4) Tufts clinic bila eligible; (5) OSTIF untuk bantuan scoping/sponsor — sadar biaya. Owner memutuskan pendekatan/biaya; assistant menyiapkan paket review (ringkasan desain, threat model, scope, pertanyaan) sebelum kontak resmi. Tidak menghubungi pihak luar, membuat akun, mengirim source privat, mengungkap secrets, atau menyepakati engagement tanpa otorisasi.
 
-## 9. Status saat ini
+## 9. Pertanyaan utama untuk design reviewer (revisi 1)
+
+1. Apakah pemisahan K-ACC-ROOT (hanya di recovery material) vs K-DEV-SIGN/K-DEV-ENC + delegation certificate sudah memadai, atau apakah capability/`delegationDepth` harus lebih ketat (mis. perangkat tidak boleh menerbitkan cert tanpa persetujuan kedua)?
+2. Apakah konstruksi wrapping (`crypto_scalarmult` → HKDF-SHA-256 → XChaCha20-Poly1305, AAD = headerBytes, signature Ed25519 terpisah) benar, tidak memiliki ambiguitas kanonikalisasi/domain, dan sesuai API `libsodium-wrappers-sumo`? Apakah ada serangan cross-protocol/composition yang terlewat (mis. pemakaian ulang ephemeral key, konteks HKDF, panjang plaintext)?
+3. Apakah prosedur rotasi K-ACC-WRAP epoch (draft → commit, re-wrap K-RES ke epoch baru + K-REC-PUB, grant + signed ack) mencegah silent data loss dan jendela akses berlebih? Apakah pemisahan lost vs compromised device dan kewajiban re-enkripsi sudah tepat?
+4. Apakah model trust key directory (pin root fingerprint, TOFU, SAS, sequence/hash chain, cara menangani konflik statement root vs device) memadai untuk MVP tanpa key transparency? Apakah batas split-view sudah diungkap dengan benar?
+5. Apakah parameter Argon2id default (moderate/interactive) dan minimum yang ditegakkan saat decrypt dapat diterima untuk perangkat target?
+6. Apakah urutan review desain → finalisasi ADR → Stage 03B sudah konsisten dengan gate acceptance?
+
+## 10. Status saat ini
 
 - Independent review: **Not Performed**.
 - Tidak ada reviewer yang dihubungi/dipilih secara resmi; kandidat di atas adalah riset dokumentasi.
-- Stage 03A tidak memiliki acceptance E2EE; status keseluruhan Stage 03A: **Design Ready for Independent Review**. Stage 03B belum dimulai.
+- Stage 03A Revision 1 tidak memiliki acceptance E2EE; status keseluruhan Stage 03A: **Design Ready for Independent Review**. Stage 03B belum dimulai.
