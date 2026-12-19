@@ -20,7 +20,7 @@ Status vocabulary: Planned, In Progress, Implemented, Tested, Verified, Blocked,
 | Autosave, unsaved indicators, reload recovery | Stage 02 | Tested — awaiting assistant review | Debounced autosave (700 ms), save status/dirty indicators, conflict handling + save-as-copy, synchronous localStorage recovery snapshot, explicit restore/discard banner; unit + RTL + E2E pass; source CI run `50452958441` Pass |
 | Responsive desktop/tablet/mobile + mobile accessory bar + accessibility | Stage 02 | Tested — awaiting assistant review | Desktop sidebar/dialog, mobile library/explorer dialogs, keyboard accessory bar, focus mode, ARIA/keyboard controls; E2E 390/820/1280 px no horizontal overflow; 4 screenshots inspected. Not independently audited |
 | PWA manifest/service worker | Later stage | Not Verified | Not implemented |
-| E2EE/key lifecycle | MVP | Not Verified | Not implemented; security review/evidence required before Stage 03 |
+| E2EE/key lifecycle | MVP | Design Ready for Independent Review (not implemented) | Stage 03A docs in `docs/14-security-architecture/` (threat model, crypto protocol design, key lifecycle, metadata inventory, independent review plan). No crypto dependency/implementation/schema/auth change; SEC-01..09 Not Run; independent review Not Performed; Stage 03B dependency-gated after independent design review |
 | Cross-device sync | MVP | Not Verified | Not implemented; Stage 04 |
 | Basic Collaboration | MVP | Not Verified | Not implemented; Stage 05 |
 | Google Drive | MVP | Not Verified | Contract boundary only; live provider test required Stage 06 |

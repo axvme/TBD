@@ -30,7 +30,8 @@ AI coding agent bertanggung jawab mengeksekusi instruksi, memeriksa repository, 
 | 00 | STAGE_00_FOUNDATION_AND_DECISIONS.md | Validasi repository/lingkungan, draft ADR, kelayakan biaya/provider, rencana implementasi | Ready for Freebuff execution |
 | 01 | STAGE_01_PLATFORM_FOUNDATION.md | App shell, fondasi auth, local-first persistence, dan batas modul | Stage 00 evidence dan keputusan blocker yang relevan |
 | 02 | STAGE_02_EDITORS.md | Notepad dan Code Editor core lokal, import/export, recovery | Platform/local persistence |
-| 03 | STAGE_03_E2EE.md | E2EE dan key lifecycle setelah independent security review | Crypto ADR, local data model, independent review gate |
+| 03A | STAGE_03_E2EE.md | Desain keamanan: threat model, crypto protocol design, key lifecycle, metadata inventory, review plan (dokumentasi di `docs/14-security-architecture/`) | Design Ready for Independent Review; bukan implementasi/acceptance |
+| 03B | STAGE_03_E2EE.md | Implementasi E2EE dan key lifecycle | Desain 03A + independent design review selesai + crypto ADR final; independent review gate sebelum acceptance |
 | 04 | STAGE_04_REALTIME_SYNC.md | Encrypted cross-device sync, offline queue, conflict handling, recovery/version integrity | E2EE/key lifecycle diterima |
 | 05 | STAGE_05_BASIC_COLLABORATION.md | E2EE sharing, invitations, Viewer/Editor, revocation, key rotation | E2EE dan sync contracts |
 | 06 | STAGE_06_EXTERNAL_STORAGE.md | Empat provider adapter dan kedua storage modes | E2EE, adapter contracts, provider feasibility |

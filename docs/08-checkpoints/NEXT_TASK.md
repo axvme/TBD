@@ -1,7 +1,9 @@
 # Next Task
 
 ## Immediate action
-Stage 02 has been executed, committed, and pushed to `docs/cross-document-audit-2026-12`, and the Stage 02 audit correction is **awaiting assistant review**. Next action: assistant reviews `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` / root `STAGE_02_IMPLEMENTATION_REPORT.md`, the Stage 02 diff, the print/PDF correction, and CI evidence.
+Stage 03A (Cryptographic Design & Security Readiness) is **Executed — Design Ready for Independent Review** (documentation only); it is awaiting assistant review and independent design review. Deliverables: `docs/14-security-architecture/THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`, `INDEPENDENT_SECURITY_REVIEW_PLAN.md`; `docs/05-development/stages/STAGE_03_E2EE.md` split into 03A (design) and 03B (implementation). Independent review: Not Performed; no E2EE implemented or claimed.
+
+Next action: assistant reviews the Stage 03A design docs and prepares the independent design review package; independent reviewer route is proposed (free/community options in the review plan; no one has been contacted). Stage 03B must not start until independent design review is complete, Critical/High design findings are handled, and crypto ADRs are finalized. Stage 02 review items remain unchanged from the prior checkpoint.
 
 Stage 02 source commit: `490a3d696fc3b45b14af72ea402a4af162bd71d3`; GitHub Actions CI run `50452958441` conclusion `success`. Root report commits `a769d2b` and `fb10c5e` also passed CI (`50455396760`, `50455555245`). `main` was not changed.
 
@@ -23,7 +25,9 @@ Stage 03 (`docs/05-development/stages/STAGE_03_E2EE.md`) must not start automati
 - Keep no claims of E2EE/sync/provider file ops/AI/LSP or production readiness before their stages and gates.
 
 ## Assistant-owned preparation and separate Owner actions
-- Assistant: review Stage 02 evidence and decide acceptance; accept or request corrections. AI self-review does not replace independent security review, which is required before Stage 03 acceptance.
+- Assistant: review Stage 03A design docs, prepare the independent design review package, and approach reviewer options only under separate authorization (no external contact/accounts/source sharing yet). AI self-review does not replace independent security review.
+- Assistant: finalize crypto ADRs (library/primitives/envelope/key lifecycle) after independent design review; then prepare/run Stage 03B prompt separately.
+- Assistant: review Stage 02 evidence and decide acceptance; accept or request corrections.
 - Assistant: identify and evaluate credible free/community independent security reviewers before Stage 03 acceptance. Any paid engagement requires Owner approval before spending.
 - Assistant: design the Fastify backend OAuth token-broker approach and least-privilege provider scopes for Stage 06; no app registration or live provider access in Stage 02.
 - Assistant: keep Built-in AI disabled until its security, privacy, and control-plane requirements are ready; this is the safe implementation default, not a new Owner decision.

@@ -2,6 +2,11 @@
 
 Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
+## 2026-12-19 — Stage 03A cryptographic design and security readiness
+- Added canonical design docs in `docs/14-security-architecture/`: `THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`, `INDEPENDENT_SECURITY_REVIEW_PLAN.md`. Documentation/analysis only; no encryption implementation, crypto dependency, schema/auth/IndexedDB change, or application source change.
+- Split `docs/05-development/stages/STAGE_03_E2EE.md` into Stage 03A (design & security readiness) and Stage 03B (implementation after independent design review); all MVP requirements and acceptance gates preserved.
+- Updated `PROJECT_INDEX`, stages README, `PROJECT_STATE`, `ARCHITECTURE`, `HANDOFF`, `NEXT_TASK`, `IMPLEMENTATION_STATUS`, `TASK_LOG`. Status: **Design Ready for Independent Review**; E2EE not available; independent review Not Performed.
+
 ## 2026-12-19 — Stage 02 audit correction: print/PDF flow and report reconciliation
 - Fixed `printExportArtifact()`: open the popup without the `noopener` feature flag (browsers return `null` for it even on success), set `popup.opener = null` immediately before writing content, trigger focus and delayed `print()`, and return `false` only for a genuinely blocked popup. Sanitized export content is unchanged and script-free.
 - Added unit test for successful popup opening, opener-isolation order before writing, sanitized HTML/link attributes, and print invocation; retained blocked-popup and sanitized export tests.

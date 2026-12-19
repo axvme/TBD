@@ -6,6 +6,10 @@ Approved direction: Modular Monolith; Service Abstraction/Adapter; Local-First; 
 
 Do not assume a crypto algorithm/key lifecycle is approved until specified and reviewed. Verify each provider independently. Advanced simultaneous co-editing/presence/cursors is roadmap, not Basic Collaboration acceptance.
 
+## Stage 03A security architecture (design only — not implemented/reviewed)
+
+Canonical docs: `docs/14-security-architecture/THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`, `INDEPENDENT_SECURITY_REVIEW_PLAN.md`. Proposed direction for independent review: libsodium-wrappers-sumo behind a versioned `CryptoProvider` adapter as primary candidate (with noble as secondary evaluation and WebCrypto not as primary protocol foundation); XChaCha20-Poly1305 AEAD, X25519 key agreement/wrapping, Ed25519 identity signing, Argon2id passphrase KDF, HKDF/BLAKE2b domain-separated KDF; versioned envelopes with AAD, suite whitelist, failure-safe decryption; account/device/resource key hierarchy with recovery key and no admin backdoor; per-resource content keys wrapped per authorized account/device. No crypto dependency, schema, auth, IndexedDB, or application source change in Stage 03A. Independent review has NOT been performed.
+
 ## Implemented Stage 01 module boundaries (Verified by build/tests, 2026-12-19)
 
 - `apps/web`: React + Vite client. Feature folders under `src/features` (home, projects, placeholder pages, settings/account/migration). Shell uses Radix Dialog/Tabs, TanStack Router/Query, Zustand for UI state, Dexie-backed local repository. No document content is sent to the API or any provider.

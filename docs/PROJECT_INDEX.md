@@ -43,13 +43,14 @@ PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status Current Baseline
 | Quality Assurance | docs/07-quality-assurance/ | Strategi QA, test matrix, security, acceptance | Maintained |
 | Checkpoints | docs/08-checkpoints/ | Kondisi proyek, kemajuan, risiko, handoff | Maintained |
 | Release Documentation | docs/09-release/ | Release, deployment, rollback, gates | Maintained |
-| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Reviewed; Stage 01 Reviewed — accepted for foundation scope; Stage 02 Executed — committed & CI Pass, koreksi audit selesai, menunggu review assistant; Stages 03–08 Prepared / Dependency-Gated |
+| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Reviewed; Stage 01 Reviewed — accepted for foundation scope; Stage 02 Executed — committed & CI Pass, koreksi audit selesai, menunggu review assistant; Stage 03A Executed — Design Ready for Independent Review (bukan acceptance); Stage 03B Prepared / Dependency-Gated; Stages 04–08 Prepared / Dependency-Gated |
 | AI Onboarding | docs/AI_ONBOARDING.md | Onboarding dan workflow AI Agent | Operational reference |
 | Project Index | docs/PROJECT_INDEX.md | Indeks dokumentasi dan navigasi | Operational reference |
 | Final Cross-Document Audit | docs/10-audit/FINAL_CROSS_DOCUMENT_AUDIT.md | Temuan audit, perbaikan, risiko tersisa, dan batas verifikasi | Current |
 | Stage 00 Review Bundle | STAGE_00_REVIEW_BUNDLE.md | Arsip lengkap laporan Stage 00 dan checkpoint yang diserahkan untuk audit | Reviewed archival snapshot |
 | Stage 01 Implementation Report | docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md | Bukti implementasi, pengujian, batas, dan item deferred Stage 01 | Reviewed — accepted for foundation scope |
 | Stage 02 Implementation Report | docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md | Bukti implementasi Notepad/Code Editor, pengujian, batas, dan item deferred Stage 02; disalin ke root `STAGE_02_IMPLEMENTATION_REPORT.md` | Executed — committed & CI Pass; koreksi audit selesai, menunggu review assistant |
+| Security Architecture (Stage 03A) | docs/14-security-architecture/ | Threat model, crypto protocol design, key lifecycle, metadata inventory, independent review plan | Design Ready for Independent Review — tidak ada implementasi E2EE |
 
 5. DOKUMENTASI ROOT DAN NAVIGASI
 
@@ -111,7 +112,7 @@ Ikuti docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md: selective reading,
 Stage 00 — Executed and reviewed (validation/planning only); no application source code was created.
 Stage 01 — Executed and reviewed (2026-12-19); fondasi aplikasi, local-first persistence, auth lokal, kontrak, redaksi log, dan E2E tersedia. GitHub Actions CI run `50413182248` passed on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`. Accepted for foundation scope only; deferred integrations are not production-ready. Bukti: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
 Stage 02 — Executed (2026-12-19), committed & CI Pass, koreksi audit selesai, menunggu review assistant; inti Notepad (Rich Text, Markdown, Plain Text), Code Editor, lifecycle dokumen, impor/ekspor, autosave, dan recovery lokal tersedia. Commit sumber: `490a3d696fc3b45b14af72ea402a4af162bd71d3`; GitHub Actions CI run `50452958441` conclusion `success`. Laporan root ditambahkan di commit `a769d2b` (Stage 02) dan `fb10c5e` (Stage 01), dengan CI sukses (`50455396760`, `50455555245`). Verifikasi lokal awal: 80 test Vitest dan 8/8 Playwright E2E. Koreksi audit print/PDF flow dan rekonsiliasi laporan: verifikasi lokal 81 test Vitest, build, dan 8/8 E2E lulus; commit koreksi `43b39287395a372f62dcb15d75f09bba8e64f4ad` dengan GitHub Actions CI run `50457224130` conclusion `success`. Laporan: `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` dan `STAGE_02_IMPLEMENTATION_REPORT.md`. `main` tidak diubah.
-Stages 03–08 — Prepared / Dependency-Gated; jalankan menggunakan prompt stage masing-masing setelah dependency dan acceptance gate sebelumnya terpenuhi.
+Stage 03A — Executed (2026-12-19): desain keamanan dan security readiness (threat model, cryptographic protocol design, key lifecycle, metadata inventory, independent review plan) di `docs/14-security-architecture/`. Status: **Design Ready for Independent Review**; tidak ada enkripsi, dependency kriptografi, perubahan schema/auth/IndexedDB, atau source code aplikasi yang diubah; independent review belum dilakukan. Stage 03B dan Stages 04–08 — Prepared / Dependency-Gated; jalankan menggunakan prompt stage masing-masing setelah dependency dan acceptance gate sebelumnya terpenuhi (Stage 03B menunggu independent design review).
 
 Owner menjalankan stage dengan memberikan prompt terkait kepada Freebuff. Tidak diperlukan persetujuan terpisah untuk setiap dokumen atau keputusan teknis rutin. Satu prompt hanya mencakup stage yang disebutkan dan tidak mengizinkan tindakan eksternal yang dikecualikan secara eksplisit.
 
@@ -121,3 +122,4 @@ Development: DEVELOPMENT_EFFICIENCY_STANDARD.md; stages/README.md; STAGE_00_FOUN
 AI Skills: AI_SKILLS_STANDARD.md; AI_SKILLS_TEMPLATE.md.
 QA: QA_STRATEGY.md; TEST_MATRIX.md; SECURITY_TEST_PLAN.md; ACCEPTANCE_CRITERIA.md.
 Checkpoints: PROJECT_STATE.md; ARCHITECTURE.md; IMPLEMENTATION_STATUS.md; TASK_LOG.md; KNOWN_ISSUES.md; NEXT_TASK.md; CHANGELOG.md; HANDOFF.md.
+Security Architecture (Stage 03A, design only): THREAT_MODEL.md; CRYPTOGRAPHIC_PROTOCOL_DESIGN.md; KEY_LIFECYCLE_DESIGN.md; METADATA_INVENTORY.md; INDEPENDENT_SECURITY_REVIEW_PLAN.md.

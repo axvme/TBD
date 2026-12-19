@@ -4,7 +4,8 @@
 - Stage 02 — Inti Professional Notepad dan Code Editor: **Executed — koreksi audit selesai; menunggu review assistant** (2026-12-19). Source is committed/pushed (`490a3d696fc3b45b14af72ea402a4af162bd71d3`); CI run `50452958441` passed.
 - Stage 01 — Fondasi Aplikasi dan Platform Local-First: **Reviewed — accepted for foundation scope** (2026-12-19).
 - Stage 00 was previously executed/reviewed; its `STAGE_00_REVIEW_BUNDLE.md` remains the archival snapshot.
-- Stage 03 has not started and requires its own prompt after Stage 02 review; independent security review is mandatory before Stage 03 acceptance.
+- Stage 03A — Cryptographic Design & Security Readiness: **Executed — Design Ready for Independent Review** (2026-12-19). Deliverables: `docs/14-security-architecture/{THREAT_MODEL,CRYPTOGRAPHIC_PROTOCOL_DESIGN,KEY_LIFECYCLE_DESIGN,METADATA_INVENTORY,INDEPENDENT_SECURITY_REVIEW_PLAN}.md`; `docs/05-development/stages/STAGE_03_E2EE.md` split into 03A/03B. Documentation only; no source/dependency/schema/auth/IndexedDB change. Independent review: Not Performed.
+- Stage 03B (implementation) has not started; it requires independent design review completion and finalized crypto ADRs. Independent security review is mandatory before Stage 03 acceptance.
 
 ## Repository state
 - Repository: axvme/TBD.
@@ -60,7 +61,7 @@
 - Preferences are per device (key `"app"`), not yet per account scope.
 
 ## Next action
-Assistant reviews Stage 02 report, diff, print/PDF audit correction, and CI evidence. Stage 03 does not start automatically and is dependency-gated; independent security review is required before Stage 03 acceptance. No E2EE, cloud sync, or production-readiness claim is made.
+Assistant reviews Stage 02 evidence and the Stage 03A security architecture docs (threat model, crypto design, key lifecycle, metadata inventory, review plan). Next: obtain independent design review (assistant to prepare package and propose free/community reviewer route; Owner decides any external contact/funding), resolve findings, finalize crypto ADRs, then run Stage 03B separately. Stage 03B does not start automatically; no E2EE, cloud sync, or production-readiness claim is made.
 
 ## Separate action boundaries
 No permission was inferred or used for paid services, billing/upgrade, OAuth/app registration, destructive actions, merge to `main`, or deployment. Assistant owns routine technical decisions, reviewer research, token-broker design, and preparation of CI/branch-protection recommendations. Owner action remains necessary only for separate external consequences such as OAuth app registration, paid funding/hosting/billing, GitHub settings requiring Owner authority, merge, and deployment.

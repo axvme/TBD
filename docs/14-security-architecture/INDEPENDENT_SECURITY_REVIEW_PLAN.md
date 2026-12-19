@@ -1,0 +1,112 @@
+# Independent Security Review Plan — Stage 03A (E2EE Design and Security Readiness)
+
+**Status:** Design Ready for Independent Review — rencana ini belum dijalankan. Tidak ada reviewer yang dihubungi, tidak ada akun dibuat, tidak ada engagement disepakati, dan tidak ada source code privat yang dikirim. AI self-review bukan independent review.
+**Date:** 2026-12-19
+**Base commit:** `0bdff5b0dbeb9d289f879d8e9defe259d6049f53`
+**Related:** ADR-0007, PRD §18/§25, Technical Architecture §15, Security Test Plan, Acceptance Criteria, `THREAT_MODEL.md`, `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`, `KEY_LIFECYCLE_DESIGN.md`, `METADATA_INVENTORY.md`.
+
+## 1. Tujuan dan timing gate
+
+Independent review membuktikan bahwa desain dan implementasi E2EE diperiksa oleh pihak yang tidak sekaligus mendesain/menulisnya. Timing:
+
+1. **Design review (gate Stage 03A → 03B):** review atas dokumen desain (threat model, protokol kriptografi, key lifecycle, metadata inventory, consent boundary, PWA/XSS/CSP, storage modes) dan ADR-0001/0002/0004 yang difinalisasi. Stage 03B **tidak dimulai** sebelum design review selesai dan temuan Blocker/Critical/High yang relevan terhadap desain diselesaikan/diterima secara tertulis oleh reviewer.
+2. **Implementation review (gate Stage 03B acceptance dan Stage 04):** review atas kode implementasi, pengujian, bukti ciphertext/log/backup, multi-device/recovery/revocation, sebelum klaim E2EE atau langkah ke sync/collaboration.
+3. Review dapat bertahap (desain lalu implementasi); laporan tahap 1 tidak menggantikan tahap 2.
+
+Gate acceptance:
+- Laporan review tertulis, bertanggal, berversi, menyebut commit/versi dokumen yang direview.
+- Tidak ada temuan **Critical/Blocker** yang terbuka; temuan **High** harus ditutup atau diterima risiko oleh Owner dengan bukti mitigasi (Stage 03B acceptance mensyaratkan tidak ada blocker yang belum terselesaikan — Security Test Plan).
+- Remediation dan retest terdokumentasi; reviewer menyatakan cakupan yang direview dan yang tidak direview.
+- Tidak ada klaim "E2EE Verified" atau "Implementation Accepted" di Stage 03A. Stage 03A hanya dapat berstatus **Design Ready for Independent Review**.
+
+## 2. Kualifikasi reviewer dan definisi independensi
+
+**Independensi (wajib):**
+- Tidak menulis, merancang, atau ikut membuat kode/ADR/protokol kriptografi yang direview.
+- Tidak dikendalikan atau merupakan AI/coding agent yang sama dengan yang membuat desain/kode; review berbasis prompt AI tidak dihitung.
+- Tidak memiliki konflik kepentingan finansial/pribadi dengan proyek/maintainer; jika biaya/funding ada, sumber dan pengaruhnya diungkap.
+- Review dilakukan manusia (individu/anggota tim) dengan identitas dan rekam jejak yang dapat diverifikasi; boleh didukung tooling/otomasi, tetapi analisis dan kesimpulan ditandatangani penanggung jawab manusia.
+- Boleh berasal dari komunitas open-source/security research/academic clinic dengan pengawasan, tetapi kualifikasi harus sesuai ruang lingkup; review "informal" atau pertukaran Stack Exchange dicatat sebagai masukan, **bukan** audit formal.
+
+**Kualifikasi teknis minimum:**
+- Pengalaman kriptografi terapan/E2EE dan keamanan aplikasi web (client-side crypto, key management, AEAD/protocol composition).
+- Kemampuan menilai JavaScript/TypeScript, WASM/artifact, browser storage/IndexedDB, CSP/XSS, PWA/service worker, dan supply chain.
+- Kemampuan menguji secara manual: traffic/log/storage inspection, tamper/wrong-key, multi-device, recovery, revocation/rotation, dan review API authorization.
+- Untuk review implementasi: akses ke repository/build/test; setuju tidak mengekspos secrets/data pengguna; memahami batas Rp0 dan tidak mengklaim sertifikasi formal tanpa prosesnya.
+
+## 3. Scope review desain (Stage 03A)
+
+Wajib:
+- Threat model (`THREAT_MODEL.md`): kelengkapan aset, trust boundary, ancaman wajib, severity/residual risk, verification mapping.
+- Protokol kriptografi (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md`): pilihan library dan auditnya, konstruksi AEAD/KDF/wrapping, nonce/randomness, AAD, envelope versioning, algorithm agility, key separation, failure-safe decryption.
+- Key lifecycle (`KEY_LIFECYCLE_DESIGN.md`): account/device/resource keys, enrollment + SAS/device binding, wrapping, recovery key, lost device, revocation, collaborator revocation, rotation, history policy, backup/restore, password reset vs recovery, migration, destruction/retention, pencegahan akses Owner/Admin, konsekuensi kehilangan recovery.
+- Metadata inventory (`METADATA_INVENTORY.md`): kelengkapan, plaintext/ciphertext, akses, retensi, minimisasi/obfuscation, batas U/M/O.
+- Boundary AI consent, collaboration key distribution, encrypted workspace storage, server ciphertext-only boundary, backup encryption.
+- PWA/service-worker update trust, XSS/CSP, local encryption/unlock, device compromise disclosure.
+- Kesesuaian dengan Modular Monolith, Service Abstraction/Adapter, PRD dan Technical Architecture.
+
+## 4. Scope review implementasi (Stage 03B dan seterusnya)
+
+Wajib (minimal):
+- Source `CryptoProvider` dan pemakaiannya di seluruh jalur konten (Notepad, Code Editor, workspace/files/attachments, AI history, collaboration, backup/version).
+- Envelope parser/kanonisasi AAD, versioning, suite whitelist; tidak ada jalur plaintext ke server/provider pada storage/sync normal.
+- Key store lokal: pembuatan kunci, wrapping, unlock/lock, penyimpanan, penghapusan; tidak ada secret di localStorage/URL/log.
+- Enrollment/multi-device/SAS, device certificate/key directory, recovery export/restore, revoke/rotation, history/key association.
+- Integrasi API: endpoint hanya menerima ciphertext/envelope/metadata minimum; authorization setiap operasi.
+- Lexical XSS/CSP, sanitasi editor/import/export/print, service worker/PWA (saat tersedia).
+- AI consent boundary dan BYOK isolation (saat Stage 07 diimplementasikan).
+- Bukti pengujian: SEC-01..SEC-25 sesuai tahap, storage/network/log/backup/provider inspection, recovery/multi-device/tamper tests.
+
+## 5. Evidence yang wajib diserahkan
+
+1. Laporan tertulis: reviewer/afiliasi, tanggal, versi/commit yang direview, metodologi, cakupan, di luar cakupan, temuan ber-ID, severity, bukti/langkah reproduksi, rekomendasi, status.
+2. Daftar temuan + status remediation (Open/Fixed/Retest/Not reproduced/Risk accepted by Owner) dengan commit perbaikan dan retest.
+3. Bukti teknis: hasil pengujian, screenshot/log teredaksi tanpa data sensitif, hash/commit, deskripsi lingkungan (browser/OS/build).
+4. Pernyataan independensi dan konflik kepentingan.
+5. Pernyataan cakupan: apa yang tidak diverifikasi (mis. provider live test, browser tertentu, hardware key) dan tidak boleh diklaim.
+6. Untuk design review: persetujuan/rekomendasi tertulis untuk lanjut ke Stage 03B atau daftar revisi wajib.
+
+## 6. Klasifikasi severity dan penanganan
+
+| Severity | Definisi | Contoh | Aturan penutupan |
+|---|---|---|---|
+| Critical | Mematahkan jaminan E2EE/kehilangan data permanen/kebocoran kunci atau plaintext massal | Plaintext key/content ke server; recovery backdoor; AEAD tanpa autentikasi; bypass consent massal | Stop kerja; perbaiki + retest wajib; tidak boleh diterima untuk acceptance |
+| High | Akses tidak sah/kehilangan data signifikan/bypass kontrol pada kondisi realistis | XSS dengan CSP lemah + akses key; salah AAD/versioning; revoke tidak memblokir akses baru; device enrollment tanpa verifikasi | Wajib diperbaiki sebelum acceptance; jika tidak dapat diperbaiki, eskalasi Owner + mitigasi tertulis |
+| Medium | Dampak terbatas/butuh kondisi khusus/metadata signifikan | Metadata berlebih; UX recovery membingungkan; rate limit kurang | Perbaiki terjadwal atau risk acceptance terdokumentasi; retest pada milestone |
+| Low | Dampak kecil/defense-in-depth | Pesan error terlalu detail; dokumentasi tidak akurat | Perbaiki atau catat; tidak memblokir |
+| Informational | Saran/praktik terbaik | Peningkatan dokumentasi/tooling | Catat; tidak memblokir |
+
+Setiap temuan harus memiliki bukti; reviewer tidak boleh mengklaim temuan tanpa langkah reproduksi. "Risk accepted" hanya oleh Owner (atau delegasi tertulis) dengan alasan dan batas waktu.
+
+## 7. Remediation dan retest
+
+- Maintainer/AI agent memperbaiki temuan di branch kerja; commit merujuk ID temuan; tidak boleh melonggarkan acceptance criteria atau test untuk menutupi temuan.
+- Reviewer (atau reviewer lain yang independen) melakukan retest pada commit perbaikan; hasil dicatat.
+- jika perbaikan mengubah desain/protokol, design review diperbarui sebelum implementasi lanjut.
+- Laporan akhir menyimpan temuan asli, fix, dan status retest; tidak menghapus riwayat.
+
+## 8. Kandidat reviewer independen (riset dokumentasi; tidak ada yang dihubungi)
+
+Prioritas opsi gratis sesuai kebijakan Rp0; verifikasi status dilakukan dari halaman resmi pada 2026-12-19. Semua entri di bawah **belum dihubungi, belum diverifikasi kelayakan untuk proyek ini, dan bukan komitmen**. Jangan mengirim source code privat/secrets sebelum perjanjian dan kebutuhan jelas.
+
+| Kandidat | Penawaran & biaya | Relevansi/kelayakan | Status verifikasi | Catatan |
+|---|---|---|---|---|
+| **Open Technology Fund (OTF) Security Lab** ([program](https://www.opentech.fund/labs/security-lab/), [apply](https://apply.opentech.fund/security-lab/)) | Audit keamanan independen gratis untuk proyek yang memenuhi syarat (code/architecture/cryptographic design review) | Kuat **jika** proyek relevan dengan kebebasan internet/pengguna berisiko; bukan audit umum untuk semua open source | Halaman resmi diverifikasi menawarkan program + formulir aplikasi | Paling relevan secara gratis jika misi/threat model memenuhi; kelayakan belum dipastikan |
+| **Trail of Bits / OpenAI — Patch the Planet** ([program](https://trailofbits.com/patch-the-planet)) | Satu minggu security engineering oleh Trail of Bits untuk maintainer terpilih; bukan laporan audit formal menyeluruh; biaya tidak dinyatakan | Relevan untuk stack TS/crypto (Noble termasuk proyek peserta); seleksi terbatas | Halaman resmi + formulir aplikasi terverifikasi | Tidak boleh disebut "audit penuh"; konfirmasi syarat/biaya sebelum mengandalkan |
+| **OSTIF** ([get an audit](https://ostif.org/get-an-audit)) | Koordinasi audit profesional, scoping, sponsorship; biaya awal tipikal dilaporkan $30.000–$200.000 | Bisa membantu mencari sponsor/scoping; **tidak gratis otomatis** | Halaman resmi terverifikasi untuk intake/kisaran biaya | Butuh persetujuan Owner jika ada biaya; tanyakan opsi pro-bono/scoping, jangan berasumsi gratis |
+| **NLnet / NGI0 + Radically Open Security** ([NLnet funding](https://nlnet.nl/funding/), [ROS/NGI0 services](https://nlnet.nl/NGI0/services/)) | Hibah proyek open-source (biasanya €5k–€50k); grantee dapat meminta layanan audit ROS; NLnet tidak mendanai audit saja | Cocok bila ada roadmap teknis lebih luas dan dimensi Eropa/kriteria fund terpenuhi | Halaman resmi terverifikasi; putaran aplikasi dan syarat harus dicek | Bukan jalur audit instan; butuh proposal dan waktu |
+| **Alpha-Omega (OpenSSF)** ([cara apply](https://alpha-omega.dev/grants/how-to-apply/)) | Hibah perbaikan keamanan open-source; bukan janji audit oleh Alpha-Omega | Proyek kecil/standalone sulit diprioritaskan; kuartalan, selektif | Halaman resmi terverifikasi untuk proses aplikasi | Dapat mendanai perbaikan/tooling; bukan pengganti review independen |
+| **Tufts Cybersecurity Clinic** ([clinic](https://cybersecurity.tufts.edu/clinic)) | Layanan pro bono mahasiswa (source review, vulnerability assessment, pentest) untuk nonprofit/under-resourced; supervised | Kelayakan organisasi/proyek individual belum jelas; bukan spesialis kriptografi | Halaman resmi terverifikasi untuk layanan + inquiry | Jika memenuhi syarat, dapat menjadi review tambahan; kualitas/kecakupan harus dinilai |
+| **GitHub Security Lab / fitur GitHub** ([open source](https://securitylab.github.com/open-source)) | Tools, guidance, scanning, vulnerability reporting gratis | Bukan audit manusia khusus proyek | Halaman resmi terverifikasi | Berguna untuk hardening, bukan bukti independent review |
+| **OpenSSF Security Reviews** ([repo](https://github.com/ossf/security-reviews)) | Koleksi review publik + panduan assessment; kontribusi komunitas | Bukan penugasan auditor independen | Halaman resmi terverifikasi | Dapat dipakai untuk self-assessment terstruktur; jangan disebut audit formal |
+| **OSS-Fuzz** ([acceptance](https://google.github.io/oss-fuzz/getting-started/accepting-new-projects/)) | Fuzzing kontinu gratis untuk proyek open-source terpilih; butuh target fuzzable dan dampak ekosistem | Tidak mencakup desain protokol/E2EE; PWA JS mungkin terbatas | Dokumentasi resmi terverifikasi | Pelengkap, bukan pengganti review |
+| **Internet Bug Bounty (HackerOne)** ([program](https://hackerone.com/ibb?type=team)) | Program bounty pernah ada | **Tidak tersedia** — halaman resmi menyatakan sedang berhenti menerima submit baru | Halaman resmi terverifikasi | Jangan dijadikan rencana |
+| Cryptography Stack Exchange / feedback peneliti informal | Diskusi publik | **Bukan** audit independen formal; tidak ada komitmen review | Tidak ada program formal terverifikasi | Boleh untuk pertanyaan teknis; tidak memenuhi gate |
+
+**Rekomendasi urutan (tanpa tindakan eksternal sekarang):** (1) Patch the Planet (gratis, relevan stack); (2) OTF Security Lab jika misi memenuhi; (3) NLnet/Alpha-Omega bila ada roadmap yang layak; (4) Tufts clinic bila eligible; (5) OSTIF untuk bantuan scoping/sponsor — sadar biaya. Owner memutuskan pendekatan/biaya; assistant menyiapkan paket review (ringkasan desain, threat model, scope, pertanyaan) sebelum kontak resmi. Tidak menghubungi pihak luar, membuat akun, mengirim source privat, mengungkap secrets, atau menyepakati engagement tanpa otorisasi.
+
+## 9. Status saat ini
+
+- Independent review: **Not Performed**.
+- Tidak ada reviewer yang dihubungi/dipilih secara resmi; kandidat di atas adalah riset dokumentasi.
+- Stage 03A tidak memiliki acceptance E2EE; status keseluruhan Stage 03A: **Design Ready for Independent Review**. Stage 03B belum dimulai.
