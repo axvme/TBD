@@ -2,6 +2,13 @@
 
 Record meaningful project and workflow changes. Do not mark an unmerged branch as released.
 
+## 2026-12-19 — Stage 01 review and CI verification
+- Reviewed Stage 01 implementation report, source/architecture boundaries, repository commit, and GitHub Actions evidence.
+- Accepted Stage 01 for its defined foundation scope; this is not production-readiness or independent security certification.
+- Verified GitHub Actions run `50413182248` on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`: dependency install, lint, typecheck, tests, and build all succeeded.
+- Corrected stale CI status and removed routine technical decisions from Owner-action lists; separate Owner authorization remains for OAuth registration, paid funding/hosting/billing, merge, deployment, and privileged GitHub settings changes.
+- Stage 02 remains a separate next stage and has not started.
+
 ## 2026-12-19 — Role and execution workflow alignment
 - Clarified Owner / assistant / Freebuff coding-agent responsibilities.
 - Removed redundant approval gates for routine documents and in-scope technical decisions.
