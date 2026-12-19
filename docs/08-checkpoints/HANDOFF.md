@@ -9,7 +9,7 @@
 ## Repository state
 - Repository: axvme/TBD.
 - Authorized working branch: `docs/cross-document-audit-2026-12`; remote tip before Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`.
-- Stage 02 source commit: `490a3d696fc3b45b14af72ea402a4af162bd71d3` on `docs/cross-document-audit-2026-12`; root reports added in commits `a769d2b` (Stage 02) and `fb10c5e` (Stage 01). Audit correction (print/PDF popup flow, report reconciliation, CI evidence) is on the working branch; corrective commit and CI run are recorded after push. `main` remains `a2b39f6d9bc7cfe87ffce295e4b178cc18e54d23`.
+- Stage 02 source commit: `490a3d696fc3b45b14af72ea402a4af162bd71d3` on `docs/cross-document-audit-2026-12`; root reports added in commits `a769d2b` (Stage 02) and `fb10c5e` (Stage 01). Audit correction (print/PDF popup flow, report reconciliation, CI evidence): commit `43b39287395a372f62dcb15d75f09bba8e64f4ad`, GitHub Actions CI run `50457224130` conclusion `success`. `main` remains `a2b39f6d9bc7cfe87ffce295e4b178cc18e54d23`.
 - Stage 01 was committed/pushed to `docs/cross-document-audit-2026-12` after verification; `main` was not touched. No PR, merge, or deployment was created.
 - Working tree note: individual `docs/11-stage-00/*` files remain untracked in the Freebuff workspace and were intentionally not part of Stage 01/02 commits. Ignored `.tools/` holds local VM workarounds and screenshots; do not commit it.
 - No unrelated user changes were overwritten.
@@ -50,7 +50,7 @@
 - `pnpm test`: Pass — 81 Vitest tests (contracts 8, observability 5, local-db 13, api 15, web 40 = app 8 + editor unit 24 + editor RTL 8).
 - `pnpm build` with `VITE_API_BASE_URL=http://127.0.0.1:3001`: Pass.
 - Playwright E2E: Pass — 8/8 (3 Stage 01 + 5 Stage 02).
-- Corrective commit and CI run are recorded in the report/checkpoints after push.
+- Corrective commit `43b39287395a372f62dcb15d75f09bba8e64f4ad`; GitHub Actions CI run `50457224130` conclusion `success`.
 
 ## Deferred / not active (do not claim otherwise)
 - E2EE/key lifecycle, cloud sync/offline queue engine, Basic Collaboration, external storage providers, AI Workspace/BYOK, Admin Dashboard, PWA manifest/service worker, LSP/IntelliSense/diagnostics, terminal/debugger/execution/Git/extensions, direct PDF library, independent security review.

@@ -42,11 +42,11 @@ Do not assume documented features are implemented. E2EE, key lifecycle, sync, co
 - Status: Fixed — Verified (2026-12-19)
 - Affected areas and impact: Previously Stage 02 existed only in the Freebuff workspace. Resolved: source commit `490a3d696fc3b45b14af72ea402a4af162bd71d3` was pushed to `docs/cross-document-audit-2026-12`; GitHub Actions CI run `50452958441` conclusion `success`. Root report commits `a769d2b` and `fb10c5e` also passed CI (`50455396760`, `50455555245`).
 - Workaround: None required.
-- Owner and retest: Assistant review; corrective commit and CI are recorded in the report/checkpoints.
+- Owner and retest: Assistant review; corrective commit `43b39287395a372f62dcb15d75f09bba8e64f4ad` passed CI run `50457224130` (`success`).
 
 ### KI-02-05 — Print popup incorrectly reported as blocked
 - Severity: High (print/PDF flow)
-- Status: Fixed — local tests pass; corrective CI recorded after push
+- Status: Fixed — Verified (local tests pass; corrective commit `43b39287395a372f62dcb15d75f09bba8e64f4ad`, CI run `50457224130` conclusion `success`)
 - Affected areas and impact: `printExportArtifact()` passed `noopener,noreferrer` to `window.open()`. Browsers return `null` when `noopener` is set even if the popup opens, so the function returned `false` and the UI reported a blocked popup.
 - Reproduction/evidence: Unit test "opens a print popup, isolates the opener before writing sanitized HTML, and triggers print" in `apps/web/src/features/editors/editors.test.ts`; blocked-popup test retained.
 - Workaround: None required after fix.

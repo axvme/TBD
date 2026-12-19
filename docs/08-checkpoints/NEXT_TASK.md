@@ -5,7 +5,7 @@ Stage 02 has been executed, committed, and pushed to `docs/cross-document-audit-
 
 Stage 02 source commit: `490a3d696fc3b45b14af72ea402a4af162bd71d3`; GitHub Actions CI run `50452958441` conclusion `success`. Root report commits `a769d2b` and `fb10c5e` also passed CI (`50455396760`, `50455555245`). `main` was not changed.
 
-The audit correction fixes the print/PDF popup flow and reconciles reports. Corrective commit and CI run are recorded after push. Do not commit or delete untracked `docs/11-stage-00/`.
+The audit correction fixes the print/PDF popup flow and reconciles reports. Corrective commit `43b39287395a372f62dcb15d75f09bba8e64f4ad`; GitHub Actions CI run `50457224130` conclusion `success`. Do not commit or delete untracked `docs/11-stage-00/`.
 
 Stage 03 (`docs/05-development/stages/STAGE_03_E2EE.md`) must not start automatically. It remains dependency-gated and requires its own prompt. Independent security review is mandatory before Stage 03 acceptance.
 
@@ -18,7 +18,7 @@ Stage 03 (`docs/05-development/stages/STAGE_03_E2EE.md`) must not start automati
 - Not run / deferred honestly: E2EE, cloud sync, collaboration, external storage, AI Workspace, LSP/terminal/debugger/execution/Git/extensions, direct PDF generation (print dialog only), PostgreSQL persistence, production email delivery, live Google Sign-In, PWA manifest/service worker, independent security review.
 
 ## Required evidence for review / commit
-- Use the actual report and command results in `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` and root `STAGE_02_IMPLEMENTATION_REPORT.md`; corrective commit and corrective CI are recorded there after push.
+- Use the actual report and command results in `docs/13-stage-02/STAGE_02_IMPLEMENTATION_REPORT.md` and root `STAGE_02_IMPLEMENTATION_REPORT.md`; corrective commit `43b39287395a372f62dcb15d75f09bba8e64f4ad` and corrective CI run `50457224130` are recorded there.
 - Confirm working tree excludes `docs/11-stage-00/`, `.tools/`, `dist/`, test results, and other ignored artifacts before commit.
 - Keep no claims of E2EE/sync/provider file ops/AI/LSP or production readiness before their stages and gates.
 

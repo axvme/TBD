@@ -5,7 +5,7 @@
 - Base commit sebelum Stage 02: `09c11afbbe3182fa3c8633bcfe62c463c7699ecd`.
 - Commit sumber Stage 02: `490a3d696fc3b45b14af72ea402a4af162bd71d3` (sudah di-commit dan di-push ke branch kerja).
 - GitHub Actions CI Stage 02: run `50452958441`, conclusion `success` (https://github.com/axvme/TBD/actions/runs/50452958441).
-- Status: **Executed — koreksi audit selesai; menunggu review assistant**. Stage 02 sudah ada di GitHub dan CI lulus. Laporan ini juga disalin ke root `STAGE_02_IMPLEMENTATION_REPORT.md`. Status ini bukan production-readiness atau independent security review.
+- Status: **Executed — koreksi audit selesai; menunggu review assistant**. Stage 02 sudah ada di GitHub dan CI lulus; koreksi audit ada di commit `43b39287395a372f62dcb15d75f09bba8e64f4ad` dengan CI run `50457224130` conclusion `success`. Laporan ini juga disalin ke root `STAGE_02_IMPLEMENTATION_REPORT.md`. Status ini bukan production-readiness atau independent security review.
 - `docs/11-stage-00/` tetap untracked dan tidak diubah.
 
 ## 1. Ringkasan hasil
@@ -111,7 +111,7 @@ Catatan lingkungan: setelah checkpoint VM, Chromium Playwright diinstal ulang lo
 - **Perbaikan:** popup dibuka dengan `window.open("", "_blank")`; tepat setelah itu `popup.opener = null` diset sebelum `document.open()`, `document.write()`, dan `document.close()`; fokus dan `print()` setelah 50 ms tetap. Popup yang benar-benar `null` mengembalikan `false`. Sanitasi HTML tidak diubah dan tidak ada skrip yang ditambahkan.
 - **Test ditambah:** test unit sukses membuka popup, memeriksa urutan `opener-isolated` sebelum penulisan konten, memastikan HTML tersanitasi (tanpa `<script>`, tautan memakai `rel="noopener noreferrer nofollow"`), dan memastikan `print()` dipanggil setelah 50 ms. Test popup diblokir tetap ada; test ekspor tersanitasi yang sudah ada tetap lulus.
 - **Verifikasi lokal koreksi (2026-12-19):** `pnpm lint` Pass; `pnpm typecheck` Pass (5 package); `pnpm test` Pass — 81 test Vitest (contracts 8, observability 5, local-db 13, api 15, web 40 = app 8 + editor unit 24 + editor RTL 8); `VITE_API_BASE_URL=http://127.0.0.1:3001 pnpm build` Pass; Playwright E2E Pass 8/8.
-- **Commit dan CI koreksi:** commit koreksi dan hasil GitHub Actions CI dicatat setelah push ke branch kerja.
+- **Commit dan CI koreksi:** commit koreksi `43b39287395a372f62dcb15d75f09bba8e64f4ad` (`Stage 02 audit correction: fix print popup and reconcile reports`), di-push ke `docs/cross-document-audit-2026-12`. GitHub Actions CI run `50457224130` conclusion `success` (https://github.com/axvme/TBD/actions/runs/50457224130).
 
 ### Cakupan test utama
 
