@@ -1,8 +1,8 @@
-# AI Security Findings Register — Stage 03A Revision 5
+# AI Security Findings Register — Stage 03A Revision 6
 
 **Status:** Internal AI Security Design Review Completed — Findings Pending Remediation.
 **Date:** 2026-12-19
-**Base commit:** `f0f814e572b81711570fb30f6075bce744c55c9e` (branch `docs/cross-document-audit-2026-12`)
+**Base commit:** `bb7cf09a4e032b28e6d939f62fb56a55badbffe4` (branch `docs/cross-document-audit-2026-12`); review findings recorded on base `f0f814e572b81711570fb30f6075bce744c55c9e` (Revision 5), Medium findings remediated in Revision 6.
 **Plan:** `AI_SECURITY_DESIGN_REVIEW_PLAN.md` §5
 **Related:** `AI_SECURITY_DESIGN_REVIEW_REPORT.md`, `AI_SECURITY_REVIEW_CHECKPOINT.md`
 
@@ -14,12 +14,12 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Critical | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | High | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
-| Medium | 4 | 0 | 0 | 0 | 0 | 2 | 6 |
+| Medium | 0 | 0 | 4 | 0 | 0 | 2 | 6 |
 | Low | 0 | 0 | 1 | 0 | 0 | 2 | 3 |
 | Informational | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| **Total** | **4** | **0** | **4** | **0** | **0** | **5** | **13** |
+| **Total** | **0** | **0** | **8** | **0** | **0** | **5** | **13** |
 
-Tidak ada temuan Critical. Tiga temuan High (AI-01..AI-03) sudah diperbaiki di dokumen Revision 5 dan berstatus `FIXED_PENDING_REVIEW` (belum `VERIFIED_RESOLVED` karena belum ada implementasi/test dan belum ada review ulang kedua). Karena masih ada temuan yang belum selesai/terverifikasi, status review adalah **Findings Pending Remediation**, bukan lulus.
+Tidak ada temuan Critical. Tiga temuan High (AI-01..AI-03) diperbaiki secara desain pada Revision 5; empat temuan Medium (AI-04, AI-05, AI-06, AI-09) diremediasi secara desain pada Revision 6; AI-12 (Low) diperbaiki pada Revision 5. Kedelapan temuan tersebut berstatus `FIXED_PENDING_REVIEW` (belum `VERIFIED_RESOLVED` karena belum ada implementasi/test dan belum ada review ulang kedua). AI-07, AI-08, AI-10, AI-11, dan AI-13 tetap `UNVERIFIED`. Tidak ada `VERIFIED_RESOLVED` maupun `ACCEPTED_RISK`. Karena masih ada temuan yang belum terverifikasi, status review tetap **Findings Pending Remediation**, bukan lulus.
 
 ## Temuan
 
@@ -63,37 +63,37 @@ Tidak ada temuan Critical. Tiga temuan High (AI-01..AI-03) sudah diperbaiki di d
 
 - **Severity:** Medium
 - **Area review:** 7 — Inventory freshness, offline waiver, retention
-- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.8; `KEY_LIFECYCLE_DESIGN.md` §7.3 syarat 5
+- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.3, §8.5, §8.8, §8.10; `KEY_LIFECYCLE_DESIGN.md` §7.3 syarat 5, §7.6, §12.4 (sebelum Revision 6)
 - **Skenario eksploitasi:** Issuer dengan `key.rotate` (compromised atau sekadar nakal) mencantumkan perangkat aktif yang sebenarnya online ke `offlineWaivers`, lalu commit dengan `retention-constrained`. Perangkat itu tidak memberi ACK; rotasi tertahan tanpa batas (`retained`) sampai pengguna memilih `user-forced`. Jika pengguna menolak, storage epoch lama menumpuk dan rotasi berikutnya terhambat; jika pengguna menyetujui `user-forced`, keputusan itu dipicu oleh klaim waiver yang salah.
 - **Dampak:** DoS rotasi/penumpukan storage dan keputusan keamanan yang didasarkan pada klaim tidak terverifikasi. Tidak menyebabkan penghapusan data langsung karena `retention-constrained` melarang retirement otomatis.
 - **Bukti/alasan teknis:** Kondisi waiver (b) "perangkat benar-benar tidak dapat dijangkau" adalah fakta jaringan yang tidak dapat dibuktikan secara kriptografis oleh perangkat lain. `offlineWaivers` hanya menyimpan `deviceId` + `reason` dari issuer bertanda tangan.
 - **Rekomendasi:** Wajibkan perangkat yang ternyata online untuk menolak ACK bila melihat dirinya di `offlineWaivers`, menerbitkan checkpoint yang menunjukkan pandangan lebih baru, dan menampilkan peringatan ke sembilan perangkat lain; pertimbangkan bukti kedua (ACK/notifikasi perangkat aktif lain) sebelum `user-forced`. Saat ini mitigasi yang ada: `retention-constrained`, notifikasi UI, keputusan eksplisit pengguna, dan dicatat di chain.
-- **Status:** OPEN
-- **Tindak lanjut:** Perlu keputusan desain pada remediasi berikutnya atau acceptance risiko oleh Owner; belum diterima.
+- **Status:** FIXED_PENDING_REVIEW
+- **Tindak lanjut (Revision 6):** waiver offline kini diperlakukan sebagai **pengecualian operasional bertanda tangan yang disetujui pengguna** setelah daftar perangkat terdampak dan konsekuensi retensi ditampilkan — bukan bukti keadaan jaringan; signature issuer tidak diklaim membuktikan unreachability. Waiver hanya menghasilkan commit `retention-constrained` dan tidak pernah mengotorisasi retirement/penghapusan envelope/key epoch lama. Perangkat yang ternyata online/aktif dapat menerbitkan objek bertanda tangan `TBD-WCHALLENGE-v1` (rotationId, inventorySeq/inventoryCommitmentHash, reason) yang mengubah rotasi menjadi `waiver-challenged`, memicu rekonsiliasi, dan memblokir `wrap-rotation-retire` `mode = reconciled` sampai selesai tanpa menghapus data/kunci otomatis. Waiver, challenge, rekonsiliasi, dan `user-forced` dipisahkan sebagai operasi terpisah. Diperbarui di `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.3/§8.5/§8.8/§8.10/§9, `KEY_LIFECYCLE_DESIGN.md` §7.3–§7.4/§7.6/§12.4/§12.6, `THREAT_MODEL.md` T-43/T-49/T-51, `METADATA_INVENTORY.md`, acceptance criteria. Verifikasi ulang dan test implementasi (skenario perangkat online keliru di-waive) diperlukan sebelum `VERIFIED_RESOLVED`.
 
 ### AI-05 — Rotasi dapat macet (recovery/availability deadlock) bila issuer DRAFT tidak dapat berlanjut
 
 - **Severity:** Medium
 - **Area review:** 13 — Sinkronisasi, partial failure, crash recovery; 7 — rotation lifecycle
-- **Lokasi dokumen:** `KEY_LIFECYCLE_DESIGN.md` §7.1, §7.4; `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.5
+- **Lokasi dokumen:** `KEY_LIFECYCLE_DESIGN.md` §7.1, §7.4, §12.4; `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.3, §8.5 (sebelum Revision 6)
 - **Skenario eksploitasi:** Perangkat issuer DRAFT menjadi offline permanen atau dicabut sebelum commit; server menahan checkpoint/commitment perangkat lain; DRAFT tidak bisa di-commit (checkpoint tidak lengkap) dan tidak bisa di-abort sampai `expiresAt` lewat. Bila `expiresAt` default belum ditetapkan ADR, jendela macet bisa panjang dan epoch aktif tidak dapat maju. Server dapat memperpanjang kondisi ini dengan terus menahan objek.
 - **Dampak:** Rotasi wrap epoch tertahan (DoS); data tidak hilang tetapi tujuan keamanan (membatasi perangkat compromised) tertunda.
 - **Bukti/alasan teknis:** `DRAFT → ABORTED` hanya oleh issuer DRAFT, root, atau `key.rotate` setelah `expiresAt`; commit membutuhkan ACK semua perangkat aktif atau waiver eksplisit; server tidak wajib menyajikan objek. Tidak ada mekanisme pengganti DRAFT yang disepakati selain menunggu expiry/abort.
-- **Rekomendasi:** Tetapkan default `expiresAt` (usulan 24 jam) di ADR; pertimbangkan abort oleh `key.rotate` setelah expiry tanpa menunggu server; tampilkan status macet yang dapat ditindaklanjuti. Untuk saat ini dicatat sebagai residual availability.
-- **Status:** OPEN
-- **Tindak lanjut:** ADR operasional dan test partial-failure/deadlock di Stage 03B.
+- **Rekomendasi:** Tetapkan default `expiresAt` (usulan 24 jam) di ADR; pertimbangkan abort oleh `key.rotate` setelah expiry tanpa menunggu server; tampilkan status macet yang dapat ditindaklanjuti. Diremediasi Revision 6: abort oleh root/perangkat aktif `key.rotate` kapan pun selama DRAFT efektif, race deterministik, expiry kebijakan liveness; residual availability server withholding tetap dicatat.
+- **Status:** FIXED_PENDING_REVIEW
+- **Tindak lanjut (Revision 6):** `wrap-rotation-abort` dapat ditandatangani root atau perangkat aktif ber-`key.rotate` (issuer DRAFT atau perangkat aktif lain) kapan pun selama DRAFT masih efektif dan belum ada COMMIT canonical, dengan `rotationId` = `statementHash` DRAFT tepat dan konfirmasi pengguna — issuer offline/hilang/dicabut bukan satu-satunya pihak yang dapat menghentikan rotasi. `expiresAt` dipertahankan hanya sebagai kebijakan liveness/operasional (bukan bukti kriptografis; jam tidak tepercaya bukan satu-satunya dasar keamanan). Resolusi race DRAFT/ABORT/COMMIT deterministik berdasarkan canonical chain (terminal valid paling awal menang; konflik seq sama: root-signed menang, selain itu fail-closed). `rotationNonce`/`newPub` tidak pernah dipakai ulang setelah ABORT; abort tidak menghapus envelope/key epoch/inventory lama. Crash saat pembatalan idempoten (journal + chain menang). Diperbarui di `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.3/§8.5/§9, `KEY_LIFECYCLE_DESIGN.md` §7.1/§7.3–§7.4/§7.6/§12.4/§12.6, `THREAT_MODEL.md` T-35/T-43/T-47/T-49/T-51, metadata, acceptance criteria. Skenario uji ditambahkan (issuer offline permanen, issuer dicabut, server menahan DRAFT, ABORT bersaing COMMIT, crash saat pembatalan); test implementasi Stage 03B diperlukan sebelum `VERIFIED_RESOLVED`.
 
 ### AI-06 — Determinisme “evidence sama → state sama” tidak mencegah split-view/withholding pandangan berbeda
 
 - **Severity:** Medium
 - **Area review:** 5 dan 9 — initial trust, split-view, recovery
-- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.6a (server menahan `R`), §8.8; `KEY_LIFECYCLE_DESIGN.md` §12.4 kasus 5/6; `THREAT_MODEL.md` T-44/T-52
+- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.6a (server menahan `R`), §8.8, §8.10; `KEY_LIFECYCLE_DESIGN.md` §12.4 kasus 5/6/11; `THREAT_MODEL.md` T-44/T-48/T-52 (sebelum Revision 6)
 - **Skenario eksploitasi:** Server menyajikan cabang `D` + suffix ke perangkat A dan root-signed `R` ke perangkat B. Masing-masing memverifikasi bukti yang ada dan mencapai state berbeda. Perbedaan baru terdeteksi bila pengguna membandingkan head/`orphanedBranches` lewat SAS/kanal lain. Tidak ada pertukaran evidence otomatis; key transparency belum ada.
 - **Dampak:** Dua perangkat dapat memakai epoch/wrapPub berbeda sampai evidence bertemu; objek baru di salah satu cabang tidak dapat dibaca perangkat lain, atau `reissues` ganda/konflik.
 - **Bukti/alasan teknis:** Prosedur saat ini hanya menetapkan state sama **setelah** evidence sama; deteksi split-view bergantung perbandingan manual head. Key transparency secara eksplisit hanya rencana.
 - **Rekomendasi:** Tetap diungkap sebagai residual risk (T-44/T-52); tetapkan mekanisme pertukaran evidence minimal (mis. kirim `orphanedBranches`/`reissuesLog` saat SAS/pertemuan) atau keputusan acceptance risiko tertulis. Jangan mengklaim split-view terdeteksi penuh.
-- **Status:** OPEN
-- **Tindak lanjut:** Residual risk terdokumentasi; mekanisme pertukaran evidence/keputusan acceptance belum ditetapkan.
+- **Status:** FIXED_PENDING_REVIEW
+- **Tindak lanjut (Revision 6):** ditambahkan objek signed chain head `TBD-HEAD-v1` (account identity, `rootFingerprint`, `lastSeq`, `lastHeadHash`, hash cabang orphan/reissue, `evidenceDigest`) yang ditukar pada setiap sinkronisasi normal dan saat perangkat offline kembali online; selisih head yang tidak dapat dijelaskan memicu split-view warning; evidence bertentangan disimpan tanpa menimpa/menghapus cabang; operasi sensitif (trust/enrollment/revocation/key rotation/retire/root-recovery rotation) diblokir selama konflik; setelah evidence lengkap tersedia jalankan canonical chain selection + replay deterministik (§8.6/§8.6a); prosedur evidence exchange saat reconnect ditetapkan (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.10, `KEY_LIFECYCLE_DESIGN.md` §12.4 kasus 11). Residual split-view tetap dicatat: server dapat menahan head/evidence; perangkat yang tidak pernah bertemu/bertukar bukti dapat berpandangan berbeda; key transparency tetap peningkatan terpisah (bukan kemampuan MVP). Diperbarui di `THREAT_MODEL.md` T-44/T-48/T-52 dan acceptance criteria. Verifikasi ulang dan test implementasi diperlukan sebelum `VERIFIED_RESOLVED`.
 
 ### AI-07 — Verifikasi fingerprint root dan SAS bergantung pada perilaku pengguna; belum ada bukti UI/implementasi
 
@@ -123,13 +123,13 @@ Tidak ada temuan Critical. Tiga temuan High (AI-01..AI-03) sudah diperbaiki di d
 
 - **Severity:** Medium
 - **Area review:** 14/13 — Implementability, partial failure, DoS
-- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.2, §8.7, §8.8; `KEY_LIFECYCLE_DESIGN.md` §17
+- **Lokasi dokumen:** `CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.2, §8.7, §8.8, §8.9; `KEY_LIFECYCLE_DESIGN.md` §7.5, §17 (sebelum Revision 6)
 - **Skenario eksploitasi:** Penyerang/server menyajikan `TBD-INV-v1` dengan ribuan entri, statement dengan `supersedes`/`reissues` sangat panjang, atau `orphanedBranches`/`reconciledCheckpoints`/`unreconciledDevices` besar. Client mem-parse/verifikasi tanpa batas sehingga memori/CPU habis (DoS) atau transaksi lokal gagal.
 - **Dampak:** DoS perangkat; rotasi macet; storage membengkak. Tidak membocorkan plaintext.
 - **Bukti/alasan teknis:** Field/array dinyatakan “dibatasi ADR” tetapi tidak ada angka konkret maupun perilaku penolakan yang ditetapkan; batas 1024 byte `lp32` hanya untuk tiap field ID.
 - **Rekomendasi:** Tetapkan angka maksimum (jumlah entri snapshot, panjang `supersedes`/`reissues`, ukuran statement total, jumlah `reconciledCheckpoints`/`unreconciledDevices`) dan perilaku fail-closed + pesan error; tambahkan test batas (penting untuk Stage 03B).
-- **Status:** OPEN
-- **Tindak lanjut:** ADR batas ukuran pada remediasi berikutnya; belum ditetapkan.
+- **Status:** FIXED_PENDING_REVIEW
+- **Tindak lanjut (Revision 6):** ditetapkan tabel konstanta protokol berversi `TBD-LIMITS-v1` (`CRYPTOGRAPHIC_PROTOCOL_DESIGN.md` §8.9): `MAX_STATEMENT_BYTES = 262144`, `MAX_STATEMENT_PAYLOAD_BYTES = 196608`, `MAX_ENVELOPE_HEADER_BYTES = 8192`, `MAX_SUPERSEDES = 16`, `MAX_REISSUES = 32`, `MAX_ACTIVE_DEVICES = 32`, `MAX_INVENTORY_ENTRIES = 4096`, `MAX_INVENTORY_SNAPSHOT_BYTES = 1048576`, `MAX_MANIFEST_ENTRIES = 16384`, `MAX_PAGE_BYTES = 65536`, `MAX_PAGE_ITEMS = 256`, `MAX_STRUCTURE_DEPTH = 8`, `MAX_EVIDENCE_BUNDLE_BYTES = 16777216` — nilai awal konservatif/provisional dengan alasan dan konsekuensi. Inventory/manifest/evidence besar diangkut dengan paginasi berhash (page hash berantai, verifikasi tiap bagian + snapshot utuh). Perilaku wajib: tolak sebelum alokasi/parsing berlebih, fail-closed, tanpa pemotongan array/snapshot diam-diam, snapshot parsial tidak diterima sebagai inventory lengkap, data lokal tidak dihapus karena kegagalan parsing/ukuran. Batas dirujuk konsisten di dokumen lain (`KEY_LIFECYCLE_DESIGN.md` §7.1/§7.5/§7.6/§17, `THREAT_MODEL.md` T-33/T-43/T-49/T-51, `METADATA_INVENTORY.md`, acceptance criteria). Validasi benchmark/uji batas Stage 03B diperlukan sebelum `VERIFIED_RESOLVED`.
 
 ### AI-10 — Perlindungan lokal, CSP, dan PWA update trust masih desain; belum dapat diverifikasi
 

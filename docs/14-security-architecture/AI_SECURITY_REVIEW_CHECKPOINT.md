@@ -2,13 +2,14 @@
 
 **Status:** Internal AI Security Design Review Completed — Findings Pending Remediation.
 **Date:** 2026-12-19
-**Base commit:** `f0f814e572b81711570fb30f6075bce744c55c9e` (branch `docs/cross-document-audit-2026-12`)
+**Base commit:** `bb7cf09a4e032b28e6d939f62fb56a55badbffe4` (branch `docs/cross-document-audit-2026-12`); review findings recorded on `f0f814e572b81711570fb30f6075bce744c55c9e` (Revision 5); Medium remediation in Revision 6.
 **Purpose:** memungkinkan pekerjaan berikutnya melanjutkan review/remediasi tanpa mengulang review yang sudah selesai.
 
 ## 1. Posisi pekerjaan
 
 - Stage 03A: dokumentasi desain E2EE saja; tidak ada implementasi, dependency kripto, perubahan schema/auth/IndexedDB/source code.
 - Review internal AI atas desain Stage 03A Revision 4 + perbaikan Revision 5: **selesai dijalankan**, tetapi **belum lulus** (temuan pending).
+- **Revision 6** meremediasi Medium OPEN AI-04/AI-05/AI-06/AI-09 secara desain (status `FIXED_PENDING_REVIEW`); tidak ada yang `VERIFIED_RESOLVED` sampai ada verifikasi/test.
 - Hasil review:
   - `AI_SECURITY_DESIGN_REVIEW_REPORT.md`
   - `AI_SECURITY_FINDINGS_REGISTER.md`
@@ -42,27 +43,27 @@ Semua 14 area di `AI_SECURITY_DESIGN_REVIEW_PLAN.md` §3 sudah diperiksa terhada
 | AI-01 | High | FIXED_PENDING_REVIEW | `wrap-rotation-retire` tanpa bukti checkpoint terbukti | Verifikasi ulang dokumen/test; tambahkan `reconciledCheckpoints` test negatif |
 | AI-02 | High | FIXED_PENDING_REVIEW | Reissue DRAFT memakai ulang nonce/newPub | Test/kaji ulang aturan issue ulang |
 | AI-03 | High | FIXED_PENDING_REVIEW | Reissue cert eskalasi & bukti orphan absen | Test/kaji ulang aturan anti-eskalasi + bukti orphan |
-| AI-04 | Medium | OPEN | Waiver tidak dapat membuktikan unreachable | Keputusan desain/acceptance risiko |
-| AI-05 | Medium | OPEN | Rotasi macet/deadlock availability | Tetapkan default expiry/abort policy |
-| AI-06 | Medium | OPEN | Split-view/evidence exchange | Mekanisme minimal atau acceptance risiko tertulis |
+| AI-04 | Medium | FIXED_PENDING_REVIEW | Waiver tidak dapat membuktikan unreachable; Revision 6: waiver = pengecualian operasional bertanda tangan yang disetujui pengguna, hanya `retention-constrained`, `TBD-WCHALLENGE-v1` + blokir `mode = reconciled` | Test skenario perangkat online keliru di-waive; verifikasi ulang aturan waiver/challenge/rekonsiliasi/`user-forced` |
+| AI-05 | Medium | FIXED_PENDING_REVIEW | Rotasi macet/deadlock; Revision 6: abort oleh root/perangkat aktif `key.rotate` kapan pun (konfirmasi pengguna), race DRAFT/ABORT/COMMIT deterministik, expiry kebijakan liveness, tanpa reuse nonce/newPub | Test issuer offline/dicabut, server menahan DRAFT, ABORT vs COMMIT, crash saat abort |
+| AI-06 | Medium | FIXED_PENDING_REVIEW | Split-view/evidence exchange; Revision 6: `TBD-HEAD-v1` saat sync/reconnect, split-view warning, evidence bertentangan disimpan, blokir operasi sensitif, canonical replay setelah evidence lengkap | Test head exchange/reconnect/warning/blokir/konvergensi; residual withholding tetap dicatat |
 | AI-07 | Medium | UNVERIFIED | Perilaku fingerprint/SAS/expiry | Test UI/rate limit Stage 03B |
 | AI-08 | Medium | UNVERIFIED | Test vector lintas library | Test vector baku + hasil uji |
-| AI-09 | Medium | OPEN | Batas ukuran statement/array/snapshot | ADR batas + test batas |
+| AI-09 | Medium | FIXED_PENDING_REVIEW | Batas ukuran statement/array/snapshot; Revision 6: `TBD-LIMITS-v1` + paginasi berhash + tolak-sebelum-alokasi/fail-closed/tanpa pemotongan diam-diam | Validasi benchmark + test batas/page/partial snapshot Stage 03B |
 | AI-10 | Low | UNVERIFIED | CSP/PWA/key store lokal | Implementasi + test |
 | AI-11 | Low | UNVERIFIED | Consent AI/BYOK Stage 07 | Implementasi + test SEC-10..14 |
 | AI-12 | Low | FIXED_PENDING_REVIEW | Inkonsistensi grace/retirement & nama plan | Verifikasi konsistensi dokumen |
 | AI-13 | Informational | UNVERIFIED | Desain bukan bukti implementasi | Bukti implementasi/test Stage 03B |
 
-Ringkasan: Critical 0; High 3 (semua FIXED_PENDING_REVIEW); Medium 6 (OPEN 4, UNVERIFIED 2); Low 3 (UNVERIFIED 2, FIXED_PENDING_REVIEW 1); Informational 1 UNVERIFIED. Tidak ada `VERIFIED_RESOLVED` maupun `ACCEPTED_RISK`.
+Ringkasan (Revision 6): Critical 0; High 3 (semua FIXED_PENDING_REVIEW); Medium 6 (FIXED_PENDING_REVIEW 4, UNVERIFIED 2); Low 3 (UNVERIFIED 2, FIXED_PENDING_REVIEW 1); Informational 1 UNVERIFIED. Tidak ada `OPEN`, `VERIFIED_RESOLVED`, maupun `ACCEPTED_RISK`.
 
 ## 4. Cara melanjutkan (urutan yang disarankan)
 
 1. Review perubahan Revision 5 untuk AI-01..AI-03 dan AI-12; bila setuju dengan bukti dokumen, ubah status menjadi `VERIFIED_RESOLVED` hanya jika bukti benar-benar ada (belum ada implementasi/test, jadi tetap `FIXED_PENDING_REVIEW` sampai ada bukti tambahan).
-2. Putuskan/tutup temuan Medium OPEN:
-   - AI-04: kebijakan waiver (mis. perangkat online menolak waiver atas dirinya + bukti kedua/peringatan) atau acceptance risiko oleh Owner.
-   - AI-05: default `expiresAt` (usulan 24 jam) + aturan abort `key.rotate` setelah expiry.
-   - AI-06: mekanisme pertukaran evidence minimal (`orphanedBranches`/`reissuesLog`) atau acceptance risiko tertulis.
-   - AI-09: angka batas ukuran + perilaku fail-closed.
+2. Verifikasi ulang remediasi Revision 6 untuk Medium yang kini `FIXED_PENDING_REVIEW`:
+   - AI-04: waiver = pengecualian operasional disetujui pengguna (bukan bukti jaringan), `TBD-WCHALLENGE-v1`, blokir `mode = reconciled` sampai rekonsiliasi.
+   - AI-05: abort oleh root/perangkat aktif `key.rotate` kapan pun selama DRAFT efektif tanpa COMMIT canonical, race deterministik, expiry kebijakan liveness; tetapkan default `expiresAt` (usulan 24 jam) sebagai ADR operasional.
+   - AI-06: `TBD-HEAD-v1` saat sync/reconnect, evidence exchange, blokir operasi sensitif; residual split-view/withholding dan posisi key transparency tetap dicatat.
+   - AI-09: kalibrasi nilai `TBD-LIMITS-v1` (provisional) + test batas/paginasi/DoS di Stage 03B.
 3. Tambahkan test plan/test vector yang mencakup AI-07..AI-11 dan test negatif AI-01..AI-03.
 4. Finalisasi ADR kriptografi (ADR-0001/0002/0004); jangan memulai Stage 03B sebelum temuan Critical/High tertangani dan acceptance gate terpenuhi.
 5. Jangan ulangi seluruh 14 area review kecuali ada perubahan desain/scope; fokus pada temuan yang berubah dan area yang terdampak.
