@@ -43,12 +43,12 @@ PROJECT_INDEX adalah indeks versi, status, dan navigasi. Status Current Baseline
 | Quality Assurance | docs/07-quality-assurance/ | Strategi QA, test matrix, security, acceptance | Maintained |
 | Checkpoints | docs/08-checkpoints/ | Kondisi proyek, kemajuan, risiko, handoff | Maintained |
 | Release Documentation | docs/09-release/ | Release, deployment, rollback, gates | Maintained |
-| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Reviewed; Stage 01 Executed — awaiting review; Stages 02–08 Prepared / Dependency-Gated |
+| Development Stage Prompts | docs/05-development/stages/ | Prompt eksekusi bertahap | Stage 00 Reviewed; Stage 01 Reviewed — accepted for foundation scope; Stages 02–08 Prepared / Dependency-Gated |
 | AI Onboarding | docs/AI_ONBOARDING.md | Onboarding dan workflow AI Agent | Operational reference |
 | Project Index | docs/PROJECT_INDEX.md | Indeks dokumentasi dan navigasi | Operational reference |
 | Final Cross-Document Audit | docs/10-audit/FINAL_CROSS_DOCUMENT_AUDIT.md | Temuan audit, perbaikan, risiko tersisa, dan batas verifikasi | Current |
 | Stage 00 Review Bundle | STAGE_00_REVIEW_BUNDLE.md | Arsip lengkap laporan Stage 00 dan checkpoint yang diserahkan untuk audit | Reviewed archival snapshot |
-| Stage 01 Implementation Report | docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md | Bukti implementasi, pengujian, batas, dan item deferred Stage 01 | Current — awaiting review |
+| Stage 01 Implementation Report | docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md | Bukti implementasi, pengujian, batas, dan item deferred Stage 01 | Reviewed — accepted for foundation scope |
 
 5. DOKUMENTASI ROOT DAN NAVIGASI
 
@@ -108,7 +108,7 @@ Ikuti docs/05-development/DEVELOPMENT_EFFICIENCY_STANDARD.md: selective reading,
 12. STATUS WORKFLOW DAN STAGE
 
 Stage 00 — Executed and reviewed (validation/planning only); no application source code was created.
-Stage 01 — Executed in Freebuff (2026-12-19); fondasi aplikasi, local-first persistence, auth lokal, kontrak, redaksi log, CI workflow, dan E2E tersedia; menunggu review assistant. Bukti: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
+Stage 01 — Executed and reviewed (2026-12-19); fondasi aplikasi, local-first persistence, auth lokal, kontrak, redaksi log, dan E2E tersedia. GitHub Actions CI run `50413182248` passed on commit `e588a4848b2265f2259de680fe7adf3dac3bba94`. Accepted for foundation scope only; deferred integrations are not production-ready. Bukti: `docs/12-stage-01/STAGE_01_IMPLEMENTATION_REPORT.md`.
 Stages 02–08 — Prepared / Dependency-Gated; jalankan menggunakan prompt stage masing-masing setelah dependency dan acceptance gate sebelumnya terpenuhi.
 
 Owner menjalankan stage dengan memberikan prompt terkait kepada Freebuff. Tidak diperlukan persetujuan terpisah untuk setiap dokumen atau keputusan teknis rutin. Satu prompt hanya mencakup stage yang disebutkan dan tidak mengizinkan tindakan eksternal yang dikecualikan secara eksplisit.
